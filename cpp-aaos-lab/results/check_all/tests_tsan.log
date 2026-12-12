@@ -1,0 +1,145 @@
+Test project /tmp/work/cpp-aaos-lab/build/tsan
+      Start  1: lab1_vehicle_output
+ 1/70 Test  #1: lab1_vehicle_output ...............................................   Passed    0.02 sec
+      Start  2: lab2_lifetime_output
+ 2/70 Test  #2: lab2_lifetime_output ..............................................   Passed    0.02 sec
+      Start  3: lab3.RingBuffer.StartsEmpty
+ 3/70 Test  #3: lab3.RingBuffer.StartsEmpty .......................................   Passed    0.01 sec
+      Start  4: lab3.RingBuffer.FirstInFirstOut
+ 4/70 Test  #4: lab3.RingBuffer.FirstInFirstOut ...................................   Passed    0.01 sec
+      Start  5: lab3.RingBuffer.RefusesWhenFull
+ 5/70 Test  #5: lab3.RingBuffer.RefusesWhenFull ...................................   Passed    0.01 sec
+      Start  6: lab3.RingBuffer.WrapsAroundManyTimes
+ 6/70 Test  #6: lab3.RingBuffer.WrapsAroundManyTimes ..............................   Passed    0.01 sec
+      Start  7: lab3.RingBuffer.HoldsCanFrames
+ 7/70 Test  #7: lab3.RingBuffer.HoldsCanFrames ....................................   Passed    0.01 sec
+      Start  8: lab3.RingBuffer.HoldsStrings
+ 8/70 Test  #8: lab3.RingBuffer.HoldsStrings ......................................   Passed    0.01 sec
+      Start  9: lab3.Units.ConvertOnlyThroughTheDoors
+ 9/70 Test  #9: lab3.Units.ConvertOnlyThroughTheDoors .............................   Passed    0.01 sec
+      Start 10: lab3.Units.ArithmeticKeepsTheUnit
+10/70 Test #10: lab3.Units.ArithmeticKeepsTheUnit .................................   Passed    0.01 sec
+      Start 11: lab3_units_misuse_fails
+11/70 Test #11: lab3_units_misuse_fails ...........................................   Passed    0.01 sec
+      Start 12: lab4.Messages.SpeedRoundTrip
+12/70 Test #12: lab4.Messages.SpeedRoundTrip ......................................   Passed    0.02 sec
+      Start 13: lab4.Messages.SpeedRejectsBadChecksum
+13/70 Test #13: lab4.Messages.SpeedRejectsBadChecksum .............................   Passed    0.01 sec
+      Start 14: lab4.Messages.SpeedRejectsWrongIdOrLength
+14/70 Test #14: lab4.Messages.SpeedRejectsWrongIdOrLength .........................   Passed    0.01 sec
+      Start 15: lab4.Messages.AllZeroFrameIsNotValid
+15/70 Test #15: lab4.Messages.AllZeroFrameIsNotValid ..............................   Passed    0.01 sec
+      Start 16: lab4.Messages.ValuesAreClampedNotWrapped
+16/70 Test #16: lab4.Messages.ValuesAreClampedNotWrapped ..........................   Passed    0.01 sec
+      Start 17: lab4.Messages.NanBecomesZeroInsteadOfUndefinedBehaviour
+17/70 Test #17: lab4.Messages.NanBecomesZeroInsteadOfUndefinedBehaviour ...........   Passed    0.01 sec
+      Start 18: lab4.Messages.DriverAndBodyAndStatus
+18/70 Test #18: lab4.Messages.DriverAndBodyAndStatus ..............................   Passed    0.01 sec
+      Start 19: lab4.Pid.ProportionalOnlyFollowsError
+19/70 Test #19: lab4.Pid.ProportionalOnlyFollowsError .............................   Passed    0.01 sec
+      Start 20: lab4.Pid.IntegralRemovesSteadyError
+20/70 Test #20: lab4.Pid.IntegralRemovesSteadyError ...............................   Passed    0.01 sec
+      Start 21: lab4.Pid.OutputIsClamped
+21/70 Test #21: lab4.Pid.OutputIsClamped ..........................................   Passed    0.01 sec
+      Start 22: lab4.Pid.AntiWindupStopsTheBucketFilling
+22/70 Test #22: lab4.Pid.AntiWindupStopsTheBucketFilling ..........................   Passed    0.01 sec
+      Start 23: lab4.Cruise.EngagesWhenConditionsMet
+23/70 Test #23: lab4.Cruise.EngagesWhenConditionsMet ..............................   Passed    0.01 sec
+      Start 24: lab4.Cruise.NeedsGearDrive
+24/70 Test #24: lab4.Cruise.NeedsGearDrive ........................................   Passed    0.01 sec
+      Start 25: lab4.Cruise.NeedsTheBodyEcu
+25/70 Test #25: lab4.Cruise.NeedsTheBodyEcu .......................................   Passed    0.01 sec
+      Start 26: lab4.Cruise.BrakeCancelsAndLatches
+26/70 Test #26: lab4.Cruise.BrakeCancelsAndLatches ................................   Passed    0.01 sec
+      Start 27: lab4.Cruise.TimeoutGoesToFaultAndCutsThrottle
+27/70 Test #27: lab4.Cruise.TimeoutGoesToFaultAndCutsThrottle .....................   Passed    0.01 sec
+      Start 28: lab4.Cruise.SpikeIsImplausible
+28/70 Test #28: lab4.Cruise.SpikeIsImplausible ....................................   Passed    0.01 sec
+      Start 29: lab4.Cruise.FaultClearsOnlyAfterSwitchOff
+29/70 Test #29: lab4.Cruise.FaultClearsOnlyAfterSwitchOff .........................   Passed    0.01 sec
+      Start 30: lab4.Cruise.SetSpeedIsClampedToCalibration
+30/70 Test #30: lab4.Cruise.SetSpeedIsClampedToCalibration ........................   Passed    0.01 sec
+      Start 31: lab4.Com.FreshSpeedIsValid
+31/70 Test #31: lab4.Com.FreshSpeedIsValid ........................................   Passed    0.01 sec
+      Start 32: lab4.Com.SilenceMeansTimeout
+32/70 Test #32: lab4.Com.SilenceMeansTimeout ......................................   Passed    0.01 sec
+      Start 33: lab4.Com.FrozenCounterIsAnE2eError
+33/70 Test #33: lab4.Com.FrozenCounterIsAnE2eError ................................   Passed    0.01 sec
+      Start 34: lab4.Com.TwoBadFramesAreTolerated
+34/70 Test #34: lab4.Com.TwoBadFramesAreTolerated .................................   Passed    0.01 sec
+      Start 35: lab4.Com.BodyStatusAndDriverCommand
+35/70 Test #35: lab4.Com.BodyStatusAndDriverCommand ...............................   Passed    0.01 sec
+      Start 36: lab4.Com.ActuatorCounterCountsUpAndWraps
+36/70 Test #36: lab4.Com.ActuatorCounterCountsUpAndWraps ..........................   Passed    0.03 sec
+      Start 37: lab4.Sil.AcceleratesToSetSpeedWithoutOvershoot
+37/70 Test #37: lab4.Sil.AcceleratesToSetSpeedWithoutOvershoot ....................   Passed    0.02 sec
+      Start 38: lab4.Sil.HoldsSpeedUpAHill
+38/70 Test #38: lab4.Sil.HoldsSpeedUpAHill ........................................   Passed    0.02 sec
+      Start 39: lab4.Sil.SlowingDownUsesTheBrake
+39/70 Test #39: lab4.Sil.SlowingDownUsesTheBrake ..................................   Passed    0.01 sec
+      Start 40: lab4.Sil.HoldsSpeedDownhill
+40/70 Test #40: lab4.Sil.HoldsSpeedDownhill .......................................   Passed    0.01 sec
+      Start 41: lab4.BackToBack.PidMatchesC
+41/70 Test #41: lab4.BackToBack.PidMatchesC .......................................   Passed    0.53 sec
+      Start 42: lab4.BackToBack.CruiseControllerMatchesC
+42/70 Test #42: lab4.BackToBack.CruiseControllerMatchesC ..........................   Passed    2.95 sec
+      Start 43: lab4.BackToBack.VehicleModelMatchesC
+43/70 Test #43: lab4.BackToBack.VehicleModelMatchesC ..............................   Passed    0.78 sec
+      Start 44: lab4.BackToBack.EncodersMatchC
+44/70 Test #44: lab4.BackToBack.EncodersMatchC ....................................   Passed    0.18 sec
+      Start 45: lab4.BackToBack.DecodersMatchC
+45/70 Test #45: lab4.BackToBack.DecodersMatchC ....................................   Passed    0.15 sec
+      Start 46: lab4.BackToBack.ClosedLoopMatchesC
+46/70 Test #46: lab4.BackToBack.ClosedLoopMatchesC ................................   Passed    0.04 sec
+      Start 47: lab6.Rules.MovingAverageOfTheLastEight
+47/70 Test #47: lab6.Rules.MovingAverageOfTheLastEight ............................   Passed    0.01 sec
+      Start 48: lab6.Rules.GearsMapToAndroidValues
+48/70 Test #48: lab6.Rules.GearsMapToAndroidValues ................................   Passed    0.01 sec
+      Start 49: lab6.Rules.RetryLoopWithoutGoto
+49/70 Test #49: lab6.Rules.RetryLoopWithoutGoto ...................................   Passed    0.01 sec
+      Start 50: lab6.Rules.OutOfRangeSpeedIsReportedNotWrapped
+50/70 Test #50: lab6.Rules.OutOfRangeSpeedIsReportedNotWrapped ....................   Passed    0.02 sec
+      Start 51: lab6.clang_tidy_rules
+51/70 Test #51: lab6.clang_tidy_rules .............................................   Passed    0.22 sec
+      Start 52: lab7.PropertyIds.TheIdSaysWhatKindOfValueItIs
+52/70 Test #52: lab7.PropertyIds.TheIdSaysWhatKindOfValueItIs .....................   Passed    0.01 sec
+      Start 53: lab7.MiniVhalTest.ListsItsEightProperties
+53/70 Test #53: lab7.MiniVhalTest.ListsItsEightProperties .........................   Passed    0.01 sec
+      Start 54: lab7.MiniVhalTest.SpeedIsUnavailableUntilTheFirstFrame
+54/70 Test #54: lab7.MiniVhalTest.SpeedIsUnavailableUntilTheFirstFrame ............   Passed    0.01 sec
+      Start 55: lab7.MiniVhalTest.CanKphBecomesAndroidMetresPerSecond
+55/70 Test #55: lab7.MiniVhalTest.CanKphBecomesAndroidMetresPerSecond .............   Passed    0.01 sec
+      Start 56: lab7.MiniVhalTest.GearAndIgnitionUseAndroidNumbers
+56/70 Test #56: lab7.MiniVhalTest.GearAndIgnitionUseAndroidNumbers ................   Passed    0.01 sec
+      Start 57: lab7.MiniVhalTest.ContinuousSpeedArrivesAtTheRateTheAppAskedFor
+57/70 Test #57: lab7.MiniVhalTest.ContinuousSpeedArrivesAtTheRateTheAppAskedFor ...   Passed    0.01 sec
+      Start 58: lab7.MiniVhalTest.RequestedRateIsClampedToTheConfig
+58/70 Test #58: lab7.MiniVhalTest.RequestedRateIsClampedToTheConfig ...............   Passed    0.02 sec
+      Start 59: lab7.MiniVhalTest.OnChangeReportsOnlyRealChanges
+59/70 Test #59: lab7.MiniVhalTest.OnChangeReportsOnlyRealChanges ..................   Passed    0.01 sec
+      Start 60: lab7.MiniVhalTest.StaticPropertiesAreReadNotSubscribed
+60/70 Test #60: lab7.MiniVhalTest.StaticPropertiesAreReadNotSubscribed ............   Passed    0.01 sec
+      Start 61: lab7.MiniVhalTest.AppsCannotWriteReadOnlyOrUnknownProperties
+61/70 Test #61: lab7.MiniVhalTest.AppsCannotWriteReadOnlyOrUnknownProperties ......   Passed    0.01 sec
+      Start 62: lab7.MiniVhalTest.CruiseRequestBecomesADriverCommandOnCan
+62/70 Test #62: lab7.MiniVhalTest.CruiseRequestBecomesADriverCommandOnCan .........   Passed    0.01 sec
+      Start 63: lab7.MiniVhalTest.VendorCruiseStatusIsReported
+63/70 Test #63: lab7.MiniVhalTest.VendorCruiseStatusIsReported ....................   Passed    0.01 sec
+      Start 64: lab7.MiniVhalTest.SilenceMakesSpeedUnavailable
+64/70 Test #64: lab7.MiniVhalTest.SilenceMakesSpeedUnavailable ....................   Passed    0.01 sec
+      Start 65: lab7.MiniVhalTest.AGoneAppLosesItsSubscriptions
+65/70 Test #65: lab7.MiniVhalTest.AGoneAppLosesItsSubscriptions ...................   Passed    0.01 sec
+      Start 66: lab7.MiniVhalTest.SubscribingAgainReplacesTheRate
+66/70 Test #66: lab7.MiniVhalTest.SubscribingAgainReplacesTheRate .................   Passed    0.01 sec
+      Start 67: lab7.MiniVhalTest.UnsubscribingInsideACallbackIsSafe
+67/70 Test #67: lab7.MiniVhalTest.UnsubscribingInsideACallbackIsSafe ..............   Passed    0.01 sec
+      Start 68: lab7.server_protocol
+68/70 Test #68: lab7.server_protocol ..............................................   Passed    2.24 sec
+      Start 69: lab8.java_build_and_selftest
+69/70 Test #69: lab8.java_build_and_selftest ......................................   Passed    1.05 sec
+      Start 70: lab8.java_live_with_vhal
+70/70 Test #70: lab8.java_live_with_vhal ..........................................   Passed    0.25 sec
+
+100% tests passed, 0 tests failed out of 70
+
+Total Test time (real) =   9.20 sec

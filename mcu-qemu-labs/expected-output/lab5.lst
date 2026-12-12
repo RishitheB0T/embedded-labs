@@ -1,0 +1,2290 @@
+
+build/lab5.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000090 <put_u16>:
+#define MSG_BODY_STATUS     0x320u /* "BCM" -> all  : ignition + gear          every 100 ms */
+/* MSG_BODY_STATUS comes from the Body Control Module, an ECU we do NOT build.
+ * In the lab we fake it with the "restbus" tool (tools/restbus.c).          */
+
+/* ---- Small helpers to put numbers into bytes (little-endian) ------------- */
+static inline void put_u16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
+      90:	b480      	push	{r7}
+      92:	b083      	sub	sp, #12
+      94:	af00      	add	r7, sp, #0
+      96:	6078      	str	r0, [r7, #4]
+      98:	460b      	mov	r3, r1
+      9a:	807b      	strh	r3, [r7, #2]
+      9c:	887b      	ldrh	r3, [r7, #2]
+      9e:	b2da      	uxtb	r2, r3
+      a0:	687b      	ldr	r3, [r7, #4]
+      a2:	701a      	strb	r2, [r3, #0]
+      a4:	887b      	ldrh	r3, [r7, #2]
+      a6:	0a1b      	lsrs	r3, r3, #8
+      a8:	b29a      	uxth	r2, r3
+      aa:	687b      	ldr	r3, [r7, #4]
+      ac:	3301      	adds	r3, #1
+      ae:	b2d2      	uxtb	r2, r2
+      b0:	701a      	strb	r2, [r3, #0]
+      b2:	bf00      	nop
+      b4:	370c      	adds	r7, #12
+      b6:	46bd      	mov	sp, r7
+      b8:	bc80      	pop	{r7}
+      ba:	4770      	bx	lr
+
+000000bc <clampl>:
+static inline uint16_t get_u16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
+static inline void put_u32(uint8_t *p, uint32_t v) { put_u16(p, (uint16_t)v); put_u16(p + 2, (uint16_t)(v >> 16)); }
+static inline uint32_t get_u32(const uint8_t *p) { return get_u16(p) | ((uint32_t)get_u16(p + 2) << 16); }
+
+/* Clamp a double into an integer range before converting (avoids overflow). */
+static inline long clampl(double v, long lo, long hi) {
+      bc:	b580      	push	{r7, lr}
+      be:	b084      	sub	sp, #16
+      c0:	af00      	add	r7, sp, #0
+      c2:	e9c7 0102 	strd	r0, r1, [r7, #8]
+      c6:	607a      	str	r2, [r7, #4]
+      c8:	603b      	str	r3, [r7, #0]
+    if (v < lo) return lo;
+      ca:	6878      	ldr	r0, [r7, #4]
+      cc:	f000 fe68 	bl	da0 <__aeabi_i2d>
+      d0:	4602      	mov	r2, r0
+      d2:	460b      	mov	r3, r1
+      d4:	e9d7 0102 	ldrd	r0, r1, [r7, #8]
+      d8:	f001 f93e 	bl	1358 <__aeabi_dcmplt>
+      dc:	4603      	mov	r3, r0
+      de:	2b00      	cmp	r3, #0
+      e0:	d001      	beq.n	e6 <clampl+0x2a>
+      e2:	687b      	ldr	r3, [r7, #4]
+      e4:	e035      	b.n	152 <clampl+0x96>
+    if (v > hi) return hi;
+      e6:	6838      	ldr	r0, [r7, #0]
+      e8:	f000 fe5a 	bl	da0 <__aeabi_i2d>
+      ec:	4602      	mov	r2, r0
+      ee:	460b      	mov	r3, r1
+      f0:	e9d7 0102 	ldrd	r0, r1, [r7, #8]
+      f4:	f001 f94e 	bl	1394 <__aeabi_dcmpgt>
+      f8:	4603      	mov	r3, r0
+      fa:	2b00      	cmp	r3, #0
+      fc:	d001      	beq.n	102 <clampl+0x46>
+      fe:	683b      	ldr	r3, [r7, #0]
+     100:	e027      	b.n	152 <clampl+0x96>
+    return (long)(v >= 0 ? v + 0.5 : v - 0.5); /* round to nearest */
+     102:	f04f 0200 	mov.w	r2, #0
+     106:	f04f 0300 	mov.w	r3, #0
+     10a:	e9d7 0102 	ldrd	r0, r1, [r7, #8]
+     10e:	f001 f937 	bl	1380 <__aeabi_dcmpge>
+     112:	4603      	mov	r3, r0
+     114:	2b00      	cmp	r3, #0
+     116:	d00e      	beq.n	136 <clampl+0x7a>
+     118:	f04f 0200 	mov.w	r2, #0
+     11c:	4b0f      	ldr	r3, [pc, #60]	@ (15c <clampl+0xa0>)
+     11e:	e9d7 0102 	ldrd	r0, r1, [r7, #8]
+     122:	f000 fcf1 	bl	b08 <__adddf3>
+     126:	4602      	mov	r2, r0
+     128:	460b      	mov	r3, r1
+     12a:	4610      	mov	r0, r2
+     12c:	4619      	mov	r1, r3
+     12e:	f001 f93b 	bl	13a8 <__aeabi_d2iz>
+     132:	4603      	mov	r3, r0
+     134:	e00d      	b.n	152 <clampl+0x96>
+     136:	f04f 0200 	mov.w	r2, #0
+     13a:	4b08      	ldr	r3, [pc, #32]	@ (15c <clampl+0xa0>)
+     13c:	e9d7 0102 	ldrd	r0, r1, [r7, #8]
+     140:	f000 fce0 	bl	b04 <__aeabi_dsub>
+     144:	4602      	mov	r2, r0
+     146:	460b      	mov	r3, r1
+     148:	4610      	mov	r0, r2
+     14a:	4619      	mov	r1, r3
+     14c:	f001 f92c 	bl	13a8 <__aeabi_d2iz>
+     150:	4603      	mov	r3, r0
+}
+     152:	4618      	mov	r0, r3
+     154:	3710      	adds	r7, #16
+     156:	46bd      	mov	sp, r7
+     158:	bd80      	pop	{r7, pc}
+     15a:	bf00      	nop
+     15c:	3fe00000 	.word	0x3fe00000
+
+00000160 <msg_checksum>:
+
+/* Simple checksum: XOR of bytes 0..6, stored in byte 7. */
+static inline uint8_t msg_checksum(const uint8_t *d) {
+     160:	b480      	push	{r7}
+     162:	b085      	sub	sp, #20
+     164:	af00      	add	r7, sp, #0
+     166:	6078      	str	r0, [r7, #4]
+    uint8_t c = 0xA5; /* non-zero start so an all-zero frame is NOT valid */
+     168:	23a5      	movs	r3, #165	@ 0xa5
+     16a:	73fb      	strb	r3, [r7, #15]
+    for (int i = 0; i < 7; i++) c ^= d[i];
+     16c:	2300      	movs	r3, #0
+     16e:	60bb      	str	r3, [r7, #8]
+     170:	e009      	b.n	186 <msg_checksum+0x26>
+     172:	68bb      	ldr	r3, [r7, #8]
+     174:	687a      	ldr	r2, [r7, #4]
+     176:	4413      	add	r3, r2
+     178:	781a      	ldrb	r2, [r3, #0]
+     17a:	7bfb      	ldrb	r3, [r7, #15]
+     17c:	4053      	eors	r3, r2
+     17e:	73fb      	strb	r3, [r7, #15]
+     180:	68bb      	ldr	r3, [r7, #8]
+     182:	3301      	adds	r3, #1
+     184:	60bb      	str	r3, [r7, #8]
+     186:	68bb      	ldr	r3, [r7, #8]
+     188:	2b06      	cmp	r3, #6
+     18a:	ddf2      	ble.n	172 <msg_checksum+0x12>
+    return c;
+     18c:	7bfb      	ldrb	r3, [r7, #15]
+}
+     18e:	4618      	mov	r0, r3
+     190:	3714      	adds	r7, #20
+     192:	46bd      	mov	sp, r7
+     194:	bc80      	pop	{r7}
+     196:	4770      	bx	lr
+
+00000198 <encode_vehicle_speed>:
+    double  accel_mps2; /* -327..327, scale 0.01 */
+    double  grade_pct;  /* road slope %, scale 0.1 */
+    uint8_t counter;    /* 0..15 */
+} msg_vehicle_speed_t;
+
+static inline void encode_vehicle_speed(const msg_vehicle_speed_t *m, can_frame_t *f) {
+     198:	b590      	push	{r4, r7, lr}
+     19a:	b083      	sub	sp, #12
+     19c:	af00      	add	r7, sp, #0
+     19e:	6078      	str	r0, [r7, #4]
+     1a0:	6039      	str	r1, [r7, #0]
+    f->id = MSG_VEHICLE_SPEED; f->dlc = 8;
+     1a2:	683b      	ldr	r3, [r7, #0]
+     1a4:	f44f 7280 	mov.w	r2, #256	@ 0x100
+     1a8:	601a      	str	r2, [r3, #0]
+     1aa:	683b      	ldr	r3, [r7, #0]
+     1ac:	2208      	movs	r2, #8
+     1ae:	711a      	strb	r2, [r3, #4]
+    put_u16(f->data + 0, (uint16_t)clampl(m->speed_kph * 100.0, 0, 65535));
+     1b0:	683b      	ldr	r3, [r7, #0]
+     1b2:	1d5c      	adds	r4, r3, #5
+     1b4:	687b      	ldr	r3, [r7, #4]
+     1b6:	e9d3 0100 	ldrd	r0, r1, [r3]
+     1ba:	f04f 0200 	mov.w	r2, #0
+     1be:	4b2d      	ldr	r3, [pc, #180]	@ (274 <encode_vehicle_speed+0xdc>)
+     1c0:	f000 fe58 	bl	e74 <__aeabi_dmul>
+     1c4:	4602      	mov	r2, r0
+     1c6:	460b      	mov	r3, r1
+     1c8:	4610      	mov	r0, r2
+     1ca:	4619      	mov	r1, r3
+     1cc:	f64f 73ff 	movw	r3, #65535	@ 0xffff
+     1d0:	2200      	movs	r2, #0
+     1d2:	f7ff ff73 	bl	bc <clampl>
+     1d6:	4603      	mov	r3, r0
+     1d8:	b29b      	uxth	r3, r3
+     1da:	4619      	mov	r1, r3
+     1dc:	4620      	mov	r0, r4
+     1de:	f7ff ff57 	bl	90 <put_u16>
+    put_u16(f->data + 2, (uint16_t)(int16_t)clampl(m->accel_mps2 * 100.0, -32768, 32767));
+     1e2:	683b      	ldr	r3, [r7, #0]
+     1e4:	3305      	adds	r3, #5
+     1e6:	1c9c      	adds	r4, r3, #2
+     1e8:	687b      	ldr	r3, [r7, #4]
+     1ea:	e9d3 0102 	ldrd	r0, r1, [r3, #8]
+     1ee:	f04f 0200 	mov.w	r2, #0
+     1f2:	4b20      	ldr	r3, [pc, #128]	@ (274 <encode_vehicle_speed+0xdc>)
+     1f4:	f000 fe3e 	bl	e74 <__aeabi_dmul>
+     1f8:	4602      	mov	r2, r0
+     1fa:	460b      	mov	r3, r1
+     1fc:	4610      	mov	r0, r2
+     1fe:	4619      	mov	r1, r3
+     200:	f647 73ff 	movw	r3, #32767	@ 0x7fff
+     204:	4a1c      	ldr	r2, [pc, #112]	@ (278 <encode_vehicle_speed+0xe0>)
+     206:	f7ff ff59 	bl	bc <clampl>
+     20a:	4603      	mov	r3, r0
+     20c:	b29b      	uxth	r3, r3
+     20e:	4619      	mov	r1, r3
+     210:	4620      	mov	r0, r4
+     212:	f7ff ff3d 	bl	90 <put_u16>
+    put_u16(f->data + 4, (uint16_t)(int16_t)clampl(m->grade_pct * 10.0, -32768, 32767));
+     216:	683b      	ldr	r3, [r7, #0]
+     218:	3305      	adds	r3, #5
+     21a:	1d1c      	adds	r4, r3, #4
+     21c:	687b      	ldr	r3, [r7, #4]
+     21e:	e9d3 0104 	ldrd	r0, r1, [r3, #16]
+     222:	f04f 0200 	mov.w	r2, #0
+     226:	4b15      	ldr	r3, [pc, #84]	@ (27c <encode_vehicle_speed+0xe4>)
+     228:	f000 fe24 	bl	e74 <__aeabi_dmul>
+     22c:	4602      	mov	r2, r0
+     22e:	460b      	mov	r3, r1
+     230:	4610      	mov	r0, r2
+     232:	4619      	mov	r1, r3
+     234:	f647 73ff 	movw	r3, #32767	@ 0x7fff
+     238:	4a0f      	ldr	r2, [pc, #60]	@ (278 <encode_vehicle_speed+0xe0>)
+     23a:	f7ff ff3f 	bl	bc <clampl>
+     23e:	4603      	mov	r3, r0
+     240:	b29b      	uxth	r3, r3
+     242:	4619      	mov	r1, r3
+     244:	4620      	mov	r0, r4
+     246:	f7ff ff23 	bl	90 <put_u16>
+    f->data[6] = m->counter & 0x0F;
+     24a:	687b      	ldr	r3, [r7, #4]
+     24c:	7e1b      	ldrb	r3, [r3, #24]
+     24e:	f003 030f 	and.w	r3, r3, #15
+     252:	b2da      	uxtb	r2, r3
+     254:	683b      	ldr	r3, [r7, #0]
+     256:	72da      	strb	r2, [r3, #11]
+    f->data[7] = msg_checksum(f->data);
+     258:	683b      	ldr	r3, [r7, #0]
+     25a:	3305      	adds	r3, #5
+     25c:	4618      	mov	r0, r3
+     25e:	f7ff ff7f 	bl	160 <msg_checksum>
+     262:	4603      	mov	r3, r0
+     264:	461a      	mov	r2, r3
+     266:	683b      	ldr	r3, [r7, #0]
+     268:	731a      	strb	r2, [r3, #12]
+}
+     26a:	bf00      	nop
+     26c:	370c      	adds	r7, #12
+     26e:	46bd      	mov	sp, r7
+     270:	bd90      	pop	{r4, r7, pc}
+     272:	bf00      	nop
+     274:	40590000 	.word	0x40590000
+     278:	ffff8000 	.word	0xffff8000
+     27c:	40240000 	.word	0x40240000
+
+00000280 <led_init>:
+#define LED_MASK (1u << 0)
+
+static uint8_t s_counter;        /* 0..15, lets receivers spot stale frames */
+
+static void led_init(void)
+{
+     280:	b480      	push	{r7}
+     282:	af00      	add	r7, sp, #0
+    SYSCTL_RCGC2 |= RCGC2_GPIOF;
+     284:	4b0b      	ldr	r3, [pc, #44]	@ (2b4 <led_init+0x34>)
+     286:	681b      	ldr	r3, [r3, #0]
+     288:	4a0a      	ldr	r2, [pc, #40]	@ (2b4 <led_init+0x34>)
+     28a:	f043 0320 	orr.w	r3, r3, #32
+     28e:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;
+     290:	4b08      	ldr	r3, [pc, #32]	@ (2b4 <led_init+0x34>)
+     292:	681b      	ldr	r3, [r3, #0]
+    GPIO_DIR(GPIOF_BASE) |= LED_MASK;
+     294:	4b08      	ldr	r3, [pc, #32]	@ (2b8 <led_init+0x38>)
+     296:	681b      	ldr	r3, [r3, #0]
+     298:	4a07      	ldr	r2, [pc, #28]	@ (2b8 <led_init+0x38>)
+     29a:	f043 0301 	orr.w	r3, r3, #1
+     29e:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOF_BASE) |= LED_MASK;
+     2a0:	4b06      	ldr	r3, [pc, #24]	@ (2bc <led_init+0x3c>)
+     2a2:	681b      	ldr	r3, [r3, #0]
+     2a4:	4a05      	ldr	r2, [pc, #20]	@ (2bc <led_init+0x3c>)
+     2a6:	f043 0301 	orr.w	r3, r3, #1
+     2aa:	6013      	str	r3, [r2, #0]
+}
+     2ac:	bf00      	nop
+     2ae:	46bd      	mov	sp, r7
+     2b0:	bc80      	pop	{r7}
+     2b2:	4770      	bx	lr
+     2b4:	400fe108 	.word	0x400fe108
+     2b8:	40025400 	.word	0x40025400
+     2bc:	4002551c 	.word	0x4002551c
+
+000002c0 <print_frame>:
+
+static void print_frame(const can_frame_t *f)
+{
+     2c0:	b580      	push	{r7, lr}
+     2c2:	b084      	sub	sp, #16
+     2c4:	af00      	add	r7, sp, #0
+     2c6:	6078      	str	r0, [r7, #4]
+    uart_puts("CAN ");
+     2c8:	4813      	ldr	r0, [pc, #76]	@ (318 <print_frame+0x58>)
+     2ca:	f000 fb03 	bl	8d4 <uart_puts>
+    uart_put_hex(f->id, 3);
+     2ce:	687b      	ldr	r3, [r7, #4]
+     2d0:	681b      	ldr	r3, [r3, #0]
+     2d2:	2103      	movs	r1, #3
+     2d4:	4618      	mov	r0, r3
+     2d6:	f000 fb65 	bl	9a4 <uart_put_hex>
+    uart_putc('#');
+     2da:	2023      	movs	r0, #35	@ 0x23
+     2dc:	f000 fae2 	bl	8a4 <uart_putc>
+    for (int i = 0; i < f->dlc; i++) {
+     2e0:	2300      	movs	r3, #0
+     2e2:	60fb      	str	r3, [r7, #12]
+     2e4:	e00b      	b.n	2fe <print_frame+0x3e>
+        uart_put_hex(f->data[i], 2);
+     2e6:	687a      	ldr	r2, [r7, #4]
+     2e8:	68fb      	ldr	r3, [r7, #12]
+     2ea:	4413      	add	r3, r2
+     2ec:	3305      	adds	r3, #5
+     2ee:	781b      	ldrb	r3, [r3, #0]
+     2f0:	2102      	movs	r1, #2
+     2f2:	4618      	mov	r0, r3
+     2f4:	f000 fb56 	bl	9a4 <uart_put_hex>
+    for (int i = 0; i < f->dlc; i++) {
+     2f8:	68fb      	ldr	r3, [r7, #12]
+     2fa:	3301      	adds	r3, #1
+     2fc:	60fb      	str	r3, [r7, #12]
+     2fe:	687b      	ldr	r3, [r7, #4]
+     300:	791b      	ldrb	r3, [r3, #4]
+     302:	461a      	mov	r2, r3
+     304:	68fb      	ldr	r3, [r7, #12]
+     306:	4293      	cmp	r3, r2
+     308:	dbed      	blt.n	2e6 <print_frame+0x26>
+    }
+    uart_puts("\n");
+     30a:	4804      	ldr	r0, [pc, #16]	@ (31c <print_frame+0x5c>)
+     30c:	f000 fae2 	bl	8d4 <uart_puts>
+}
+     310:	bf00      	nop
+     312:	3710      	adds	r7, #16
+     314:	46bd      	mov	sp, r7
+     316:	bd80      	pop	{r7, pc}
+     318:	000013f8 	.word	0x000013f8
+     31c:	00001400 	.word	0x00001400
+
+00000320 <task_100ms>:
+
+static void task_100ms(uint32_t now)
+{
+     320:	b580      	push	{r7, lr}
+     322:	b094      	sub	sp, #80	@ 0x50
+     324:	af00      	add	r7, sp, #0
+     326:	6078      	str	r0, [r7, #4]
+    uint8_t raw[3];
+    for (uint8_t ch = 0; ch < 3u; ch++) {
+     328:	2300      	movs	r3, #0
+     32a:	f887 304f 	strb.w	r3, [r7, #79]	@ 0x4f
+     32e:	e01e      	b.n	36e <task_100ms+0x4e>
+        if (max1111_read(ch, &raw[ch]) != 0) {
+     330:	f897 304f 	ldrb.w	r3, [r7, #79]	@ 0x4f
+     334:	f107 023c 	add.w	r2, r7, #60	@ 0x3c
+     338:	441a      	add	r2, r3
+     33a:	f897 304f 	ldrb.w	r3, [r7, #79]	@ 0x4f
+     33e:	4611      	mov	r1, r2
+     340:	4618      	mov	r0, r3
+     342:	f000 f997 	bl	674 <max1111_read>
+     346:	4603      	mov	r3, r0
+     348:	2b00      	cmp	r3, #0
+     34a:	d00b      	beq.n	364 <task_100ms+0x44>
+            uart_puts("ADC read error on channel ");
+     34c:	4859      	ldr	r0, [pc, #356]	@ (4b4 <task_100ms+0x194>)
+     34e:	f000 fac1 	bl	8d4 <uart_puts>
+            uart_put_dec(ch);
+     352:	f897 304f 	ldrb.w	r3, [r7, #79]	@ 0x4f
+     356:	4618      	mov	r0, r3
+     358:	f000 fad8 	bl	90c <uart_put_dec>
+            uart_puts("\n");
+     35c:	4856      	ldr	r0, [pc, #344]	@ (4b8 <task_100ms+0x198>)
+     35e:	f000 fab9 	bl	8d4 <uart_puts>
+     362:	e0a4      	b.n	4ae <task_100ms+0x18e>
+    for (uint8_t ch = 0; ch < 3u; ch++) {
+     364:	f897 304f 	ldrb.w	r3, [r7, #79]	@ 0x4f
+     368:	3301      	adds	r3, #1
+     36a:	f887 304f 	strb.w	r3, [r7, #79]	@ 0x4f
+     36e:	f897 304f 	ldrb.w	r3, [r7, #79]	@ 0x4f
+     372:	2b02      	cmp	r3, #2
+     374:	d9dc      	bls.n	330 <task_100ms+0x10>
+            return;                    /* a real ECU would set a fault flag (DTC) */
+        }
+    }
+
+    int32_t speed = speed_centi_kph(adc_counts_to_mv(raw[0]));   /* 0.01 km/h */
+     376:	f897 303c 	ldrb.w	r3, [r7, #60]	@ 0x3c
+     37a:	4618      	mov	r0, r3
+     37c:	f000 f9bc 	bl	6f8 <adc_counts_to_mv>
+     380:	4603      	mov	r3, r0
+     382:	4618      	mov	r0, r3
+     384:	f000 f9d2 	bl	72c <speed_centi_kph>
+     388:	64b8      	str	r0, [r7, #72]	@ 0x48
+    int32_t accel = accel_centi_mps2(adc_counts_to_mv(raw[1]));  /* 0.01 m/s2 */
+     38a:	f897 303d 	ldrb.w	r3, [r7, #61]	@ 0x3d
+     38e:	4618      	mov	r0, r3
+     390:	f000 f9b2 	bl	6f8 <adc_counts_to_mv>
+     394:	4603      	mov	r3, r0
+     396:	4618      	mov	r0, r3
+     398:	f000 f9e0 	bl	75c <accel_centi_mps2>
+     39c:	6478      	str	r0, [r7, #68]	@ 0x44
+    int32_t grade = grade_deci_pct(adc_counts_to_mv(raw[2]));    /* 0.1 %     */
+     39e:	f897 303e 	ldrb.w	r3, [r7, #62]	@ 0x3e
+     3a2:	4618      	mov	r0, r3
+     3a4:	f000 f9a8 	bl	6f8 <adc_counts_to_mv>
+     3a8:	4603      	mov	r3, r0
+     3aa:	4618      	mov	r0, r3
+     3ac:	f000 f9f0 	bl	790 <grade_deci_pct>
+     3b0:	6438      	str	r0, [r7, #64]	@ 0x40
+
+    /* Hand over to virtual-ecu's message code. It works in double, which this
+     * chip does in software: see the map file in Lab 6 for the cost. */
+    msg_vehicle_speed_t msg = {
+        .speed_kph  = speed / 100.0,
+     3b2:	6cb8      	ldr	r0, [r7, #72]	@ 0x48
+     3b4:	f000 fcf4 	bl	da0 <__aeabi_i2d>
+     3b8:	f04f 0200 	mov.w	r2, #0
+     3bc:	4b3f      	ldr	r3, [pc, #252]	@ (4bc <task_100ms+0x19c>)
+     3be:	f000 fe83 	bl	10c8 <__aeabi_ddiv>
+     3c2:	4602      	mov	r2, r0
+     3c4:	460b      	mov	r3, r1
+    msg_vehicle_speed_t msg = {
+     3c6:	e9c7 2306 	strd	r2, r3, [r7, #24]
+        .accel_mps2 = accel / 100.0,
+     3ca:	6c78      	ldr	r0, [r7, #68]	@ 0x44
+     3cc:	f000 fce8 	bl	da0 <__aeabi_i2d>
+     3d0:	f04f 0200 	mov.w	r2, #0
+     3d4:	4b39      	ldr	r3, [pc, #228]	@ (4bc <task_100ms+0x19c>)
+     3d6:	f000 fe77 	bl	10c8 <__aeabi_ddiv>
+     3da:	4602      	mov	r2, r0
+     3dc:	460b      	mov	r3, r1
+    msg_vehicle_speed_t msg = {
+     3de:	e9c7 2308 	strd	r2, r3, [r7, #32]
+        .grade_pct  = grade / 10.0,
+     3e2:	6c38      	ldr	r0, [r7, #64]	@ 0x40
+     3e4:	f000 fcdc 	bl	da0 <__aeabi_i2d>
+     3e8:	f04f 0200 	mov.w	r2, #0
+     3ec:	4b34      	ldr	r3, [pc, #208]	@ (4c0 <task_100ms+0x1a0>)
+     3ee:	f000 fe6b 	bl	10c8 <__aeabi_ddiv>
+     3f2:	4602      	mov	r2, r0
+     3f4:	460b      	mov	r3, r1
+    msg_vehicle_speed_t msg = {
+     3f6:	e9c7 230a 	strd	r2, r3, [r7, #40]	@ 0x28
+     3fa:	4b32      	ldr	r3, [pc, #200]	@ (4c4 <task_100ms+0x1a4>)
+     3fc:	781b      	ldrb	r3, [r3, #0]
+     3fe:	f887 3030 	strb.w	r3, [r7, #48]	@ 0x30
+        .counter    = s_counter,
+    };
+    s_counter = (uint8_t)((s_counter + 1u) & 0x0Fu);
+     402:	4b30      	ldr	r3, [pc, #192]	@ (4c4 <task_100ms+0x1a4>)
+     404:	781b      	ldrb	r3, [r3, #0]
+     406:	3301      	adds	r3, #1
+     408:	b2db      	uxtb	r3, r3
+     40a:	f003 030f 	and.w	r3, r3, #15
+     40e:	b2da      	uxtb	r2, r3
+     410:	4b2c      	ldr	r3, [pc, #176]	@ (4c4 <task_100ms+0x1a4>)
+     412:	701a      	strb	r2, [r3, #0]
+
+    can_frame_t frame;
+    encode_vehicle_speed(&msg, &frame);
+     414:	f107 0208 	add.w	r2, r7, #8
+     418:	f107 0318 	add.w	r3, r7, #24
+     41c:	4611      	mov	r1, r2
+     41e:	4618      	mov	r0, r3
+     420:	f7ff feba 	bl	198 <encode_vehicle_speed>
+
+    uart_puts("[t=");
+     424:	4828      	ldr	r0, [pc, #160]	@ (4c8 <task_100ms+0x1a8>)
+     426:	f000 fa55 	bl	8d4 <uart_puts>
+    uart_put_dec((int32_t)now);
+     42a:	687b      	ldr	r3, [r7, #4]
+     42c:	4618      	mov	r0, r3
+     42e:	f000 fa6d 	bl	90c <uart_put_dec>
+    uart_puts(" ms] ADC 0x");
+     432:	4826      	ldr	r0, [pc, #152]	@ (4cc <task_100ms+0x1ac>)
+     434:	f000 fa4e 	bl	8d4 <uart_puts>
+    uart_put_hex(raw[0], 2);
+     438:	f897 303c 	ldrb.w	r3, [r7, #60]	@ 0x3c
+     43c:	2102      	movs	r1, #2
+     43e:	4618      	mov	r0, r3
+     440:	f000 fab0 	bl	9a4 <uart_put_hex>
+    uart_puts(" 0x");
+     444:	4822      	ldr	r0, [pc, #136]	@ (4d0 <task_100ms+0x1b0>)
+     446:	f000 fa45 	bl	8d4 <uart_puts>
+    uart_put_hex(raw[1], 2);
+     44a:	f897 303d 	ldrb.w	r3, [r7, #61]	@ 0x3d
+     44e:	2102      	movs	r1, #2
+     450:	4618      	mov	r0, r3
+     452:	f000 faa7 	bl	9a4 <uart_put_hex>
+    uart_puts(" 0x");
+     456:	481e      	ldr	r0, [pc, #120]	@ (4d0 <task_100ms+0x1b0>)
+     458:	f000 fa3c 	bl	8d4 <uart_puts>
+    uart_put_hex(raw[2], 2);
+     45c:	f897 303e 	ldrb.w	r3, [r7, #62]	@ 0x3e
+     460:	2102      	movs	r1, #2
+     462:	4618      	mov	r0, r3
+     464:	f000 fa9e 	bl	9a4 <uart_put_hex>
+    uart_puts(" -> speed ");
+     468:	481a      	ldr	r0, [pc, #104]	@ (4d4 <task_100ms+0x1b4>)
+     46a:	f000 fa33 	bl	8d4 <uart_puts>
+    uart_put_fixed(speed, 2);
+     46e:	2102      	movs	r1, #2
+     470:	6cb8      	ldr	r0, [r7, #72]	@ 0x48
+     472:	f000 fab9 	bl	9e8 <uart_put_fixed>
+    uart_puts(" km/h, accel ");
+     476:	4818      	ldr	r0, [pc, #96]	@ (4d8 <task_100ms+0x1b8>)
+     478:	f000 fa2c 	bl	8d4 <uart_puts>
+    uart_put_fixed(accel, 2);
+     47c:	2102      	movs	r1, #2
+     47e:	6c78      	ldr	r0, [r7, #68]	@ 0x44
+     480:	f000 fab2 	bl	9e8 <uart_put_fixed>
+    uart_puts(" m/s2, grade ");
+     484:	4815      	ldr	r0, [pc, #84]	@ (4dc <task_100ms+0x1bc>)
+     486:	f000 fa25 	bl	8d4 <uart_puts>
+    uart_put_fixed(grade, 1);
+     48a:	2101      	movs	r1, #1
+     48c:	6c38      	ldr	r0, [r7, #64]	@ 0x40
+     48e:	f000 faab 	bl	9e8 <uart_put_fixed>
+    uart_puts(" %\n");
+     492:	4813      	ldr	r0, [pc, #76]	@ (4e0 <task_100ms+0x1c0>)
+     494:	f000 fa1e 	bl	8d4 <uart_puts>
+    print_frame(&frame);
+     498:	f107 0308 	add.w	r3, r7, #8
+     49c:	4618      	mov	r0, r3
+     49e:	f7ff ff0f 	bl	2c0 <print_frame>
+
+    GPIO_DATA(GPIOF_BASE) ^= LED_MASK;   /* heartbeat */
+     4a2:	4b10      	ldr	r3, [pc, #64]	@ (4e4 <task_100ms+0x1c4>)
+     4a4:	681b      	ldr	r3, [r3, #0]
+     4a6:	4a0f      	ldr	r2, [pc, #60]	@ (4e4 <task_100ms+0x1c4>)
+     4a8:	f083 0301 	eor.w	r3, r3, #1
+     4ac:	6013      	str	r3, [r2, #0]
+}
+     4ae:	3750      	adds	r7, #80	@ 0x50
+     4b0:	46bd      	mov	sp, r7
+     4b2:	bd80      	pop	{r7, pc}
+     4b4:	00001404 	.word	0x00001404
+     4b8:	00001400 	.word	0x00001400
+     4bc:	40590000 	.word	0x40590000
+     4c0:	40240000 	.word	0x40240000
+     4c4:	20000000 	.word	0x20000000
+     4c8:	00001420 	.word	0x00001420
+     4cc:	00001424 	.word	0x00001424
+     4d0:	00001430 	.word	0x00001430
+     4d4:	00001434 	.word	0x00001434
+     4d8:	00001440 	.word	0x00001440
+     4dc:	00001450 	.word	0x00001450
+     4e0:	00001460 	.word	0x00001460
+     4e4:	400253fc 	.word	0x400253fc
+
+000004e8 <main>:
+
+int main(void)
+{
+     4e8:	b580      	push	{r7, lr}
+     4ea:	b082      	sub	sp, #8
+     4ec:	af00      	add	r7, sp, #0
+    uart_init();
+     4ee:	f000 f999 	bl	824 <uart_init>
+    led_init();
+     4f2:	f7ff fec5 	bl	280 <led_init>
+    spi_init();
+     4f6:	f000 f81b 	bl	530 <spi_init>
+    tick_init_1ms();
+     4fa:	f000 fae9 	bl	ad0 <tick_init_1ms>
+    uart_puts("\nLab 5: sensor ECU. Reading the MAX1111 ADC over SPI every 100 ms\n");
+     4fe:	480a      	ldr	r0, [pc, #40]	@ (528 <main+0x40>)
+     500:	f000 f9e8 	bl	8d4 <uart_puts>
+
+    uint32_t next_100ms = 100u;
+     504:	2364      	movs	r3, #100	@ 0x64
+     506:	607b      	str	r3, [r7, #4]
+    while (1) {
+        uint32_t now = g_ms;
+     508:	4b08      	ldr	r3, [pc, #32]	@ (52c <main+0x44>)
+     50a:	681b      	ldr	r3, [r3, #0]
+     50c:	603b      	str	r3, [r7, #0]
+        if ((int32_t)(now - next_100ms) >= 0) {
+     50e:	683a      	ldr	r2, [r7, #0]
+     510:	687b      	ldr	r3, [r7, #4]
+     512:	1ad3      	subs	r3, r2, r3
+     514:	2b00      	cmp	r3, #0
+     516:	db05      	blt.n	524 <main+0x3c>
+            next_100ms += 100u;
+     518:	687b      	ldr	r3, [r7, #4]
+     51a:	3364      	adds	r3, #100	@ 0x64
+     51c:	607b      	str	r3, [r7, #4]
+            task_100ms(now);
+     51e:	6838      	ldr	r0, [r7, #0]
+     520:	f7ff fefe 	bl	320 <task_100ms>
+        }
+        __asm volatile ("wfi");
+     524:	bf30      	wfi
+    while (1) {
+     526:	e7ef      	b.n	508 <main+0x20>
+     528:	00001464 	.word	0x00001464
+     52c:	20000004 	.word	0x20000004
+
+00000530 <spi_init>:
+#include "lm3s6965.h"
+
+#define PIN(n) (1u << (n))
+
+void spi_init(void)
+{
+     530:	b480      	push	{r7}
+     532:	af00      	add	r7, sp, #0
+    /* 1. Clocks on: the SSI0 block, and GPIO ports A (SPI pins) and C. */
+    SYSCTL_RCGC1 |= RCGC1_SSI0;
+     534:	4b24      	ldr	r3, [pc, #144]	@ (5c8 <spi_init+0x98>)
+     536:	681b      	ldr	r3, [r3, #0]
+     538:	4a23      	ldr	r2, [pc, #140]	@ (5c8 <spi_init+0x98>)
+     53a:	f043 0310 	orr.w	r3, r3, #16
+     53e:	6013      	str	r3, [r2, #0]
+    SYSCTL_RCGC2 |= RCGC2_GPIOA | RCGC2_GPIOC;
+     540:	4b22      	ldr	r3, [pc, #136]	@ (5cc <spi_init+0x9c>)
+     542:	681b      	ldr	r3, [r3, #0]
+     544:	4a21      	ldr	r2, [pc, #132]	@ (5cc <spi_init+0x9c>)
+     546:	f043 0305 	orr.w	r3, r3, #5
+     54a:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;
+     54c:	4b1f      	ldr	r3, [pc, #124]	@ (5cc <spi_init+0x9c>)
+     54e:	681b      	ldr	r3, [r3, #0]
+
+    /* 2. Pins: PA2 = SCLK, PA4 = MISO, PA5 = MOSI are handed to the SSI block.
+     *    PA3 = chip select, driven by us as a plain output (idle high). */
+    GPIO_AFSEL(GPIOA_BASE) |= PIN(2) | PIN(4) | PIN(5);
+     550:	4b1f      	ldr	r3, [pc, #124]	@ (5d0 <spi_init+0xa0>)
+     552:	681b      	ldr	r3, [r3, #0]
+     554:	4a1e      	ldr	r2, [pc, #120]	@ (5d0 <spi_init+0xa0>)
+     556:	f043 0334 	orr.w	r3, r3, #52	@ 0x34
+     55a:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOA_BASE)   |= PIN(2) | PIN(3) | PIN(4) | PIN(5);
+     55c:	4b1d      	ldr	r3, [pc, #116]	@ (5d4 <spi_init+0xa4>)
+     55e:	681b      	ldr	r3, [r3, #0]
+     560:	4a1c      	ldr	r2, [pc, #112]	@ (5d4 <spi_init+0xa4>)
+     562:	f043 033c 	orr.w	r3, r3, #60	@ 0x3c
+     566:	6013      	str	r3, [r2, #0]
+    GPIO_DIR(GPIOA_BASE)   |= PIN(3);
+     568:	4b1b      	ldr	r3, [pc, #108]	@ (5d8 <spi_init+0xa8>)
+     56a:	681b      	ldr	r3, [r3, #0]
+     56c:	4a1a      	ldr	r2, [pc, #104]	@ (5d8 <spi_init+0xa8>)
+     56e:	f043 0308 	orr.w	r3, r3, #8
+     572:	6013      	str	r3, [r2, #0]
+    GPIO_DATA(GPIOA_BASE)  |= PIN(3);
+     574:	4b19      	ldr	r3, [pc, #100]	@ (5dc <spi_init+0xac>)
+     576:	681b      	ldr	r3, [r3, #0]
+     578:	4a18      	ldr	r2, [pc, #96]	@ (5dc <spi_init+0xac>)
+     57a:	f043 0308 	orr.w	r3, r3, #8
+     57e:	6013      	str	r3, [r2, #0]
+
+    /* 3. QEMU board detail: this board also has a small OLED screen on the
+     *    same SPI wires, and QEMU keeps it always listening. Pin PC7 is the
+     *    screen's "data/command" input: high = "these bytes are pixels", so
+     *    it quietly ignores our sensor traffic instead of complaining. */
+    GPIO_DIR(GPIOC_BASE)  |= PIN(7);
+     580:	4b17      	ldr	r3, [pc, #92]	@ (5e0 <spi_init+0xb0>)
+     582:	681b      	ldr	r3, [r3, #0]
+     584:	4a16      	ldr	r2, [pc, #88]	@ (5e0 <spi_init+0xb0>)
+     586:	f043 0380 	orr.w	r3, r3, #128	@ 0x80
+     58a:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOC_BASE)  |= PIN(7);
+     58c:	4b15      	ldr	r3, [pc, #84]	@ (5e4 <spi_init+0xb4>)
+     58e:	681b      	ldr	r3, [r3, #0]
+     590:	4a14      	ldr	r2, [pc, #80]	@ (5e4 <spi_init+0xb4>)
+     592:	f043 0380 	orr.w	r3, r3, #128	@ 0x80
+     596:	6013      	str	r3, [r2, #0]
+    GPIO_DATA(GPIOC_BASE) |= PIN(7);
+     598:	4b13      	ldr	r3, [pc, #76]	@ (5e8 <spi_init+0xb8>)
+     59a:	681b      	ldr	r3, [r3, #0]
+     59c:	4a12      	ldr	r2, [pc, #72]	@ (5e8 <spi_init+0xb8>)
+     59e:	f043 0380 	orr.w	r3, r3, #128	@ 0x80
+     5a2:	6013      	str	r3, [r2, #0]
+
+    /* 4. Configure the SSI block while it is switched off.
+     *    Bit rate = 12.5 MHz / (CPSR * (1 + SCR)) = 12.5 MHz / (10 * 2) = 625 kHz
+     *    CR0: SCR=1 (bits 15:8), SPH=0 and SPO=0 ("SPI mode 0"),
+     *         FRF=0 (Freescale SPI format), DSS=7 (8 bits per frame). */
+    SSI0_CR1  = 0u;                      /* off, and "master" (we are the boss) */
+     5a4:	4b11      	ldr	r3, [pc, #68]	@ (5ec <spi_init+0xbc>)
+     5a6:	2200      	movs	r2, #0
+     5a8:	601a      	str	r2, [r3, #0]
+    SSI0_CPSR = 10u;
+     5aa:	4b11      	ldr	r3, [pc, #68]	@ (5f0 <spi_init+0xc0>)
+     5ac:	220a      	movs	r2, #10
+     5ae:	601a      	str	r2, [r3, #0]
+    SSI0_CR0  = (1u << 8) | 0x7u;
+     5b0:	4b10      	ldr	r3, [pc, #64]	@ (5f4 <spi_init+0xc4>)
+     5b2:	f240 1207 	movw	r2, #263	@ 0x107
+     5b6:	601a      	str	r2, [r3, #0]
+    SSI0_CR1  = SSI_CR1_SSE;             /* switch on */
+     5b8:	4b0c      	ldr	r3, [pc, #48]	@ (5ec <spi_init+0xbc>)
+     5ba:	2202      	movs	r2, #2
+     5bc:	601a      	str	r2, [r3, #0]
+}
+     5be:	bf00      	nop
+     5c0:	46bd      	mov	sp, r7
+     5c2:	bc80      	pop	{r7}
+     5c4:	4770      	bx	lr
+     5c6:	bf00      	nop
+     5c8:	400fe104 	.word	0x400fe104
+     5cc:	400fe108 	.word	0x400fe108
+     5d0:	40004420 	.word	0x40004420
+     5d4:	4000451c 	.word	0x4000451c
+     5d8:	40004400 	.word	0x40004400
+     5dc:	400043fc 	.word	0x400043fc
+     5e0:	40006400 	.word	0x40006400
+     5e4:	4000651c 	.word	0x4000651c
+     5e8:	400063fc 	.word	0x400063fc
+     5ec:	40008004 	.word	0x40008004
+     5f0:	40008010 	.word	0x40008010
+     5f4:	40008000 	.word	0x40008000
+
+000005f8 <spi_select>:
+
+void spi_select(void)
+{
+     5f8:	b480      	push	{r7}
+     5fa:	af00      	add	r7, sp, #0
+    GPIO_DATA(GPIOA_BASE) &= ~PIN(3);    /* CS low: the sensor listens */
+     5fc:	4b04      	ldr	r3, [pc, #16]	@ (610 <spi_select+0x18>)
+     5fe:	681b      	ldr	r3, [r3, #0]
+     600:	4a03      	ldr	r2, [pc, #12]	@ (610 <spi_select+0x18>)
+     602:	f023 0308 	bic.w	r3, r3, #8
+     606:	6013      	str	r3, [r2, #0]
+}
+     608:	bf00      	nop
+     60a:	46bd      	mov	sp, r7
+     60c:	bc80      	pop	{r7}
+     60e:	4770      	bx	lr
+     610:	400043fc 	.word	0x400043fc
+
+00000614 <spi_deselect>:
+
+void spi_deselect(void)
+{
+     614:	b480      	push	{r7}
+     616:	af00      	add	r7, sp, #0
+    GPIO_DATA(GPIOA_BASE) |= PIN(3);     /* CS high: the sensor stops listening */
+     618:	4b04      	ldr	r3, [pc, #16]	@ (62c <spi_deselect+0x18>)
+     61a:	681b      	ldr	r3, [r3, #0]
+     61c:	4a03      	ldr	r2, [pc, #12]	@ (62c <spi_deselect+0x18>)
+     61e:	f043 0308 	orr.w	r3, r3, #8
+     622:	6013      	str	r3, [r2, #0]
+}
+     624:	bf00      	nop
+     626:	46bd      	mov	sp, r7
+     628:	bc80      	pop	{r7}
+     62a:	4770      	bx	lr
+     62c:	400043fc 	.word	0x400043fc
+
+00000630 <spi_transfer>:
+
+uint8_t spi_transfer(uint8_t out)
+{
+     630:	b480      	push	{r7}
+     632:	b083      	sub	sp, #12
+     634:	af00      	add	r7, sp, #0
+     636:	4603      	mov	r3, r0
+     638:	71fb      	strb	r3, [r7, #7]
+    while (!(SSI0_SR & SSI_SR_TNF)) {    /* wait for room in the transmit queue */
+     63a:	bf00      	nop
+     63c:	4b0b      	ldr	r3, [pc, #44]	@ (66c <spi_transfer+0x3c>)
+     63e:	681b      	ldr	r3, [r3, #0]
+     640:	f003 0302 	and.w	r3, r3, #2
+     644:	2b00      	cmp	r3, #0
+     646:	d0f9      	beq.n	63c <spi_transfer+0xc>
+    }
+    SSI0_DR = out;                       /* this starts the clock: 8 bits go out... */
+     648:	4a09      	ldr	r2, [pc, #36]	@ (670 <spi_transfer+0x40>)
+     64a:	79fb      	ldrb	r3, [r7, #7]
+     64c:	6013      	str	r3, [r2, #0]
+    while (!(SSI0_SR & SSI_SR_RNE)) {    /* ...and 8 bits come back at the same time */
+     64e:	bf00      	nop
+     650:	4b06      	ldr	r3, [pc, #24]	@ (66c <spi_transfer+0x3c>)
+     652:	681b      	ldr	r3, [r3, #0]
+     654:	f003 0304 	and.w	r3, r3, #4
+     658:	2b00      	cmp	r3, #0
+     65a:	d0f9      	beq.n	650 <spi_transfer+0x20>
+    }
+    return (uint8_t)(SSI0_DR & 0xFFu);
+     65c:	4b04      	ldr	r3, [pc, #16]	@ (670 <spi_transfer+0x40>)
+     65e:	681b      	ldr	r3, [r3, #0]
+     660:	b2db      	uxtb	r3, r3
+}
+     662:	4618      	mov	r0, r3
+     664:	370c      	adds	r7, #12
+     666:	46bd      	mov	sp, r7
+     668:	bc80      	pop	{r7}
+     66a:	4770      	bx	lr
+     66c:	4000800c 	.word	0x4000800c
+     670:	40008008 	.word	0x40008008
+
+00000674 <max1111_read>:
+/* Channel-select bits (SEL2 = bit 6, SEL1 = bit 5) as QEMU's model of the
+ * chip decodes them. On a real board, take them from the datasheet table. */
+static const uint8_t channel_bits[4] = { 0x00u, 0x40u, 0x20u, 0x60u };
+
+int max1111_read(uint8_t channel, uint8_t *counts)
+{
+     674:	b580      	push	{r7, lr}
+     676:	b084      	sub	sp, #16
+     678:	af00      	add	r7, sp, #0
+     67a:	4603      	mov	r3, r0
+     67c:	6039      	str	r1, [r7, #0]
+     67e:	71fb      	strb	r3, [r7, #7]
+    uint8_t control = CTRL_START | channel_bits[channel & 3u] |
+     680:	79fb      	ldrb	r3, [r7, #7]
+     682:	f003 0303 	and.w	r3, r3, #3
+     686:	4a1b      	ldr	r2, [pc, #108]	@ (6f4 <max1111_read+0x80>)
+     688:	5cd3      	ldrb	r3, [r2, r3]
+     68a:	f063 0370 	orn	r3, r3, #112	@ 0x70
+     68e:	73fb      	strb	r3, [r7, #15]
+                      CTRL_UNI | CTRL_SGL | CTRL_PD;
+
+    spi_select();
+     690:	f7ff ffb2 	bl	5f8 <spi_select>
+    (void)spi_transfer(control);     /* byte 1: the command        */
+     694:	7bfb      	ldrb	r3, [r7, #15]
+     696:	4618      	mov	r0, r3
+     698:	f7ff ffca 	bl	630 <spi_transfer>
+    uint8_t hi = spi_transfer(0x00); /* byte 2: top 6 result bits  */
+     69c:	2000      	movs	r0, #0
+     69e:	f7ff ffc7 	bl	630 <spi_transfer>
+     6a2:	4603      	mov	r3, r0
+     6a4:	73bb      	strb	r3, [r7, #14]
+    uint8_t lo = spi_transfer(0x00); /* byte 3: low 2 result bits  */
+     6a6:	2000      	movs	r0, #0
+     6a8:	f7ff ffc2 	bl	630 <spi_transfer>
+     6ac:	4603      	mov	r3, r0
+     6ae:	737b      	strb	r3, [r7, #13]
+    spi_deselect();
+     6b0:	f7ff ffb0 	bl	614 <spi_deselect>
+
+    if ((hi & 0xC0u) || (lo & 0x3Fu)) {
+     6b4:	7bbb      	ldrb	r3, [r7, #14]
+     6b6:	f003 03c0 	and.w	r3, r3, #192	@ 0xc0
+     6ba:	2b00      	cmp	r3, #0
+     6bc:	d104      	bne.n	6c8 <max1111_read+0x54>
+     6be:	7b7b      	ldrb	r3, [r7, #13]
+     6c0:	f003 033f 	and.w	r3, r3, #63	@ 0x3f
+     6c4:	2b00      	cmp	r3, #0
+     6c6:	d002      	beq.n	6ce <max1111_read+0x5a>
+        return -1;                   /* impossible reply: wiring or chip problem */
+     6c8:	f04f 33ff 	mov.w	r3, #4294967295	@ 0xffffffff
+     6cc:	e00d      	b.n	6ea <max1111_read+0x76>
+    }
+    *counts = (uint8_t)((hi << 2) | (lo >> 6));
+     6ce:	f997 300e 	ldrsb.w	r3, [r7, #14]
+     6d2:	009b      	lsls	r3, r3, #2
+     6d4:	b25a      	sxtb	r2, r3
+     6d6:	7b7b      	ldrb	r3, [r7, #13]
+     6d8:	099b      	lsrs	r3, r3, #6
+     6da:	b2db      	uxtb	r3, r3
+     6dc:	b25b      	sxtb	r3, r3
+     6de:	4313      	orrs	r3, r2
+     6e0:	b25b      	sxtb	r3, r3
+     6e2:	b2da      	uxtb	r2, r3
+     6e4:	683b      	ldr	r3, [r7, #0]
+     6e6:	701a      	strb	r2, [r3, #0]
+    return 0;
+     6e8:	2300      	movs	r3, #0
+}
+     6ea:	4618      	mov	r0, r3
+     6ec:	3710      	adds	r7, #16
+     6ee:	46bd      	mov	sp, r7
+     6f0:	bd80      	pop	{r7, pc}
+     6f2:	bf00      	nop
+     6f4:	000014a8 	.word	0x000014a8
+
+000006f8 <adc_counts_to_mv>:
+ * Pure functions with no hardware access, so they are easy to unit-test.
+ */
+#include "sensors.h"
+
+int32_t adc_counts_to_mv(uint8_t counts)
+{
+     6f8:	b480      	push	{r7}
+     6fa:	b083      	sub	sp, #12
+     6fc:	af00      	add	r7, sp, #0
+     6fe:	4603      	mov	r3, r0
+     700:	71fb      	strb	r3, [r7, #7]
+    return ((int32_t)counts * 3300 + 127) / 255;   /* +127 rounds to nearest */
+     702:	79fb      	ldrb	r3, [r7, #7]
+     704:	f640 42e4 	movw	r2, #3300	@ 0xce4
+     708:	fb02 f303 	mul.w	r3, r2, r3
+     70c:	337f      	adds	r3, #127	@ 0x7f
+     70e:	4a06      	ldr	r2, [pc, #24]	@ (728 <adc_counts_to_mv+0x30>)
+     710:	fb82 1203 	smull	r1, r2, r2, r3
+     714:	441a      	add	r2, r3
+     716:	11d2      	asrs	r2, r2, #7
+     718:	17db      	asrs	r3, r3, #31
+     71a:	1ad3      	subs	r3, r2, r3
+}
+     71c:	4618      	mov	r0, r3
+     71e:	370c      	adds	r7, #12
+     720:	46bd      	mov	sp, r7
+     722:	bc80      	pop	{r7}
+     724:	4770      	bx	lr
+     726:	bf00      	nop
+     728:	80808081 	.word	0x80808081
+
+0000072c <speed_centi_kph>:
+
+int32_t speed_centi_kph(int32_t mv)
+{
+     72c:	b480      	push	{r7}
+     72e:	b083      	sub	sp, #12
+     730:	af00      	add	r7, sp, #0
+     732:	6078      	str	r0, [r7, #4]
+    return mv * 25000 / 3300;                      /* 3300 mV -> 250.00 km/h */
+     734:	687b      	ldr	r3, [r7, #4]
+     736:	f246 12a8 	movw	r2, #25000	@ 0x61a8
+     73a:	fb02 f303 	mul.w	r3, r2, r3
+     73e:	4a06      	ldr	r2, [pc, #24]	@ (758 <speed_centi_kph+0x2c>)
+     740:	fb82 1203 	smull	r1, r2, r2, r3
+     744:	441a      	add	r2, r3
+     746:	12d2      	asrs	r2, r2, #11
+     748:	17db      	asrs	r3, r3, #31
+     74a:	1ad3      	subs	r3, r2, r3
+}
+     74c:	4618      	mov	r0, r3
+     74e:	370c      	adds	r7, #12
+     750:	46bd      	mov	sp, r7
+     752:	bc80      	pop	{r7}
+     754:	4770      	bx	lr
+     756:	bf00      	nop
+     758:	9ee009ef 	.word	0x9ee009ef
+
+0000075c <accel_centi_mps2>:
+
+int32_t accel_centi_mps2(int32_t mv)
+{
+     75c:	b480      	push	{r7}
+     75e:	b083      	sub	sp, #12
+     760:	af00      	add	r7, sp, #0
+     762:	6078      	str	r0, [r7, #4]
+    return (mv - 1650) * 1000 / 1650;              /* +-1650 mV -> +-10.00 m/s2 */
+     764:	687b      	ldr	r3, [r7, #4]
+     766:	f2a3 6372 	subw	r3, r3, #1650	@ 0x672
+     76a:	f44f 727a 	mov.w	r2, #1000	@ 0x3e8
+     76e:	fb02 f303 	mul.w	r3, r2, r3
+     772:	4a06      	ldr	r2, [pc, #24]	@ (78c <accel_centi_mps2+0x30>)
+     774:	fb82 1203 	smull	r1, r2, r2, r3
+     778:	441a      	add	r2, r3
+     77a:	1292      	asrs	r2, r2, #10
+     77c:	17db      	asrs	r3, r3, #31
+     77e:	1ad3      	subs	r3, r2, r3
+}
+     780:	4618      	mov	r0, r3
+     782:	370c      	adds	r7, #12
+     784:	46bd      	mov	sp, r7
+     786:	bc80      	pop	{r7}
+     788:	4770      	bx	lr
+     78a:	bf00      	nop
+     78c:	9ee009ef 	.word	0x9ee009ef
+
+00000790 <grade_deci_pct>:
+
+int32_t grade_deci_pct(int32_t mv)
+{
+     790:	b480      	push	{r7}
+     792:	b083      	sub	sp, #12
+     794:	af00      	add	r7, sp, #0
+     796:	6078      	str	r0, [r7, #4]
+    return (mv - 1650) * 200 / 1650;               /* +-1650 mV -> +-20.0 % */
+     798:	687b      	ldr	r3, [r7, #4]
+     79a:	f2a3 6372 	subw	r3, r3, #1650	@ 0x672
+     79e:	22c8      	movs	r2, #200	@ 0xc8
+     7a0:	fb02 f303 	mul.w	r3, r2, r3
+     7a4:	4a05      	ldr	r2, [pc, #20]	@ (7bc <grade_deci_pct+0x2c>)
+     7a6:	fb82 1203 	smull	r1, r2, r2, r3
+     7aa:	441a      	add	r2, r3
+     7ac:	1292      	asrs	r2, r2, #10
+     7ae:	17db      	asrs	r3, r3, #31
+     7b0:	1ad3      	subs	r3, r2, r3
+}
+     7b2:	4618      	mov	r0, r3
+     7b4:	370c      	adds	r7, #12
+     7b6:	46bd      	mov	sp, r7
+     7b8:	bc80      	pop	{r7}
+     7ba:	4770      	bx	lr
+     7bc:	9ee009ef 	.word	0x9ee009ef
+
+000007c0 <Reset_Handler>:
+    Default_Handler,            /* IRQ 18: watchdog */
+    Timer0A_Handler,            /* IRQ 19: general-purpose timer 0A */
+};
+
+void Reset_Handler(void)
+{
+     7c0:	b580      	push	{r7, lr}
+     7c2:	b082      	sub	sp, #8
+     7c4:	af00      	add	r7, sp, #0
+    /* Step 1 "Copy": start values of initialised globals live in flash
+     * (_sidata). Copy them, word by word, to their home in RAM. */
+    uint32_t *src = &_sidata;
+     7c6:	4b10      	ldr	r3, [pc, #64]	@ (808 <Reset_Handler+0x48>)
+     7c8:	607b      	str	r3, [r7, #4]
+    uint32_t *dst = &_sdata;
+     7ca:	4b10      	ldr	r3, [pc, #64]	@ (80c <Reset_Handler+0x4c>)
+     7cc:	603b      	str	r3, [r7, #0]
+    while (dst < &_edata) {
+     7ce:	e007      	b.n	7e0 <Reset_Handler+0x20>
+        *dst++ = *src++;
+     7d0:	687a      	ldr	r2, [r7, #4]
+     7d2:	1d13      	adds	r3, r2, #4
+     7d4:	607b      	str	r3, [r7, #4]
+     7d6:	683b      	ldr	r3, [r7, #0]
+     7d8:	1d19      	adds	r1, r3, #4
+     7da:	6039      	str	r1, [r7, #0]
+     7dc:	6812      	ldr	r2, [r2, #0]
+     7de:	601a      	str	r2, [r3, #0]
+    while (dst < &_edata) {
+     7e0:	683b      	ldr	r3, [r7, #0]
+     7e2:	4a0b      	ldr	r2, [pc, #44]	@ (810 <Reset_Handler+0x50>)
+     7e4:	4293      	cmp	r3, r2
+     7e6:	d3f3      	bcc.n	7d0 <Reset_Handler+0x10>
+    }
+
+    /* Step 2 "Clear": C promises that globals without a start value begin
+     * at 0. RAM holds random junk at power-on, so zero .bss ourselves. */
+    dst = &_sbss;
+     7e8:	4b0a      	ldr	r3, [pc, #40]	@ (814 <Reset_Handler+0x54>)
+     7ea:	603b      	str	r3, [r7, #0]
+    while (dst < &_ebss) {
+     7ec:	e004      	b.n	7f8 <Reset_Handler+0x38>
+        *dst++ = 0;
+     7ee:	683b      	ldr	r3, [r7, #0]
+     7f0:	1d1a      	adds	r2, r3, #4
+     7f2:	603a      	str	r2, [r7, #0]
+     7f4:	2200      	movs	r2, #0
+     7f6:	601a      	str	r2, [r3, #0]
+    while (dst < &_ebss) {
+     7f8:	683b      	ldr	r3, [r7, #0]
+     7fa:	4a07      	ldr	r2, [pc, #28]	@ (818 <Reset_Handler+0x58>)
+     7fc:	4293      	cmp	r3, r2
+     7fe:	d3f6      	bcc.n	7ee <Reset_Handler+0x2e>
+    }
+
+    /* Step 3: hand over to the program. */
+    main();
+     800:	f7ff fe72 	bl	4e8 <main>
+
+    /* main() should never return on a microcontroller: there is nobody to
+     * return to. If it does, park the CPU here. */
+    while (1) {
+     804:	bf00      	nop
+     806:	e7fd      	b.n	804 <Reset_Handler+0x44>
+     808:	000014c0 	.word	0x000014c0
+     80c:	20000000 	.word	0x20000000
+     810:	20000000 	.word	0x20000000
+     814:	20000000 	.word	0x20000000
+     818:	20000008 	.word	0x20000008
+
+0000081c <Default_Handler>:
+/* Any interrupt we did not write a handler for ends up here. In gdb, if you
+ * find the CPU stuck in this loop, type:  p/x $xpsr & 0x1ff
+ * That number is the exception that fired (3 = HardFault, 15 = SysTick,
+ * 16 + n = IRQ n). */
+void Default_Handler(void)
+{
+     81c:	b480      	push	{r7}
+     81e:	af00      	add	r7, sp, #0
+    while (1) {
+     820:	bf00      	nop
+     822:	e7fd      	b.n	820 <Default_Handler+0x4>
+
+00000824 <uart_init>:
+ */
+#include "uart.h"
+#include "lm3s6965.h"
+
+void uart_init(void)
+{
+     824:	b480      	push	{r7}
+     826:	af00      	add	r7, sp, #0
+    /* 1. Switch on the clock of the blocks we need. A block without a clock
+     *    is "unplugged": touching its registers on real hardware faults. */
+    SYSCTL_RCGC1 |= RCGC1_UART0;
+     828:	4b16      	ldr	r3, [pc, #88]	@ (884 <uart_init+0x60>)
+     82a:	681b      	ldr	r3, [r3, #0]
+     82c:	4a15      	ldr	r2, [pc, #84]	@ (884 <uart_init+0x60>)
+     82e:	f043 0301 	orr.w	r3, r3, #1
+     832:	6013      	str	r3, [r2, #0]
+    SYSCTL_RCGC2 |= RCGC2_GPIOA;
+     834:	4b14      	ldr	r3, [pc, #80]	@ (888 <uart_init+0x64>)
+     836:	681b      	ldr	r3, [r3, #0]
+     838:	4a13      	ldr	r2, [pc, #76]	@ (888 <uart_init+0x64>)
+     83a:	f043 0301 	orr.w	r3, r3, #1
+     83e:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;               /* a dummy read = a few cycles' wait for the clock */
+     840:	4b11      	ldr	r3, [pc, #68]	@ (888 <uart_init+0x64>)
+     842:	681b      	ldr	r3, [r3, #0]
+
+    /* 2. Hand pins PA0 (receive) and PA1 (transmit) to the UART. */
+    GPIO_AFSEL(GPIOA_BASE) |= (1u << 0) | (1u << 1);
+     844:	4b11      	ldr	r3, [pc, #68]	@ (88c <uart_init+0x68>)
+     846:	681b      	ldr	r3, [r3, #0]
+     848:	4a10      	ldr	r2, [pc, #64]	@ (88c <uart_init+0x68>)
+     84a:	f043 0303 	orr.w	r3, r3, #3
+     84e:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOA_BASE)   |= (1u << 0) | (1u << 1);
+     850:	4b0f      	ldr	r3, [pc, #60]	@ (890 <uart_init+0x6c>)
+     852:	681b      	ldr	r3, [r3, #0]
+     854:	4a0e      	ldr	r2, [pc, #56]	@ (890 <uart_init+0x6c>)
+     856:	f043 0303 	orr.w	r3, r3, #3
+     85a:	6013      	str	r3, [r2, #0]
+
+    /* 3. Configure while switched off. Baud-rate divisor for 115200 baud:
+     *    12 500 000 / (16 * 115200) = 6.78  ->  6 + 50/64 */
+    UART0_CTL  = 0;
+     85c:	4b0d      	ldr	r3, [pc, #52]	@ (894 <uart_init+0x70>)
+     85e:	2200      	movs	r2, #0
+     860:	601a      	str	r2, [r3, #0]
+    UART0_IBRD = 6;
+     862:	4b0d      	ldr	r3, [pc, #52]	@ (898 <uart_init+0x74>)
+     864:	2206      	movs	r2, #6
+     866:	601a      	str	r2, [r3, #0]
+    UART0_FBRD = 50;
+     868:	4b0c      	ldr	r3, [pc, #48]	@ (89c <uart_init+0x78>)
+     86a:	2232      	movs	r2, #50	@ 0x32
+     86c:	601a      	str	r2, [r3, #0]
+    UART0_LCRH = UART_LCRH_WLEN_8 | UART_LCRH_FEN;  /* 8 bits, no parity, 1 stop, FIFOs on */
+     86e:	4b0c      	ldr	r3, [pc, #48]	@ (8a0 <uart_init+0x7c>)
+     870:	2270      	movs	r2, #112	@ 0x70
+     872:	601a      	str	r2, [r3, #0]
+
+    /* 4. Switch on: the whole UART, its transmitter and its receiver. */
+    UART0_CTL = UART_CTL_UARTEN | UART_CTL_TXE | UART_CTL_RXE;
+     874:	4b07      	ldr	r3, [pc, #28]	@ (894 <uart_init+0x70>)
+     876:	f240 3201 	movw	r2, #769	@ 0x301
+     87a:	601a      	str	r2, [r3, #0]
+}
+     87c:	bf00      	nop
+     87e:	46bd      	mov	sp, r7
+     880:	bc80      	pop	{r7}
+     882:	4770      	bx	lr
+     884:	400fe104 	.word	0x400fe104
+     888:	400fe108 	.word	0x400fe108
+     88c:	40004420 	.word	0x40004420
+     890:	4000451c 	.word	0x4000451c
+     894:	4000c030 	.word	0x4000c030
+     898:	4000c024 	.word	0x4000c024
+     89c:	4000c028 	.word	0x4000c028
+     8a0:	4000c02c 	.word	0x4000c02c
+
+000008a4 <uart_putc>:
+
+void uart_putc(char c)
+{
+     8a4:	b480      	push	{r7}
+     8a6:	b083      	sub	sp, #12
+     8a8:	af00      	add	r7, sp, #0
+     8aa:	4603      	mov	r3, r0
+     8ac:	71fb      	strb	r3, [r7, #7]
+    while (UART0_FR & UART_FR_TXFF) {
+     8ae:	bf00      	nop
+     8b0:	4b06      	ldr	r3, [pc, #24]	@ (8cc <uart_putc+0x28>)
+     8b2:	681b      	ldr	r3, [r3, #0]
+     8b4:	f003 0320 	and.w	r3, r3, #32
+     8b8:	2b00      	cmp	r3, #0
+     8ba:	d1f9      	bne.n	8b0 <uart_putc+0xc>
+        /* transmit queue full: wait (this loop is called "polling") */
+    }
+    UART0_DR = (uint32_t)(uint8_t)c;
+     8bc:	4a04      	ldr	r2, [pc, #16]	@ (8d0 <uart_putc+0x2c>)
+     8be:	79fb      	ldrb	r3, [r7, #7]
+     8c0:	6013      	str	r3, [r2, #0]
+}
+     8c2:	bf00      	nop
+     8c4:	370c      	adds	r7, #12
+     8c6:	46bd      	mov	sp, r7
+     8c8:	bc80      	pop	{r7}
+     8ca:	4770      	bx	lr
+     8cc:	4000c018 	.word	0x4000c018
+     8d0:	4000c000 	.word	0x4000c000
+
+000008d4 <uart_puts>:
+
+void uart_puts(const char *s)
+{
+     8d4:	b580      	push	{r7, lr}
+     8d6:	b082      	sub	sp, #8
+     8d8:	af00      	add	r7, sp, #0
+     8da:	6078      	str	r0, [r7, #4]
+    while (*s) {
+     8dc:	e00d      	b.n	8fa <uart_puts+0x26>
+        if (*s == '\n') {
+     8de:	687b      	ldr	r3, [r7, #4]
+     8e0:	781b      	ldrb	r3, [r3, #0]
+     8e2:	2b0a      	cmp	r3, #10
+     8e4:	d102      	bne.n	8ec <uart_puts+0x18>
+            uart_putc('\r');   /* terminals want "\r\n" for a new line */
+     8e6:	200d      	movs	r0, #13
+     8e8:	f7ff ffdc 	bl	8a4 <uart_putc>
+        }
+        uart_putc(*s++);
+     8ec:	687b      	ldr	r3, [r7, #4]
+     8ee:	1c5a      	adds	r2, r3, #1
+     8f0:	607a      	str	r2, [r7, #4]
+     8f2:	781b      	ldrb	r3, [r3, #0]
+     8f4:	4618      	mov	r0, r3
+     8f6:	f7ff ffd5 	bl	8a4 <uart_putc>
+    while (*s) {
+     8fa:	687b      	ldr	r3, [r7, #4]
+     8fc:	781b      	ldrb	r3, [r3, #0]
+     8fe:	2b00      	cmp	r3, #0
+     900:	d1ed      	bne.n	8de <uart_puts+0xa>
+    }
+}
+     902:	bf00      	nop
+     904:	bf00      	nop
+     906:	3708      	adds	r7, #8
+     908:	46bd      	mov	sp, r7
+     90a:	bd80      	pop	{r7, pc}
+
+0000090c <uart_put_dec>:
+
+void uart_put_dec(int32_t v)
+{
+     90c:	b580      	push	{r7, lr}
+     90e:	b088      	sub	sp, #32
+     910:	af00      	add	r7, sp, #0
+     912:	6078      	str	r0, [r7, #4]
+    char buf[12];
+    int i = 0;
+     914:	2300      	movs	r3, #0
+     916:	61fb      	str	r3, [r7, #28]
+    uint32_t u = (v < 0) ? (uint32_t)0 - (uint32_t)v : (uint32_t)v;
+     918:	687b      	ldr	r3, [r7, #4]
+     91a:	2b00      	cmp	r3, #0
+     91c:	da02      	bge.n	924 <uart_put_dec+0x18>
+     91e:	687b      	ldr	r3, [r7, #4]
+     920:	425b      	negs	r3, r3
+     922:	e000      	b.n	926 <uart_put_dec+0x1a>
+     924:	687b      	ldr	r3, [r7, #4]
+     926:	61bb      	str	r3, [r7, #24]
+
+    do {                       /* digits come out backwards: 123 -> '3','2','1' */
+        buf[i++] = (char)('0' + u % 10u);
+     928:	69b9      	ldr	r1, [r7, #24]
+     92a:	4b1d      	ldr	r3, [pc, #116]	@ (9a0 <uart_put_dec+0x94>)
+     92c:	fba3 2301 	umull	r2, r3, r3, r1
+     930:	08da      	lsrs	r2, r3, #3
+     932:	4613      	mov	r3, r2
+     934:	009b      	lsls	r3, r3, #2
+     936:	4413      	add	r3, r2
+     938:	005b      	lsls	r3, r3, #1
+     93a:	1aca      	subs	r2, r1, r3
+     93c:	b2d2      	uxtb	r2, r2
+     93e:	69fb      	ldr	r3, [r7, #28]
+     940:	1c59      	adds	r1, r3, #1
+     942:	61f9      	str	r1, [r7, #28]
+     944:	3230      	adds	r2, #48	@ 0x30
+     946:	b2d2      	uxtb	r2, r2
+     948:	3320      	adds	r3, #32
+     94a:	443b      	add	r3, r7
+     94c:	f803 2c14 	strb.w	r2, [r3, #-20]
+        u /= 10u;
+     950:	69bb      	ldr	r3, [r7, #24]
+     952:	4a13      	ldr	r2, [pc, #76]	@ (9a0 <uart_put_dec+0x94>)
+     954:	fba2 2303 	umull	r2, r3, r2, r3
+     958:	08db      	lsrs	r3, r3, #3
+     95a:	61bb      	str	r3, [r7, #24]
+    } while (u != 0u);
+     95c:	69bb      	ldr	r3, [r7, #24]
+     95e:	2b00      	cmp	r3, #0
+     960:	d1e2      	bne.n	928 <uart_put_dec+0x1c>
+    if (v < 0) {
+     962:	687b      	ldr	r3, [r7, #4]
+     964:	2b00      	cmp	r3, #0
+     966:	da13      	bge.n	990 <uart_put_dec+0x84>
+        buf[i++] = '-';
+     968:	69fb      	ldr	r3, [r7, #28]
+     96a:	1c5a      	adds	r2, r3, #1
+     96c:	61fa      	str	r2, [r7, #28]
+     96e:	3320      	adds	r3, #32
+     970:	443b      	add	r3, r7
+     972:	222d      	movs	r2, #45	@ 0x2d
+     974:	f803 2c14 	strb.w	r2, [r3, #-20]
+    }
+    while (i > 0) {
+     978:	e00a      	b.n	990 <uart_put_dec+0x84>
+        uart_putc(buf[--i]);
+     97a:	69fb      	ldr	r3, [r7, #28]
+     97c:	3b01      	subs	r3, #1
+     97e:	61fb      	str	r3, [r7, #28]
+     980:	f107 020c 	add.w	r2, r7, #12
+     984:	69fb      	ldr	r3, [r7, #28]
+     986:	4413      	add	r3, r2
+     988:	781b      	ldrb	r3, [r3, #0]
+     98a:	4618      	mov	r0, r3
+     98c:	f7ff ff8a 	bl	8a4 <uart_putc>
+    while (i > 0) {
+     990:	69fb      	ldr	r3, [r7, #28]
+     992:	2b00      	cmp	r3, #0
+     994:	dcf1      	bgt.n	97a <uart_put_dec+0x6e>
+    }
+}
+     996:	bf00      	nop
+     998:	bf00      	nop
+     99a:	3720      	adds	r7, #32
+     99c:	46bd      	mov	sp, r7
+     99e:	bd80      	pop	{r7, pc}
+     9a0:	cccccccd 	.word	0xcccccccd
+
+000009a4 <uart_put_hex>:
+
+void uart_put_hex(uint32_t v, int digits)
+{
+     9a4:	b580      	push	{r7, lr}
+     9a6:	b084      	sub	sp, #16
+     9a8:	af00      	add	r7, sp, #0
+     9aa:	6078      	str	r0, [r7, #4]
+     9ac:	6039      	str	r1, [r7, #0]
+    for (int shift = (digits - 1) * 4; shift >= 0; shift -= 4) {
+     9ae:	683b      	ldr	r3, [r7, #0]
+     9b0:	3b01      	subs	r3, #1
+     9b2:	009b      	lsls	r3, r3, #2
+     9b4:	60fb      	str	r3, [r7, #12]
+     9b6:	e00d      	b.n	9d4 <uart_put_hex+0x30>
+        uart_putc("0123456789ABCDEF"[(v >> shift) & 0xFu]);
+     9b8:	687a      	ldr	r2, [r7, #4]
+     9ba:	68fb      	ldr	r3, [r7, #12]
+     9bc:	fa22 f303 	lsr.w	r3, r2, r3
+     9c0:	f003 030f 	and.w	r3, r3, #15
+     9c4:	4a07      	ldr	r2, [pc, #28]	@ (9e4 <uart_put_hex+0x40>)
+     9c6:	5cd3      	ldrb	r3, [r2, r3]
+     9c8:	4618      	mov	r0, r3
+     9ca:	f7ff ff6b 	bl	8a4 <uart_putc>
+    for (int shift = (digits - 1) * 4; shift >= 0; shift -= 4) {
+     9ce:	68fb      	ldr	r3, [r7, #12]
+     9d0:	3b04      	subs	r3, #4
+     9d2:	60fb      	str	r3, [r7, #12]
+     9d4:	68fb      	ldr	r3, [r7, #12]
+     9d6:	2b00      	cmp	r3, #0
+     9d8:	daee      	bge.n	9b8 <uart_put_hex+0x14>
+    }
+}
+     9da:	bf00      	nop
+     9dc:	bf00      	nop
+     9de:	3710      	adds	r7, #16
+     9e0:	46bd      	mov	sp, r7
+     9e2:	bd80      	pop	{r7, pc}
+     9e4:	000014ac 	.word	0x000014ac
+
+000009e8 <uart_put_fixed>:
+
+void uart_put_fixed(int32_t v, int decimals)
+{
+     9e8:	b580      	push	{r7, lr}
+     9ea:	b086      	sub	sp, #24
+     9ec:	af00      	add	r7, sp, #0
+     9ee:	6078      	str	r0, [r7, #4]
+     9f0:	6039      	str	r1, [r7, #0]
+    int32_t scale = 1;
+     9f2:	2301      	movs	r3, #1
+     9f4:	617b      	str	r3, [r7, #20]
+    for (int i = 0; i < decimals; i++) {
+     9f6:	2300      	movs	r3, #0
+     9f8:	613b      	str	r3, [r7, #16]
+     9fa:	e008      	b.n	a0e <uart_put_fixed+0x26>
+        scale *= 10;
+     9fc:	697a      	ldr	r2, [r7, #20]
+     9fe:	4613      	mov	r3, r2
+     a00:	009b      	lsls	r3, r3, #2
+     a02:	4413      	add	r3, r2
+     a04:	005b      	lsls	r3, r3, #1
+     a06:	617b      	str	r3, [r7, #20]
+    for (int i = 0; i < decimals; i++) {
+     a08:	693b      	ldr	r3, [r7, #16]
+     a0a:	3301      	adds	r3, #1
+     a0c:	613b      	str	r3, [r7, #16]
+     a0e:	693a      	ldr	r2, [r7, #16]
+     a10:	683b      	ldr	r3, [r7, #0]
+     a12:	429a      	cmp	r2, r3
+     a14:	dbf2      	blt.n	9fc <uart_put_fixed+0x14>
+    }
+    if (v < 0) {
+     a16:	687b      	ldr	r3, [r7, #4]
+     a18:	2b00      	cmp	r3, #0
+     a1a:	da05      	bge.n	a28 <uart_put_fixed+0x40>
+        uart_putc('-');
+     a1c:	202d      	movs	r0, #45	@ 0x2d
+     a1e:	f7ff ff41 	bl	8a4 <uart_putc>
+        v = -v;
+     a22:	687b      	ldr	r3, [r7, #4]
+     a24:	425b      	negs	r3, r3
+     a26:	607b      	str	r3, [r7, #4]
+    }
+    uart_put_dec(v / scale);
+     a28:	687a      	ldr	r2, [r7, #4]
+     a2a:	697b      	ldr	r3, [r7, #20]
+     a2c:	fb92 f3f3 	sdiv	r3, r2, r3
+     a30:	4618      	mov	r0, r3
+     a32:	f7ff ff6b 	bl	90c <uart_put_dec>
+    if (decimals > 0) {
+     a36:	683b      	ldr	r3, [r7, #0]
+     a38:	2b00      	cmp	r3, #0
+     a3a:	dd34      	ble.n	aa6 <uart_put_fixed+0xbe>
+        int32_t frac = v % scale;
+     a3c:	687b      	ldr	r3, [r7, #4]
+     a3e:	697a      	ldr	r2, [r7, #20]
+     a40:	fb93 f2f2 	sdiv	r2, r3, r2
+     a44:	6979      	ldr	r1, [r7, #20]
+     a46:	fb01 f202 	mul.w	r2, r1, r2
+     a4a:	1a9b      	subs	r3, r3, r2
+     a4c:	60bb      	str	r3, [r7, #8]
+        uart_putc('.');
+     a4e:	202e      	movs	r0, #46	@ 0x2e
+     a50:	f7ff ff28 	bl	8a4 <uart_putc>
+        for (int32_t d = scale / 10; d > 0; d /= 10) {   /* keep leading zeros: 5 -> "05" */
+     a54:	697b      	ldr	r3, [r7, #20]
+     a56:	4a16      	ldr	r2, [pc, #88]	@ (ab0 <uart_put_fixed+0xc8>)
+     a58:	fb82 1203 	smull	r1, r2, r2, r3
+     a5c:	1092      	asrs	r2, r2, #2
+     a5e:	17db      	asrs	r3, r3, #31
+     a60:	1ad3      	subs	r3, r2, r3
+     a62:	60fb      	str	r3, [r7, #12]
+     a64:	e01c      	b.n	aa0 <uart_put_fixed+0xb8>
+            uart_putc((char)('0' + (frac / d) % 10));
+     a66:	68ba      	ldr	r2, [r7, #8]
+     a68:	68fb      	ldr	r3, [r7, #12]
+     a6a:	fb92 f2f3 	sdiv	r2, r2, r3
+     a6e:	4b10      	ldr	r3, [pc, #64]	@ (ab0 <uart_put_fixed+0xc8>)
+     a70:	fb83 1302 	smull	r1, r3, r3, r2
+     a74:	1099      	asrs	r1, r3, #2
+     a76:	17d3      	asrs	r3, r2, #31
+     a78:	1ac9      	subs	r1, r1, r3
+     a7a:	460b      	mov	r3, r1
+     a7c:	009b      	lsls	r3, r3, #2
+     a7e:	440b      	add	r3, r1
+     a80:	005b      	lsls	r3, r3, #1
+     a82:	1ad1      	subs	r1, r2, r3
+     a84:	b2cb      	uxtb	r3, r1
+     a86:	3330      	adds	r3, #48	@ 0x30
+     a88:	b2db      	uxtb	r3, r3
+     a8a:	4618      	mov	r0, r3
+     a8c:	f7ff ff0a 	bl	8a4 <uart_putc>
+        for (int32_t d = scale / 10; d > 0; d /= 10) {   /* keep leading zeros: 5 -> "05" */
+     a90:	68fb      	ldr	r3, [r7, #12]
+     a92:	4a07      	ldr	r2, [pc, #28]	@ (ab0 <uart_put_fixed+0xc8>)
+     a94:	fb82 1203 	smull	r1, r2, r2, r3
+     a98:	1092      	asrs	r2, r2, #2
+     a9a:	17db      	asrs	r3, r3, #31
+     a9c:	1ad3      	subs	r3, r2, r3
+     a9e:	60fb      	str	r3, [r7, #12]
+     aa0:	68fb      	ldr	r3, [r7, #12]
+     aa2:	2b00      	cmp	r3, #0
+     aa4:	dcdf      	bgt.n	a66 <uart_put_fixed+0x7e>
+        }
+    }
+}
+     aa6:	bf00      	nop
+     aa8:	3718      	adds	r7, #24
+     aaa:	46bd      	mov	sp, r7
+     aac:	bd80      	pop	{r7, pc}
+     aae:	bf00      	nop
+     ab0:	66666667 	.word	0x66666667
+
+00000ab4 <SysTick_Handler>:
+#include "lm3s6965.h"
+
+volatile uint32_t g_ms;
+
+void SysTick_Handler(void)
+{
+     ab4:	b480      	push	{r7}
+     ab6:	af00      	add	r7, sp, #0
+    g_ms++;
+     ab8:	4b04      	ldr	r3, [pc, #16]	@ (acc <SysTick_Handler+0x18>)
+     aba:	681b      	ldr	r3, [r3, #0]
+     abc:	3301      	adds	r3, #1
+     abe:	4a03      	ldr	r2, [pc, #12]	@ (acc <SysTick_Handler+0x18>)
+     ac0:	6013      	str	r3, [r2, #0]
+}
+     ac2:	bf00      	nop
+     ac4:	46bd      	mov	sp, r7
+     ac6:	bc80      	pop	{r7}
+     ac8:	4770      	bx	lr
+     aca:	bf00      	nop
+     acc:	20000004 	.word	0x20000004
+
+00000ad0 <tick_init_1ms>:
+
+void tick_init_1ms(void)
+{
+     ad0:	b480      	push	{r7}
+     ad2:	af00      	add	r7, sp, #0
+    SYSTICK_LOAD = SYSTEM_CLOCK_HZ / 1000u - 1u;   /* 12 500 CPU cycles = 1 ms */
+     ad4:	4b06      	ldr	r3, [pc, #24]	@ (af0 <tick_init_1ms+0x20>)
+     ad6:	f243 02d3 	movw	r2, #12499	@ 0x30d3
+     ada:	601a      	str	r2, [r3, #0]
+    SYSTICK_VAL  = 0u;
+     adc:	4b05      	ldr	r3, [pc, #20]	@ (af4 <tick_init_1ms+0x24>)
+     ade:	2200      	movs	r2, #0
+     ae0:	601a      	str	r2, [r3, #0]
+    SYSTICK_CTRL = SYSTICK_CLKSOURCE | SYSTICK_TICKINT | SYSTICK_ENABLE;
+     ae2:	4b05      	ldr	r3, [pc, #20]	@ (af8 <tick_init_1ms+0x28>)
+     ae4:	2207      	movs	r2, #7
+     ae6:	601a      	str	r2, [r3, #0]
+}
+     ae8:	bf00      	nop
+     aea:	46bd      	mov	sp, r7
+     aec:	bc80      	pop	{r7}
+     aee:	4770      	bx	lr
+     af0:	e000e014 	.word	0xe000e014
+     af4:	e000e018 	.word	0xe000e018
+     af8:	e000e010 	.word	0xe000e010
+
+00000afc <__aeabi_drsub>:
+     afc:	f081 4100 	eor.w	r1, r1, #2147483648	@ 0x80000000
+     b00:	e002      	b.n	b08 <__adddf3>
+     b02:	bf00      	nop
+
+00000b04 <__aeabi_dsub>:
+     b04:	f083 4300 	eor.w	r3, r3, #2147483648	@ 0x80000000
+
+00000b08 <__adddf3>:
+     b08:	b530      	push	{r4, r5, lr}
+     b0a:	ea4f 0441 	mov.w	r4, r1, lsl #1
+     b0e:	ea4f 0543 	mov.w	r5, r3, lsl #1
+     b12:	ea94 0f05 	teq	r4, r5
+     b16:	bf08      	it	eq
+     b18:	ea90 0f02 	teqeq	r0, r2
+     b1c:	bf1f      	itttt	ne
+     b1e:	ea54 0c00 	orrsne.w	ip, r4, r0
+     b22:	ea55 0c02 	orrsne.w	ip, r5, r2
+     b26:	ea7f 5c64 	mvnsne.w	ip, r4, asr #21
+     b2a:	ea7f 5c65 	mvnsne.w	ip, r5, asr #21
+     b2e:	f000 80e2 	beq.w	cf6 <__adddf3+0x1ee>
+     b32:	ea4f 5454 	mov.w	r4, r4, lsr #21
+     b36:	ebd4 5555 	rsbs	r5, r4, r5, lsr #21
+     b3a:	bfb8      	it	lt
+     b3c:	426d      	neglt	r5, r5
+     b3e:	dd0c      	ble.n	b5a <__adddf3+0x52>
+     b40:	442c      	add	r4, r5
+     b42:	ea80 0202 	eor.w	r2, r0, r2
+     b46:	ea81 0303 	eor.w	r3, r1, r3
+     b4a:	ea82 0000 	eor.w	r0, r2, r0
+     b4e:	ea83 0101 	eor.w	r1, r3, r1
+     b52:	ea80 0202 	eor.w	r2, r0, r2
+     b56:	ea81 0303 	eor.w	r3, r1, r3
+     b5a:	2d36      	cmp	r5, #54	@ 0x36
+     b5c:	bf88      	it	hi
+     b5e:	bd30      	pophi	{r4, r5, pc}
+     b60:	f011 4f00 	tst.w	r1, #2147483648	@ 0x80000000
+     b64:	ea4f 3101 	mov.w	r1, r1, lsl #12
+     b68:	f44f 1c80 	mov.w	ip, #1048576	@ 0x100000
+     b6c:	ea4c 3111 	orr.w	r1, ip, r1, lsr #12
+     b70:	d002      	beq.n	b78 <__adddf3+0x70>
+     b72:	4240      	negs	r0, r0
+     b74:	eb61 0141 	sbc.w	r1, r1, r1, lsl #1
+     b78:	f013 4f00 	tst.w	r3, #2147483648	@ 0x80000000
+     b7c:	ea4f 3303 	mov.w	r3, r3, lsl #12
+     b80:	ea4c 3313 	orr.w	r3, ip, r3, lsr #12
+     b84:	d002      	beq.n	b8c <__adddf3+0x84>
+     b86:	4252      	negs	r2, r2
+     b88:	eb63 0343 	sbc.w	r3, r3, r3, lsl #1
+     b8c:	ea94 0f05 	teq	r4, r5
+     b90:	f000 80a7 	beq.w	ce2 <__adddf3+0x1da>
+     b94:	f1a4 0401 	sub.w	r4, r4, #1
+     b98:	f1d5 0e20 	rsbs	lr, r5, #32
+     b9c:	db0d      	blt.n	bba <__adddf3+0xb2>
+     b9e:	fa02 fc0e 	lsl.w	ip, r2, lr
+     ba2:	fa22 f205 	lsr.w	r2, r2, r5
+     ba6:	1880      	adds	r0, r0, r2
+     ba8:	f141 0100 	adc.w	r1, r1, #0
+     bac:	fa03 f20e 	lsl.w	r2, r3, lr
+     bb0:	1880      	adds	r0, r0, r2
+     bb2:	fa43 f305 	asr.w	r3, r3, r5
+     bb6:	4159      	adcs	r1, r3
+     bb8:	e00e      	b.n	bd8 <__adddf3+0xd0>
+     bba:	f1a5 0520 	sub.w	r5, r5, #32
+     bbe:	f10e 0e20 	add.w	lr, lr, #32
+     bc2:	2a01      	cmp	r2, #1
+     bc4:	fa03 fc0e 	lsl.w	ip, r3, lr
+     bc8:	bf28      	it	cs
+     bca:	f04c 0c02 	orrcs.w	ip, ip, #2
+     bce:	fa43 f305 	asr.w	r3, r3, r5
+     bd2:	18c0      	adds	r0, r0, r3
+     bd4:	eb51 71e3 	adcs.w	r1, r1, r3, asr #31
+     bd8:	f001 4500 	and.w	r5, r1, #2147483648	@ 0x80000000
+     bdc:	d507      	bpl.n	bee <__adddf3+0xe6>
+     bde:	f04f 0e00 	mov.w	lr, #0
+     be2:	f1dc 0c00 	rsbs	ip, ip, #0
+     be6:	eb7e 0000 	sbcs.w	r0, lr, r0
+     bea:	eb6e 0101 	sbc.w	r1, lr, r1
+     bee:	f5b1 1f80 	cmp.w	r1, #1048576	@ 0x100000
+     bf2:	d31b      	bcc.n	c2c <__adddf3+0x124>
+     bf4:	f5b1 1f00 	cmp.w	r1, #2097152	@ 0x200000
+     bf8:	d30c      	bcc.n	c14 <__adddf3+0x10c>
+     bfa:	0849      	lsrs	r1, r1, #1
+     bfc:	ea5f 0030 	movs.w	r0, r0, rrx
+     c00:	ea4f 0c3c 	mov.w	ip, ip, rrx
+     c04:	f104 0401 	add.w	r4, r4, #1
+     c08:	ea4f 5244 	mov.w	r2, r4, lsl #21
+     c0c:	f512 0f80 	cmn.w	r2, #4194304	@ 0x400000
+     c10:	f080 809a 	bcs.w	d48 <__adddf3+0x240>
+     c14:	f1bc 4f00 	cmp.w	ip, #2147483648	@ 0x80000000
+     c18:	bf08      	it	eq
+     c1a:	ea5f 0c50 	movseq.w	ip, r0, lsr #1
+     c1e:	f150 0000 	adcs.w	r0, r0, #0
+     c22:	eb41 5104 	adc.w	r1, r1, r4, lsl #20
+     c26:	ea41 0105 	orr.w	r1, r1, r5
+     c2a:	bd30      	pop	{r4, r5, pc}
+     c2c:	ea5f 0c4c 	movs.w	ip, ip, lsl #1
+     c30:	4140      	adcs	r0, r0
+     c32:	eb41 0101 	adc.w	r1, r1, r1
+     c36:	3c01      	subs	r4, #1
+     c38:	bf28      	it	cs
+     c3a:	f5b1 1f80 	cmpcs.w	r1, #1048576	@ 0x100000
+     c3e:	d2e9      	bcs.n	c14 <__adddf3+0x10c>
+     c40:	f091 0f00 	teq	r1, #0
+     c44:	bf04      	itt	eq
+     c46:	4601      	moveq	r1, r0
+     c48:	2000      	moveq	r0, #0
+     c4a:	fab1 f381 	clz	r3, r1
+     c4e:	bf08      	it	eq
+     c50:	3320      	addeq	r3, #32
+     c52:	f1a3 030b 	sub.w	r3, r3, #11
+     c56:	f1b3 0220 	subs.w	r2, r3, #32
+     c5a:	da0c      	bge.n	c76 <__adddf3+0x16e>
+     c5c:	320c      	adds	r2, #12
+     c5e:	dd08      	ble.n	c72 <__adddf3+0x16a>
+     c60:	f102 0c14 	add.w	ip, r2, #20
+     c64:	f1c2 020c 	rsb	r2, r2, #12
+     c68:	fa01 f00c 	lsl.w	r0, r1, ip
+     c6c:	fa21 f102 	lsr.w	r1, r1, r2
+     c70:	e00c      	b.n	c8c <__adddf3+0x184>
+     c72:	f102 0214 	add.w	r2, r2, #20
+     c76:	bfd8      	it	le
+     c78:	f1c2 0c20 	rsble	ip, r2, #32
+     c7c:	fa01 f102 	lsl.w	r1, r1, r2
+     c80:	fa20 fc0c 	lsr.w	ip, r0, ip
+     c84:	bfdc      	itt	le
+     c86:	ea41 010c 	orrle.w	r1, r1, ip
+     c8a:	4090      	lslle	r0, r2
+     c8c:	1ae4      	subs	r4, r4, r3
+     c8e:	bfa2      	ittt	ge
+     c90:	eb01 5104 	addge.w	r1, r1, r4, lsl #20
+     c94:	4329      	orrge	r1, r5
+     c96:	bd30      	popge	{r4, r5, pc}
+     c98:	ea6f 0404 	mvn.w	r4, r4
+     c9c:	3c1f      	subs	r4, #31
+     c9e:	da1c      	bge.n	cda <__adddf3+0x1d2>
+     ca0:	340c      	adds	r4, #12
+     ca2:	dc0e      	bgt.n	cc2 <__adddf3+0x1ba>
+     ca4:	f104 0414 	add.w	r4, r4, #20
+     ca8:	f1c4 0220 	rsb	r2, r4, #32
+     cac:	fa20 f004 	lsr.w	r0, r0, r4
+     cb0:	fa01 f302 	lsl.w	r3, r1, r2
+     cb4:	ea40 0003 	orr.w	r0, r0, r3
+     cb8:	fa21 f304 	lsr.w	r3, r1, r4
+     cbc:	ea45 0103 	orr.w	r1, r5, r3
+     cc0:	bd30      	pop	{r4, r5, pc}
+     cc2:	f1c4 040c 	rsb	r4, r4, #12
+     cc6:	f1c4 0220 	rsb	r2, r4, #32
+     cca:	fa20 f002 	lsr.w	r0, r0, r2
+     cce:	fa01 f304 	lsl.w	r3, r1, r4
+     cd2:	ea40 0003 	orr.w	r0, r0, r3
+     cd6:	4629      	mov	r1, r5
+     cd8:	bd30      	pop	{r4, r5, pc}
+     cda:	fa21 f004 	lsr.w	r0, r1, r4
+     cde:	4629      	mov	r1, r5
+     ce0:	bd30      	pop	{r4, r5, pc}
+     ce2:	f094 0f00 	teq	r4, #0
+     ce6:	f483 1380 	eor.w	r3, r3, #1048576	@ 0x100000
+     cea:	bf06      	itte	eq
+     cec:	f481 1180 	eoreq.w	r1, r1, #1048576	@ 0x100000
+     cf0:	3401      	addeq	r4, #1
+     cf2:	3d01      	subne	r5, #1
+     cf4:	e74e      	b.n	b94 <__adddf3+0x8c>
+     cf6:	ea7f 5c64 	mvns.w	ip, r4, asr #21
+     cfa:	bf18      	it	ne
+     cfc:	ea7f 5c65 	mvnsne.w	ip, r5, asr #21
+     d00:	d029      	beq.n	d56 <__adddf3+0x24e>
+     d02:	ea94 0f05 	teq	r4, r5
+     d06:	bf08      	it	eq
+     d08:	ea90 0f02 	teqeq	r0, r2
+     d0c:	d005      	beq.n	d1a <__adddf3+0x212>
+     d0e:	ea54 0c00 	orrs.w	ip, r4, r0
+     d12:	bf04      	itt	eq
+     d14:	4619      	moveq	r1, r3
+     d16:	4610      	moveq	r0, r2
+     d18:	bd30      	pop	{r4, r5, pc}
+     d1a:	ea91 0f03 	teq	r1, r3
+     d1e:	bf1e      	ittt	ne
+     d20:	2100      	movne	r1, #0
+     d22:	2000      	movne	r0, #0
+     d24:	bd30      	popne	{r4, r5, pc}
+     d26:	ea5f 5c54 	movs.w	ip, r4, lsr #21
+     d2a:	d105      	bne.n	d38 <__adddf3+0x230>
+     d2c:	0040      	lsls	r0, r0, #1
+     d2e:	4149      	adcs	r1, r1
+     d30:	bf28      	it	cs
+     d32:	f041 4100 	orrcs.w	r1, r1, #2147483648	@ 0x80000000
+     d36:	bd30      	pop	{r4, r5, pc}
+     d38:	f514 0480 	adds.w	r4, r4, #4194304	@ 0x400000
+     d3c:	bf3c      	itt	cc
+     d3e:	f501 1180 	addcc.w	r1, r1, #1048576	@ 0x100000
+     d42:	bd30      	popcc	{r4, r5, pc}
+     d44:	f001 4500 	and.w	r5, r1, #2147483648	@ 0x80000000
+     d48:	f045 41fe 	orr.w	r1, r5, #2130706432	@ 0x7f000000
+     d4c:	f441 0170 	orr.w	r1, r1, #15728640	@ 0xf00000
+     d50:	f04f 0000 	mov.w	r0, #0
+     d54:	bd30      	pop	{r4, r5, pc}
+     d56:	ea7f 5c64 	mvns.w	ip, r4, asr #21
+     d5a:	bf1a      	itte	ne
+     d5c:	4619      	movne	r1, r3
+     d5e:	4610      	movne	r0, r2
+     d60:	ea7f 5c65 	mvnseq.w	ip, r5, asr #21
+     d64:	bf1c      	itt	ne
+     d66:	460b      	movne	r3, r1
+     d68:	4602      	movne	r2, r0
+     d6a:	ea50 3401 	orrs.w	r4, r0, r1, lsl #12
+     d6e:	bf06      	itte	eq
+     d70:	ea52 3503 	orrseq.w	r5, r2, r3, lsl #12
+     d74:	ea91 0f03 	teqeq	r1, r3
+     d78:	f441 2100 	orrne.w	r1, r1, #524288	@ 0x80000
+     d7c:	bd30      	pop	{r4, r5, pc}
+     d7e:	bf00      	nop
+
+00000d80 <__aeabi_ui2d>:
+     d80:	f090 0f00 	teq	r0, #0
+     d84:	bf04      	itt	eq
+     d86:	2100      	moveq	r1, #0
+     d88:	4770      	bxeq	lr
+     d8a:	b530      	push	{r4, r5, lr}
+     d8c:	f44f 6480 	mov.w	r4, #1024	@ 0x400
+     d90:	f104 0432 	add.w	r4, r4, #50	@ 0x32
+     d94:	f04f 0500 	mov.w	r5, #0
+     d98:	f04f 0100 	mov.w	r1, #0
+     d9c:	e750      	b.n	c40 <__adddf3+0x138>
+     d9e:	bf00      	nop
+
+00000da0 <__aeabi_i2d>:
+     da0:	f090 0f00 	teq	r0, #0
+     da4:	bf04      	itt	eq
+     da6:	2100      	moveq	r1, #0
+     da8:	4770      	bxeq	lr
+     daa:	b530      	push	{r4, r5, lr}
+     dac:	f44f 6480 	mov.w	r4, #1024	@ 0x400
+     db0:	f104 0432 	add.w	r4, r4, #50	@ 0x32
+     db4:	f010 4500 	ands.w	r5, r0, #2147483648	@ 0x80000000
+     db8:	bf48      	it	mi
+     dba:	4240      	negmi	r0, r0
+     dbc:	f04f 0100 	mov.w	r1, #0
+     dc0:	e73e      	b.n	c40 <__adddf3+0x138>
+     dc2:	bf00      	nop
+
+00000dc4 <__aeabi_f2d>:
+     dc4:	0042      	lsls	r2, r0, #1
+     dc6:	ea4f 01e2 	mov.w	r1, r2, asr #3
+     dca:	ea4f 0131 	mov.w	r1, r1, rrx
+     dce:	ea4f 7002 	mov.w	r0, r2, lsl #28
+     dd2:	bf1f      	itttt	ne
+     dd4:	f012 437f 	andsne.w	r3, r2, #4278190080	@ 0xff000000
+     dd8:	f093 4f7f 	teqne	r3, #4278190080	@ 0xff000000
+     ddc:	f081 5160 	eorne.w	r1, r1, #939524096	@ 0x38000000
+     de0:	4770      	bxne	lr
+     de2:	f032 427f 	bics.w	r2, r2, #4278190080	@ 0xff000000
+     de6:	bf08      	it	eq
+     de8:	4770      	bxeq	lr
+     dea:	f093 4f7f 	teq	r3, #4278190080	@ 0xff000000
+     dee:	bf04      	itt	eq
+     df0:	f441 2100 	orreq.w	r1, r1, #524288	@ 0x80000
+     df4:	4770      	bxeq	lr
+     df6:	b530      	push	{r4, r5, lr}
+     df8:	f44f 7460 	mov.w	r4, #896	@ 0x380
+     dfc:	f001 4500 	and.w	r5, r1, #2147483648	@ 0x80000000
+     e00:	f021 4100 	bic.w	r1, r1, #2147483648	@ 0x80000000
+     e04:	e71c      	b.n	c40 <__adddf3+0x138>
+     e06:	bf00      	nop
+
+00000e08 <__aeabi_ul2d>:
+     e08:	ea50 0201 	orrs.w	r2, r0, r1
+     e0c:	bf08      	it	eq
+     e0e:	4770      	bxeq	lr
+     e10:	b530      	push	{r4, r5, lr}
+     e12:	f04f 0500 	mov.w	r5, #0
+     e16:	e00a      	b.n	e2e <__aeabi_l2d+0x16>
+
+00000e18 <__aeabi_l2d>:
+     e18:	ea50 0201 	orrs.w	r2, r0, r1
+     e1c:	bf08      	it	eq
+     e1e:	4770      	bxeq	lr
+     e20:	b530      	push	{r4, r5, lr}
+     e22:	f011 4500 	ands.w	r5, r1, #2147483648	@ 0x80000000
+     e26:	d502      	bpl.n	e2e <__aeabi_l2d+0x16>
+     e28:	4240      	negs	r0, r0
+     e2a:	eb61 0141 	sbc.w	r1, r1, r1, lsl #1
+     e2e:	f44f 6480 	mov.w	r4, #1024	@ 0x400
+     e32:	f104 0432 	add.w	r4, r4, #50	@ 0x32
+     e36:	ea5f 5c91 	movs.w	ip, r1, lsr #22
+     e3a:	f43f aed8 	beq.w	bee <__adddf3+0xe6>
+     e3e:	f04f 0203 	mov.w	r2, #3
+     e42:	ea5f 0cdc 	movs.w	ip, ip, lsr #3
+     e46:	bf18      	it	ne
+     e48:	3203      	addne	r2, #3
+     e4a:	ea5f 0cdc 	movs.w	ip, ip, lsr #3
+     e4e:	bf18      	it	ne
+     e50:	3203      	addne	r2, #3
+     e52:	eb02 02dc 	add.w	r2, r2, ip, lsr #3
+     e56:	f1c2 0320 	rsb	r3, r2, #32
+     e5a:	fa00 fc03 	lsl.w	ip, r0, r3
+     e5e:	fa20 f002 	lsr.w	r0, r0, r2
+     e62:	fa01 fe03 	lsl.w	lr, r1, r3
+     e66:	ea40 000e 	orr.w	r0, r0, lr
+     e6a:	fa21 f102 	lsr.w	r1, r1, r2
+     e6e:	4414      	add	r4, r2
+     e70:	e6bd      	b.n	bee <__adddf3+0xe6>
+     e72:	bf00      	nop
+
+00000e74 <__aeabi_dmul>:
+     e74:	b570      	push	{r4, r5, r6, lr}
+     e76:	f04f 0cff 	mov.w	ip, #255	@ 0xff
+     e7a:	f44c 6ce0 	orr.w	ip, ip, #1792	@ 0x700
+     e7e:	ea1c 5411 	ands.w	r4, ip, r1, lsr #20
+     e82:	bf1d      	ittte	ne
+     e84:	ea1c 5513 	andsne.w	r5, ip, r3, lsr #20
+     e88:	ea94 0f0c 	teqne	r4, ip
+     e8c:	ea95 0f0c 	teqne	r5, ip
+     e90:	f000 f8de 	bleq	1050 <__aeabi_dmul+0x1dc>
+     e94:	442c      	add	r4, r5
+     e96:	ea81 0603 	eor.w	r6, r1, r3
+     e9a:	ea21 514c 	bic.w	r1, r1, ip, lsl #21
+     e9e:	ea23 534c 	bic.w	r3, r3, ip, lsl #21
+     ea2:	ea50 3501 	orrs.w	r5, r0, r1, lsl #12
+     ea6:	bf18      	it	ne
+     ea8:	ea52 3503 	orrsne.w	r5, r2, r3, lsl #12
+     eac:	f441 1180 	orr.w	r1, r1, #1048576	@ 0x100000
+     eb0:	f443 1380 	orr.w	r3, r3, #1048576	@ 0x100000
+     eb4:	d038      	beq.n	f28 <__aeabi_dmul+0xb4>
+     eb6:	fba0 ce02 	umull	ip, lr, r0, r2
+     eba:	f04f 0500 	mov.w	r5, #0
+     ebe:	fbe1 e502 	umlal	lr, r5, r1, r2
+     ec2:	f006 4200 	and.w	r2, r6, #2147483648	@ 0x80000000
+     ec6:	fbe0 e503 	umlal	lr, r5, r0, r3
+     eca:	f04f 0600 	mov.w	r6, #0
+     ece:	fbe1 5603 	umlal	r5, r6, r1, r3
+     ed2:	f09c 0f00 	teq	ip, #0
+     ed6:	bf18      	it	ne
+     ed8:	f04e 0e01 	orrne.w	lr, lr, #1
+     edc:	f1a4 04ff 	sub.w	r4, r4, #255	@ 0xff
+     ee0:	f5b6 7f00 	cmp.w	r6, #512	@ 0x200
+     ee4:	f564 7440 	sbc.w	r4, r4, #768	@ 0x300
+     ee8:	d204      	bcs.n	ef4 <__aeabi_dmul+0x80>
+     eea:	ea5f 0e4e 	movs.w	lr, lr, lsl #1
+     eee:	416d      	adcs	r5, r5
+     ef0:	eb46 0606 	adc.w	r6, r6, r6
+     ef4:	ea42 21c6 	orr.w	r1, r2, r6, lsl #11
+     ef8:	ea41 5155 	orr.w	r1, r1, r5, lsr #21
+     efc:	ea4f 20c5 	mov.w	r0, r5, lsl #11
+     f00:	ea40 505e 	orr.w	r0, r0, lr, lsr #21
+     f04:	ea4f 2ece 	mov.w	lr, lr, lsl #11
+     f08:	f1b4 0cfd 	subs.w	ip, r4, #253	@ 0xfd
+     f0c:	bf88      	it	hi
+     f0e:	f5bc 6fe0 	cmphi.w	ip, #1792	@ 0x700
+     f12:	d81e      	bhi.n	f52 <__aeabi_dmul+0xde>
+     f14:	f1be 4f00 	cmp.w	lr, #2147483648	@ 0x80000000
+     f18:	bf08      	it	eq
+     f1a:	ea5f 0e50 	movseq.w	lr, r0, lsr #1
+     f1e:	f150 0000 	adcs.w	r0, r0, #0
+     f22:	eb41 5104 	adc.w	r1, r1, r4, lsl #20
+     f26:	bd70      	pop	{r4, r5, r6, pc}
+     f28:	f006 4600 	and.w	r6, r6, #2147483648	@ 0x80000000
+     f2c:	ea46 0101 	orr.w	r1, r6, r1
+     f30:	ea40 0002 	orr.w	r0, r0, r2
+     f34:	ea81 0103 	eor.w	r1, r1, r3
+     f38:	ebb4 045c 	subs.w	r4, r4, ip, lsr #1
+     f3c:	bfc2      	ittt	gt
+     f3e:	ebd4 050c 	rsbsgt	r5, r4, ip
+     f42:	ea41 5104 	orrgt.w	r1, r1, r4, lsl #20
+     f46:	bd70      	popgt	{r4, r5, r6, pc}
+     f48:	f441 1180 	orr.w	r1, r1, #1048576	@ 0x100000
+     f4c:	f04f 0e00 	mov.w	lr, #0
+     f50:	3c01      	subs	r4, #1
+     f52:	f300 80ab 	bgt.w	10ac <__aeabi_dmul+0x238>
+     f56:	f114 0f36 	cmn.w	r4, #54	@ 0x36
+     f5a:	bfde      	ittt	le
+     f5c:	2000      	movle	r0, #0
+     f5e:	f001 4100 	andle.w	r1, r1, #2147483648	@ 0x80000000
+     f62:	bd70      	pople	{r4, r5, r6, pc}
+     f64:	f1c4 0400 	rsb	r4, r4, #0
+     f68:	3c20      	subs	r4, #32
+     f6a:	da35      	bge.n	fd8 <__aeabi_dmul+0x164>
+     f6c:	340c      	adds	r4, #12
+     f6e:	dc1b      	bgt.n	fa8 <__aeabi_dmul+0x134>
+     f70:	f104 0414 	add.w	r4, r4, #20
+     f74:	f1c4 0520 	rsb	r5, r4, #32
+     f78:	fa00 f305 	lsl.w	r3, r0, r5
+     f7c:	fa20 f004 	lsr.w	r0, r0, r4
+     f80:	fa01 f205 	lsl.w	r2, r1, r5
+     f84:	ea40 0002 	orr.w	r0, r0, r2
+     f88:	f001 4200 	and.w	r2, r1, #2147483648	@ 0x80000000
+     f8c:	f021 4100 	bic.w	r1, r1, #2147483648	@ 0x80000000
+     f90:	eb10 70d3 	adds.w	r0, r0, r3, lsr #31
+     f94:	fa21 f604 	lsr.w	r6, r1, r4
+     f98:	eb42 0106 	adc.w	r1, r2, r6
+     f9c:	ea5e 0e43 	orrs.w	lr, lr, r3, lsl #1
+     fa0:	bf08      	it	eq
+     fa2:	ea20 70d3 	biceq.w	r0, r0, r3, lsr #31
+     fa6:	bd70      	pop	{r4, r5, r6, pc}
+     fa8:	f1c4 040c 	rsb	r4, r4, #12
+     fac:	f1c4 0520 	rsb	r5, r4, #32
+     fb0:	fa00 f304 	lsl.w	r3, r0, r4
+     fb4:	fa20 f005 	lsr.w	r0, r0, r5
+     fb8:	fa01 f204 	lsl.w	r2, r1, r4
+     fbc:	ea40 0002 	orr.w	r0, r0, r2
+     fc0:	f001 4100 	and.w	r1, r1, #2147483648	@ 0x80000000
+     fc4:	eb10 70d3 	adds.w	r0, r0, r3, lsr #31
+     fc8:	f141 0100 	adc.w	r1, r1, #0
+     fcc:	ea5e 0e43 	orrs.w	lr, lr, r3, lsl #1
+     fd0:	bf08      	it	eq
+     fd2:	ea20 70d3 	biceq.w	r0, r0, r3, lsr #31
+     fd6:	bd70      	pop	{r4, r5, r6, pc}
+     fd8:	f1c4 0520 	rsb	r5, r4, #32
+     fdc:	fa00 f205 	lsl.w	r2, r0, r5
+     fe0:	ea4e 0e02 	orr.w	lr, lr, r2
+     fe4:	fa20 f304 	lsr.w	r3, r0, r4
+     fe8:	fa01 f205 	lsl.w	r2, r1, r5
+     fec:	ea43 0302 	orr.w	r3, r3, r2
+     ff0:	fa21 f004 	lsr.w	r0, r1, r4
+     ff4:	f001 4100 	and.w	r1, r1, #2147483648	@ 0x80000000
+     ff8:	fa21 f204 	lsr.w	r2, r1, r4
+     ffc:	ea20 0002 	bic.w	r0, r0, r2
+    1000:	eb00 70d3 	add.w	r0, r0, r3, lsr #31
+    1004:	ea5e 0e43 	orrs.w	lr, lr, r3, lsl #1
+    1008:	bf08      	it	eq
+    100a:	ea20 70d3 	biceq.w	r0, r0, r3, lsr #31
+    100e:	bd70      	pop	{r4, r5, r6, pc}
+    1010:	f094 0f00 	teq	r4, #0
+    1014:	d10f      	bne.n	1036 <__aeabi_dmul+0x1c2>
+    1016:	f001 4600 	and.w	r6, r1, #2147483648	@ 0x80000000
+    101a:	0040      	lsls	r0, r0, #1
+    101c:	eb41 0101 	adc.w	r1, r1, r1
+    1020:	f411 1f80 	tst.w	r1, #1048576	@ 0x100000
+    1024:	bf08      	it	eq
+    1026:	3c01      	subeq	r4, #1
+    1028:	d0f7      	beq.n	101a <__aeabi_dmul+0x1a6>
+    102a:	ea41 0106 	orr.w	r1, r1, r6
+    102e:	f095 0f00 	teq	r5, #0
+    1032:	bf18      	it	ne
+    1034:	4770      	bxne	lr
+    1036:	f003 4600 	and.w	r6, r3, #2147483648	@ 0x80000000
+    103a:	0052      	lsls	r2, r2, #1
+    103c:	eb43 0303 	adc.w	r3, r3, r3
+    1040:	f413 1f80 	tst.w	r3, #1048576	@ 0x100000
+    1044:	bf08      	it	eq
+    1046:	3d01      	subeq	r5, #1
+    1048:	d0f7      	beq.n	103a <__aeabi_dmul+0x1c6>
+    104a:	ea43 0306 	orr.w	r3, r3, r6
+    104e:	4770      	bx	lr
+    1050:	ea94 0f0c 	teq	r4, ip
+    1054:	ea0c 5513 	and.w	r5, ip, r3, lsr #20
+    1058:	bf18      	it	ne
+    105a:	ea95 0f0c 	teqne	r5, ip
+    105e:	d00c      	beq.n	107a <__aeabi_dmul+0x206>
+    1060:	ea50 0641 	orrs.w	r6, r0, r1, lsl #1
+    1064:	bf18      	it	ne
+    1066:	ea52 0643 	orrsne.w	r6, r2, r3, lsl #1
+    106a:	d1d1      	bne.n	1010 <__aeabi_dmul+0x19c>
+    106c:	ea81 0103 	eor.w	r1, r1, r3
+    1070:	f001 4100 	and.w	r1, r1, #2147483648	@ 0x80000000
+    1074:	f04f 0000 	mov.w	r0, #0
+    1078:	bd70      	pop	{r4, r5, r6, pc}
+    107a:	ea50 0641 	orrs.w	r6, r0, r1, lsl #1
+    107e:	bf06      	itte	eq
+    1080:	4610      	moveq	r0, r2
+    1082:	4619      	moveq	r1, r3
+    1084:	ea52 0643 	orrsne.w	r6, r2, r3, lsl #1
+    1088:	d019      	beq.n	10be <__aeabi_dmul+0x24a>
+    108a:	ea94 0f0c 	teq	r4, ip
+    108e:	d102      	bne.n	1096 <__aeabi_dmul+0x222>
+    1090:	ea50 3601 	orrs.w	r6, r0, r1, lsl #12
+    1094:	d113      	bne.n	10be <__aeabi_dmul+0x24a>
+    1096:	ea95 0f0c 	teq	r5, ip
+    109a:	d105      	bne.n	10a8 <__aeabi_dmul+0x234>
+    109c:	ea52 3603 	orrs.w	r6, r2, r3, lsl #12
+    10a0:	bf1c      	itt	ne
+    10a2:	4610      	movne	r0, r2
+    10a4:	4619      	movne	r1, r3
+    10a6:	d10a      	bne.n	10be <__aeabi_dmul+0x24a>
+    10a8:	ea81 0103 	eor.w	r1, r1, r3
+    10ac:	f001 4100 	and.w	r1, r1, #2147483648	@ 0x80000000
+    10b0:	f041 41fe 	orr.w	r1, r1, #2130706432	@ 0x7f000000
+    10b4:	f441 0170 	orr.w	r1, r1, #15728640	@ 0xf00000
+    10b8:	f04f 0000 	mov.w	r0, #0
+    10bc:	bd70      	pop	{r4, r5, r6, pc}
+    10be:	f041 41fe 	orr.w	r1, r1, #2130706432	@ 0x7f000000
+    10c2:	f441 0178 	orr.w	r1, r1, #16252928	@ 0xf80000
+    10c6:	bd70      	pop	{r4, r5, r6, pc}
+
+000010c8 <__aeabi_ddiv>:
+    10c8:	b570      	push	{r4, r5, r6, lr}
+    10ca:	f04f 0cff 	mov.w	ip, #255	@ 0xff
+    10ce:	f44c 6ce0 	orr.w	ip, ip, #1792	@ 0x700
+    10d2:	ea1c 5411 	ands.w	r4, ip, r1, lsr #20
+    10d6:	bf1d      	ittte	ne
+    10d8:	ea1c 5513 	andsne.w	r5, ip, r3, lsr #20
+    10dc:	ea94 0f0c 	teqne	r4, ip
+    10e0:	ea95 0f0c 	teqne	r5, ip
+    10e4:	f000 f8a7 	bleq	1236 <__aeabi_ddiv+0x16e>
+    10e8:	eba4 0405 	sub.w	r4, r4, r5
+    10ec:	ea81 0e03 	eor.w	lr, r1, r3
+    10f0:	ea52 3503 	orrs.w	r5, r2, r3, lsl #12
+    10f4:	ea4f 3101 	mov.w	r1, r1, lsl #12
+    10f8:	f000 8088 	beq.w	120c <__aeabi_ddiv+0x144>
+    10fc:	ea4f 3303 	mov.w	r3, r3, lsl #12
+    1100:	f04f 5580 	mov.w	r5, #268435456	@ 0x10000000
+    1104:	ea45 1313 	orr.w	r3, r5, r3, lsr #4
+    1108:	ea43 6312 	orr.w	r3, r3, r2, lsr #24
+    110c:	ea4f 2202 	mov.w	r2, r2, lsl #8
+    1110:	ea45 1511 	orr.w	r5, r5, r1, lsr #4
+    1114:	ea45 6510 	orr.w	r5, r5, r0, lsr #24
+    1118:	ea4f 2600 	mov.w	r6, r0, lsl #8
+    111c:	f00e 4100 	and.w	r1, lr, #2147483648	@ 0x80000000
+    1120:	429d      	cmp	r5, r3
+    1122:	bf08      	it	eq
+    1124:	4296      	cmpeq	r6, r2
+    1126:	f144 04fd 	adc.w	r4, r4, #253	@ 0xfd
+    112a:	f504 7440 	add.w	r4, r4, #768	@ 0x300
+    112e:	d202      	bcs.n	1136 <__aeabi_ddiv+0x6e>
+    1130:	085b      	lsrs	r3, r3, #1
+    1132:	ea4f 0232 	mov.w	r2, r2, rrx
+    1136:	1ab6      	subs	r6, r6, r2
+    1138:	eb65 0503 	sbc.w	r5, r5, r3
+    113c:	085b      	lsrs	r3, r3, #1
+    113e:	ea4f 0232 	mov.w	r2, r2, rrx
+    1142:	f44f 1080 	mov.w	r0, #1048576	@ 0x100000
+    1146:	f44f 2c00 	mov.w	ip, #524288	@ 0x80000
+    114a:	ebb6 0e02 	subs.w	lr, r6, r2
+    114e:	eb75 0e03 	sbcs.w	lr, r5, r3
+    1152:	bf22      	ittt	cs
+    1154:	1ab6      	subcs	r6, r6, r2
+    1156:	4675      	movcs	r5, lr
+    1158:	ea40 000c 	orrcs.w	r0, r0, ip
+    115c:	085b      	lsrs	r3, r3, #1
+    115e:	ea4f 0232 	mov.w	r2, r2, rrx
+    1162:	ebb6 0e02 	subs.w	lr, r6, r2
+    1166:	eb75 0e03 	sbcs.w	lr, r5, r3
+    116a:	bf22      	ittt	cs
+    116c:	1ab6      	subcs	r6, r6, r2
+    116e:	4675      	movcs	r5, lr
+    1170:	ea40 005c 	orrcs.w	r0, r0, ip, lsr #1
+    1174:	085b      	lsrs	r3, r3, #1
+    1176:	ea4f 0232 	mov.w	r2, r2, rrx
+    117a:	ebb6 0e02 	subs.w	lr, r6, r2
+    117e:	eb75 0e03 	sbcs.w	lr, r5, r3
+    1182:	bf22      	ittt	cs
+    1184:	1ab6      	subcs	r6, r6, r2
+    1186:	4675      	movcs	r5, lr
+    1188:	ea40 009c 	orrcs.w	r0, r0, ip, lsr #2
+    118c:	085b      	lsrs	r3, r3, #1
+    118e:	ea4f 0232 	mov.w	r2, r2, rrx
+    1192:	ebb6 0e02 	subs.w	lr, r6, r2
+    1196:	eb75 0e03 	sbcs.w	lr, r5, r3
+    119a:	bf22      	ittt	cs
+    119c:	1ab6      	subcs	r6, r6, r2
+    119e:	4675      	movcs	r5, lr
+    11a0:	ea40 00dc 	orrcs.w	r0, r0, ip, lsr #3
+    11a4:	ea55 0e06 	orrs.w	lr, r5, r6
+    11a8:	d018      	beq.n	11dc <__aeabi_ddiv+0x114>
+    11aa:	ea4f 1505 	mov.w	r5, r5, lsl #4
+    11ae:	ea45 7516 	orr.w	r5, r5, r6, lsr #28
+    11b2:	ea4f 1606 	mov.w	r6, r6, lsl #4
+    11b6:	ea4f 03c3 	mov.w	r3, r3, lsl #3
+    11ba:	ea43 7352 	orr.w	r3, r3, r2, lsr #29
+    11be:	ea4f 02c2 	mov.w	r2, r2, lsl #3
+    11c2:	ea5f 1c1c 	movs.w	ip, ip, lsr #4
+    11c6:	d1c0      	bne.n	114a <__aeabi_ddiv+0x82>
+    11c8:	f411 1f80 	tst.w	r1, #1048576	@ 0x100000
+    11cc:	d10b      	bne.n	11e6 <__aeabi_ddiv+0x11e>
+    11ce:	ea41 0100 	orr.w	r1, r1, r0
+    11d2:	f04f 0000 	mov.w	r0, #0
+    11d6:	f04f 4c00 	mov.w	ip, #2147483648	@ 0x80000000
+    11da:	e7b6      	b.n	114a <__aeabi_ddiv+0x82>
+    11dc:	f411 1f80 	tst.w	r1, #1048576	@ 0x100000
+    11e0:	bf04      	itt	eq
+    11e2:	4301      	orreq	r1, r0
+    11e4:	2000      	moveq	r0, #0
+    11e6:	f1b4 0cfd 	subs.w	ip, r4, #253	@ 0xfd
+    11ea:	bf88      	it	hi
+    11ec:	f5bc 6fe0 	cmphi.w	ip, #1792	@ 0x700
+    11f0:	f63f aeaf 	bhi.w	f52 <__aeabi_dmul+0xde>
+    11f4:	ebb5 0c03 	subs.w	ip, r5, r3
+    11f8:	bf04      	itt	eq
+    11fa:	ebb6 0c02 	subseq.w	ip, r6, r2
+    11fe:	ea5f 0c50 	movseq.w	ip, r0, lsr #1
+    1202:	f150 0000 	adcs.w	r0, r0, #0
+    1206:	eb41 5104 	adc.w	r1, r1, r4, lsl #20
+    120a:	bd70      	pop	{r4, r5, r6, pc}
+    120c:	f00e 4e00 	and.w	lr, lr, #2147483648	@ 0x80000000
+    1210:	ea4e 3111 	orr.w	r1, lr, r1, lsr #12
+    1214:	eb14 045c 	adds.w	r4, r4, ip, lsr #1
+    1218:	bfc2      	ittt	gt
+    121a:	ebd4 050c 	rsbsgt	r5, r4, ip
+    121e:	ea41 5104 	orrgt.w	r1, r1, r4, lsl #20
+    1222:	bd70      	popgt	{r4, r5, r6, pc}
+    1224:	f441 1180 	orr.w	r1, r1, #1048576	@ 0x100000
+    1228:	f04f 0e00 	mov.w	lr, #0
+    122c:	3c01      	subs	r4, #1
+    122e:	e690      	b.n	f52 <__aeabi_dmul+0xde>
+    1230:	ea45 0e06 	orr.w	lr, r5, r6
+    1234:	e68d      	b.n	f52 <__aeabi_dmul+0xde>
+    1236:	ea0c 5513 	and.w	r5, ip, r3, lsr #20
+    123a:	ea94 0f0c 	teq	r4, ip
+    123e:	bf08      	it	eq
+    1240:	ea95 0f0c 	teqeq	r5, ip
+    1244:	f43f af3b 	beq.w	10be <__aeabi_dmul+0x24a>
+    1248:	ea94 0f0c 	teq	r4, ip
+    124c:	d10a      	bne.n	1264 <__aeabi_ddiv+0x19c>
+    124e:	ea50 3401 	orrs.w	r4, r0, r1, lsl #12
+    1252:	f47f af34 	bne.w	10be <__aeabi_dmul+0x24a>
+    1256:	ea95 0f0c 	teq	r5, ip
+    125a:	f47f af25 	bne.w	10a8 <__aeabi_dmul+0x234>
+    125e:	4610      	mov	r0, r2
+    1260:	4619      	mov	r1, r3
+    1262:	e72c      	b.n	10be <__aeabi_dmul+0x24a>
+    1264:	ea95 0f0c 	teq	r5, ip
+    1268:	d106      	bne.n	1278 <__aeabi_ddiv+0x1b0>
+    126a:	ea52 3503 	orrs.w	r5, r2, r3, lsl #12
+    126e:	f43f aefd 	beq.w	106c <__aeabi_dmul+0x1f8>
+    1272:	4610      	mov	r0, r2
+    1274:	4619      	mov	r1, r3
+    1276:	e722      	b.n	10be <__aeabi_dmul+0x24a>
+    1278:	ea50 0641 	orrs.w	r6, r0, r1, lsl #1
+    127c:	bf18      	it	ne
+    127e:	ea52 0643 	orrsne.w	r6, r2, r3, lsl #1
+    1282:	f47f aec5 	bne.w	1010 <__aeabi_dmul+0x19c>
+    1286:	ea50 0441 	orrs.w	r4, r0, r1, lsl #1
+    128a:	f47f af0d 	bne.w	10a8 <__aeabi_dmul+0x234>
+    128e:	ea52 0543 	orrs.w	r5, r2, r3, lsl #1
+    1292:	f47f aeeb 	bne.w	106c <__aeabi_dmul+0x1f8>
+    1296:	e712      	b.n	10be <__aeabi_dmul+0x24a>
+
+00001298 <__gedf2>:
+    1298:	f04f 3cff 	mov.w	ip, #4294967295	@ 0xffffffff
+    129c:	e006      	b.n	12ac <__cmpdf2+0x4>
+    129e:	bf00      	nop
+
+000012a0 <__ledf2>:
+    12a0:	f04f 0c01 	mov.w	ip, #1
+    12a4:	e002      	b.n	12ac <__cmpdf2+0x4>
+    12a6:	bf00      	nop
+
+000012a8 <__cmpdf2>:
+    12a8:	f04f 0c01 	mov.w	ip, #1
+    12ac:	f84d cd04 	str.w	ip, [sp, #-4]!
+    12b0:	ea4f 0c41 	mov.w	ip, r1, lsl #1
+    12b4:	ea7f 5c6c 	mvns.w	ip, ip, asr #21
+    12b8:	ea4f 0c43 	mov.w	ip, r3, lsl #1
+    12bc:	bf18      	it	ne
+    12be:	ea7f 5c6c 	mvnsne.w	ip, ip, asr #21
+    12c2:	d01b      	beq.n	12fc <__cmpdf2+0x54>
+    12c4:	b001      	add	sp, #4
+    12c6:	ea50 0c41 	orrs.w	ip, r0, r1, lsl #1
+    12ca:	bf0c      	ite	eq
+    12cc:	ea52 0c43 	orrseq.w	ip, r2, r3, lsl #1
+    12d0:	ea91 0f03 	teqne	r1, r3
+    12d4:	bf02      	ittt	eq
+    12d6:	ea90 0f02 	teqeq	r0, r2
+    12da:	2000      	moveq	r0, #0
+    12dc:	4770      	bxeq	lr
+    12de:	f110 0f00 	cmn.w	r0, #0
+    12e2:	ea91 0f03 	teq	r1, r3
+    12e6:	bf58      	it	pl
+    12e8:	4299      	cmppl	r1, r3
+    12ea:	bf08      	it	eq
+    12ec:	4290      	cmpeq	r0, r2
+    12ee:	bf2c      	ite	cs
+    12f0:	17d8      	asrcs	r0, r3, #31
+    12f2:	ea6f 70e3 	mvncc.w	r0, r3, asr #31
+    12f6:	f040 0001 	orr.w	r0, r0, #1
+    12fa:	4770      	bx	lr
+    12fc:	ea4f 0c41 	mov.w	ip, r1, lsl #1
+    1300:	ea7f 5c6c 	mvns.w	ip, ip, asr #21
+    1304:	d102      	bne.n	130c <__cmpdf2+0x64>
+    1306:	ea50 3c01 	orrs.w	ip, r0, r1, lsl #12
+    130a:	d107      	bne.n	131c <__cmpdf2+0x74>
+    130c:	ea4f 0c43 	mov.w	ip, r3, lsl #1
+    1310:	ea7f 5c6c 	mvns.w	ip, ip, asr #21
+    1314:	d1d6      	bne.n	12c4 <__cmpdf2+0x1c>
+    1316:	ea52 3c03 	orrs.w	ip, r2, r3, lsl #12
+    131a:	d0d3      	beq.n	12c4 <__cmpdf2+0x1c>
+    131c:	f85d 0b04 	ldr.w	r0, [sp], #4
+    1320:	4770      	bx	lr
+    1322:	bf00      	nop
+
+00001324 <__aeabi_cdrcmple>:
+    1324:	4684      	mov	ip, r0
+    1326:	4610      	mov	r0, r2
+    1328:	4662      	mov	r2, ip
+    132a:	468c      	mov	ip, r1
+    132c:	4619      	mov	r1, r3
+    132e:	4663      	mov	r3, ip
+    1330:	e000      	b.n	1334 <__aeabi_cdcmpeq>
+    1332:	bf00      	nop
+
+00001334 <__aeabi_cdcmpeq>:
+    1334:	b501      	push	{r0, lr}
+    1336:	f7ff ffb7 	bl	12a8 <__cmpdf2>
+    133a:	2800      	cmp	r0, #0
+    133c:	bf48      	it	mi
+    133e:	f110 0f00 	cmnmi.w	r0, #0
+    1342:	bd01      	pop	{r0, pc}
+
+00001344 <__aeabi_dcmpeq>:
+    1344:	f84d ed08 	str.w	lr, [sp, #-8]!
+    1348:	f7ff fff4 	bl	1334 <__aeabi_cdcmpeq>
+    134c:	bf0c      	ite	eq
+    134e:	2001      	moveq	r0, #1
+    1350:	2000      	movne	r0, #0
+    1352:	f85d fb08 	ldr.w	pc, [sp], #8
+    1356:	bf00      	nop
+
+00001358 <__aeabi_dcmplt>:
+    1358:	f84d ed08 	str.w	lr, [sp, #-8]!
+    135c:	f7ff ffea 	bl	1334 <__aeabi_cdcmpeq>
+    1360:	bf34      	ite	cc
+    1362:	2001      	movcc	r0, #1
+    1364:	2000      	movcs	r0, #0
+    1366:	f85d fb08 	ldr.w	pc, [sp], #8
+    136a:	bf00      	nop
+
+0000136c <__aeabi_dcmple>:
+    136c:	f84d ed08 	str.w	lr, [sp, #-8]!
+    1370:	f7ff ffe0 	bl	1334 <__aeabi_cdcmpeq>
+    1374:	bf94      	ite	ls
+    1376:	2001      	movls	r0, #1
+    1378:	2000      	movhi	r0, #0
+    137a:	f85d fb08 	ldr.w	pc, [sp], #8
+    137e:	bf00      	nop
+
+00001380 <__aeabi_dcmpge>:
+    1380:	f84d ed08 	str.w	lr, [sp, #-8]!
+    1384:	f7ff ffce 	bl	1324 <__aeabi_cdrcmple>
+    1388:	bf94      	ite	ls
+    138a:	2001      	movls	r0, #1
+    138c:	2000      	movhi	r0, #0
+    138e:	f85d fb08 	ldr.w	pc, [sp], #8
+    1392:	bf00      	nop
+
+00001394 <__aeabi_dcmpgt>:
+    1394:	f84d ed08 	str.w	lr, [sp, #-8]!
+    1398:	f7ff ffc4 	bl	1324 <__aeabi_cdrcmple>
+    139c:	bf34      	ite	cc
+    139e:	2001      	movcc	r0, #1
+    13a0:	2000      	movcs	r0, #0
+    13a2:	f85d fb08 	ldr.w	pc, [sp], #8
+    13a6:	bf00      	nop
+
+000013a8 <__aeabi_d2iz>:
+    13a8:	ea4f 0241 	mov.w	r2, r1, lsl #1
+    13ac:	f512 1200 	adds.w	r2, r2, #2097152	@ 0x200000
+    13b0:	d215      	bcs.n	13de <__aeabi_d2iz+0x36>
+    13b2:	d511      	bpl.n	13d8 <__aeabi_d2iz+0x30>
+    13b4:	f46f 7378 	mvn.w	r3, #992	@ 0x3e0
+    13b8:	ebb3 5262 	subs.w	r2, r3, r2, asr #21
+    13bc:	d912      	bls.n	13e4 <__aeabi_d2iz+0x3c>
+    13be:	ea4f 23c1 	mov.w	r3, r1, lsl #11
+    13c2:	f043 4300 	orr.w	r3, r3, #2147483648	@ 0x80000000
+    13c6:	ea43 5350 	orr.w	r3, r3, r0, lsr #21
+    13ca:	f011 4f00 	tst.w	r1, #2147483648	@ 0x80000000
+    13ce:	fa23 f002 	lsr.w	r0, r3, r2
+    13d2:	bf18      	it	ne
+    13d4:	4240      	negne	r0, r0
+    13d6:	4770      	bx	lr
+    13d8:	f04f 0000 	mov.w	r0, #0
+    13dc:	4770      	bx	lr
+    13de:	ea50 3001 	orrs.w	r0, r0, r1, lsl #12
+    13e2:	d105      	bne.n	13f0 <__aeabi_d2iz+0x48>
+    13e4:	f011 4000 	ands.w	r0, r1, #2147483648	@ 0x80000000
+    13e8:	bf08      	it	eq
+    13ea:	f06f 4000 	mvneq.w	r0, #2147483648	@ 0x80000000
+    13ee:	4770      	bx	lr
+    13f0:	f04f 0000 	mov.w	r0, #0
+    13f4:	4770      	bx	lr
+    13f6:	bf00      	nop

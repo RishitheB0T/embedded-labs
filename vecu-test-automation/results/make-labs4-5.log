@@ -1,0 +1,142 @@
+/home/user/work/venv/bin/python -m pytest -p no:cacheprovider lab4_coverage -v --junitxml=/tmp/vta-final/junit/lab4.xml
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/work/venv/bin/python
+metadata: {'Python': '3.13.18', 'Platform': 'Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1', 'timeout': '2.4.0'}, 'JAVA_HOME': '/usr/lib/jvm/java-21-openjdk-amd64'}
+rootdir: /home/user/work/vecu-test-automation
+configfile: pyproject.toml
+plugins: html-4.2.0, metadata-3.1.1, timeout-2.4.0
+collecting ... collected 3 items
+
+lab4_coverage/test_gap_closers.py::test_reengage_starts_with_a_clean_controller PASSED [ 33%]
+lab4_coverage/test_gap_closers.py::test_no_integral_windup PASSED        [ 66%]
+lab4_coverage/test_gap_closers.py::test_pid_survives_zero_dt PASSED      [100%]
+
+-------------- generated xml file: /tmp/vta-final/junit/lab4.xml ---------------
+============================== 3 passed in 0.02s ===============================
+bash lab4_coverage/run_coverage.sh
+== 1. build virtual-ecu and the SIL library with coverage counters
+built /home/user/work/vecu-test-automation/build/sil-cov/libcruise_sil.so (gcc --coverage)
+geninfo: WARNING: using JSON module "JSON::PP" - which is much slower than some alternatives.  Consider installing one of JSON::XS or Cpanel::JSON::XS
+== 2. level unit: Python tests on the C code through ctypes
+40 passed in 0.13s
+geninfo: WARNING: ('empty') no .gcda files found in /home/user/work/vecu-test-automation/build/vecu-cov
+geninfo: WARNING: using JSON module "JSON::PP" - which is much slower than some alternatives.  Consider installing one of JSON::XS or Cpanel::JSON::XS
+geninfo: WARNING: ('unused') 'include' pattern '/home/user/work/virtual-ecu/common/*' is unused.
+== 3. level ctest: virtual-ecu's own C unit and SIL tests
+Total Test time (real) =   0.02 sec
+geninfo: WARNING: using JSON module "JSON::PP" - which is much slower than some alternatives.  Consider installing one of JSON::XS or Cpanel::JSON::XS
+geninfo: WARNING: ('empty') no .gcda files found in /home/user/work/vecu-test-automation/build/sil-cov
+== 4. level system: Lab 3 scenarios, real programs on the bus
+13 passed in 40.65s
+geninfo: WARNING: using JSON module "JSON::PP" - which is much slower than some alternatives.  Consider installing one of JSON::XS or Cpanel::JSON::XS
+geninfo: WARNING: /home/user/work/virtual-ecu/ecu/ecu_main.c:41: unexecuted block on non-branch line with non-zero hit count.  Use "geninfo --rc geninfo_unexecuted_blocks=1 to set count to zero.
+geninfo: WARNING: ('empty') no .gcda files found in /home/user/work/vecu-test-automation/build/sil-cov
+== 5. all levels together
+Overall coverage rate:
+  lines......: 90.1% (494 of 548 lines)
+  functions......: 91.0% (61 of 67 functions)
+  branches......: 72.5% (208 of 287 branches)
+unit     lines: 22.3% (122 of 548 lines)  functions: 17.9% (12 of 67 functions)  branches: 24.4% (70 of 287 branches) 
+ctest    lines: 32.1% (176 of 548 lines)  functions: 35.8% (24 of 67 functions)  branches: 32.4% (93 of 287 branches) 
+system   lines: 88.9% (487 of 548 lines)  functions: 89.6% (60 of 67 functions)  branches: 66.6% (191 of 287 branches) 
+all      lines: 90.1% (494 of 548 lines)  functions: 91.0% (61 of 67 functions)  branches: 72.5% (208 of 287 branches) 
+(WARNING) Option --exclude-unreachable-branches has no effect when generating reports from tracefiles.
+lines: 90.1% (494 out of 548)
+functions: 91.0% (61 out of 67)
+branches: 72.5% (208 out of 287)
+------------------------------------------------------------------------------
+                           GCC Code Coverage Report
+Directory: ../virtual-ecu
+------------------------------------------------------------------------------
+File                                         Lines     Exec  Cover   Missing
+------------------------------------------------------------------------------
+common/can_bus.c                               108       79    73%   75,83,96-98,101-103,106-109,111-113,127-128,141-145,183-189
+common/can_messages.h                           93       77    82%   46,95-98,139-144,175-179
+common/sim_clock.c                              23       23   100%
+ecu/app/cruise_control.c                        57       57   100%
+ecu/app/pid.c                                   32       32   100%
+ecu/bsw/com.c                                   65       64    98%   91
+ecu/ecu_main.c                                  35       35   100%
+ecu/os/scheduler.c                              27       27   100%
+plant/plant_main.c                              72       64    88%   31-34,40-41,93,129
+plant/vehicle_model.c                           35       35   100%
+plant/vehicle_model.h                            1        1   100%
+------------------------------------------------------------------------------
+TOTAL                                          548      494    90%
+------------------------------------------------------------------------------
+file                                          unit           ctest          system             all
+common/can_bus.c                       0.0%   0.0%     0.0%   0.0%    73.1%  40.0%    73.1%  40.0%
+common/can_messages.h                  0.0%   0.0%    54.8%  45.7%    77.4%  47.8%    82.8%  58.7%
+common/sim_clock.c                     0.0%   0.0%     0.0%   0.0%   100.0%  62.5%   100.0%  62.5%
+ecu/app/cruise_control.c             100.0%  96.2%   100.0%  88.7%   100.0%  92.5%   100.0%  96.2%
+ecu/app/pid.c                        100.0%  70.0%   100.0%  85.0%   100.0%  45.0%   100.0%  90.0%
+ecu/bsw/com.c                          0.0%   0.0%     0.0%   0.0%    98.5%  94.1%    98.5%  94.1%
+ecu/ecu_main.c                         0.0%   0.0%     0.0%   0.0%   100.0%  70.0%   100.0%  70.0%
+ecu/os/scheduler.c                     0.0%   0.0%     0.0%   0.0%   100.0%  81.2%   100.0%  81.2%
+plant/plant_main.c                     0.0%   0.0%     0.0%   0.0%    88.9%  67.5%    88.9%  67.5%
+plant/vehicle_model.c                 94.3%  50.0%   100.0%  80.0%    94.3%  70.0%   100.0%  80.0%
+plant/vehicle_model.h                  0.0%   -  %   100.0%   -  %   100.0%   -  %   100.0%   -  %
+(each cell: line % then branch %)
+coverage gate passed (lines >= 85 %, branches >= 70 %)
+make --no-print-directory mutants
+/home/user/work/venv/bin/python lab4_coverage/mutation_run.py --label before lab2_requirements
+  ramp           SURVIVED
+  no-latch       KILLED by test_no_reengage_until_switch_off_and_on
+  jump-ge        KILLED by test_speed_jump_boundary[53.0-False]
+  gear           KILLED by test_never_engages_with_one_condition_missing[gear N]
+  no-reset       SURVIVED
+  no-antiwindup  SURVIVED  (gcc warned 2x)
+mutation score [before]: 3/6 killed = 50 %
+/home/user/work/venv/bin/python lab4_coverage/mutation_run.py --label after lab2_requirements lab4_coverage \
+  "lab1_xil/test_ladder.py::test_model_and_code_agree"
+  ramp           KILLED by test_model_and_code_agree
+  no-latch       KILLED by test_no_reengage_until_switch_off_and_on
+  jump-ge        KILLED by test_speed_jump_boundary[53.0-False]
+  gear           KILLED by test_never_engages_with_one_condition_missing[gear N]
+  no-reset       KILLED by test_reengage_starts_with_a_clean_controller
+  no-antiwindup  KILLED by test_no_integral_windup  (gcc warned 2x)
+mutation score [after]: 6/6 killed = 100 %
+bash lab5_static/run_static.sh
+== 1. cppcheck: bugs and risky code (warning, style, performance, portability)
+cppcheck findings: 0 (gate: at most 0)
+== 2. cppcheck MISRA C:2012 add-on
+MISRA findings: 203 (gate: at most 203)
+    38  misra-c2012-10.4
+    36  misra-c2012-17.7
+    21  misra-c2012-12.1
+    21  misra-c2012-15.6
+    16  misra-c2012-15.5
+    15  misra-c2012-18.4
+     7  misra-c2012-2.2
+     6  misra-c2012-14.4
+     5  misra-c2012-5.9
+     4  misra-c2012-21.6
+     4  misra-config
+     3  misra-c2012-12.3
+  by file: can_bus.c 47, can_messages.h 40, plant_main.c 31, ecu_main.c 19, com.c 18, cruise_control.c 16, scheduler.c 11, sim_clock.c 8
+  e.g. can_messages.h:73: [misra-c2012-2.2] misra violation (use --rule-texts=<file> to get proper output)
+  e.g. can_messages.h:81: [misra-c2012-2.2] misra violation (use --rule-texts=<file> to get proper output)
+  e.g. can_messages.h:111: [misra-c2012-2.2] misra violation (use --rule-texts=<file> to get proper output)
+/home/user/work/venv/bin/python lab2_requirements/trace_matrix.py  /tmp/vta-final/junit/*.xml
+19 requirements, 56 test results from 4 report(s)
+  REQ-CC-001  covered         unit:pass  sil:pass
+  REQ-CC-002  covered         unit:pass  sil:pass
+  REQ-CC-003  covered         unit:pass  sil:pass
+  REQ-CC-004  covered         sil:pass
+  REQ-CC-005  covered         unit:pass  sil:pass
+  REQ-CC-006  covered         unit:pass  sil:pass
+  REQ-CC-007  covered         unit:pass  sil:pass
+  REQ-CC-008  covered         unit:pass  sil:pass
+  REQ-CC-009  partly covered  unit:pass  sil:pass  hil:missing
+  REQ-CC-010  covered         unit:pass  sil:pass
+  REQ-CC-011  covered         unit:pass  sil:pass
+  REQ-CC-012  covered         unit:pass  sil:pass
+  REQ-CC-013  covered         sil:pass
+  REQ-CC-014  covered         sil:pass
+  REQ-CC-015  partly covered  sil:pass  hil:missing
+  REQ-CC-016  covered         sil:pass
+  REQ-CC-017  not tested      hil:missing
+  REQ-CC-018  covered         unit:pass
+  REQ-CC-019  covered         unit:pass
+summary: 16 covered, 1 not tested, 2 partly covered; 3 tests without a requirement
+matrix written to /home/user/work/vecu-test-automation/results/trace/traceability.html

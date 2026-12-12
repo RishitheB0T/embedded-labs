@@ -1,0 +1,176 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/lab1/lab1-boot/main.o
+ .group         0x00000000        0xc build/lab1/lab1-boot/main.o
+ .text          0x00000000        0x0 build/lab1/lab1-boot/main.o
+ .data          0x00000000        0x0 build/lab1/lab1-boot/main.o
+ .bss           0x00000000        0x0 build/lab1/lab1-boot/main.o
+ .group         0x00000000        0xc build/lab1/common/startup.o
+ .group         0x00000000        0xc build/lab1/common/startup.o
+ .text          0x00000000        0x0 build/lab1/common/startup.o
+ .data          0x00000000        0x0 build/lab1/common/startup.o
+ .bss           0x00000000        0x0 build/lab1/common/startup.o
+ .debug_macro   0x00000000      0xac0 build/lab1/common/startup.o
+ .debug_macro   0x00000000      0x34e build/lab1/common/startup.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/lab1/lab1-boot/main.o
+LOAD build/lab1/common/startup.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x90
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x90 build/lab1/common/startup.o
+                0x00000000                vector_table
+
+.text           0x00000090      0x140
+ *(.text*)
+ .text.add      0x00000090       0x1a build/lab1/lab1-boot/main.o
+ .text.length   0x000000aa       0x2c build/lab1/lab1-boot/main.o
+ *fill*         0x000000d6        0x2 
+ .text.main     0x000000d8       0x94 build/lab1/lab1-boot/main.o
+                0x000000d8                main
+ .text.Reset_Handler
+                0x0000016c       0x5c build/lab1/common/startup.o
+                0x0000016c                Reset_Handler
+ .text.Default_Handler
+                0x000001c8        0x8 build/lab1/common/startup.o
+                0x000001c8                DebugMon_Handler
+                0x000001c8                HardFault_Handler
+                0x000001c8                SysTick_Handler
+                0x000001c8                PendSV_Handler
+                0x000001c8                NMI_Handler
+                0x000001c8                UsageFault_Handler
+                0x000001c8                Default_Handler
+                0x000001c8                MemManage_Handler
+                0x000001c8                SVC_Handler
+                0x000001c8                Timer0A_Handler
+                0x000001c8                UART0_Handler
+                0x000001c8                SSI0_Handler
+                0x000001c8                BusFault_Handler
+
+.glue_7         0x000001d0        0x0
+ .glue_7        0x000001d0        0x0 linker stubs
+
+.glue_7t        0x000001d0        0x0
+ .glue_7t       0x000001d0        0x0 linker stubs
+
+.vfp11_veneer   0x000001d0        0x0
+ .vfp11_veneer  0x000001d0        0x0 linker stubs
+
+.v4_bx          0x000001d0        0x0
+ .v4_bx         0x000001d0        0x0 linker stubs
+
+.iplt           0x000001d0        0x0
+ .iplt          0x000001d0        0x0 build/lab1/lab1-boot/main.o
+
+.rodata         0x000001d0        0x8
+ *(.rodata*)
+ .rodata.greeting
+                0x000001d0        0x6 build/lab1/lab1-boot/main.o
+                0x000001d0                greeting
+                0x000001d8                        . = ALIGN (0x4)
+ *fill*         0x000001d6        0x2 
+
+.rel.dyn        0x000001d8        0x0
+ .rel.iplt      0x000001d8        0x0 build/lab1/lab1-boot/main.o
+
+.data           0x20000000        0x4 load address 0x000001d8
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data.boot_magic
+                0x20000000        0x4 build/lab1/lab1-boot/main.o
+                0x20000000                boot_magic
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _edata = .
+                0x000001d8                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000004        0x0 load address 0x000001dc
+ .igot.plt      0x20000004        0x0 build/lab1/lab1-boot/main.o
+
+.bss            0x20000004       0x30 load address 0x000001dc
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _sbss = .
+ *(.bss*)
+ .bss.fib       0x20000004       0x28 build/lab1/lab1-boot/main.o
+                0x20000004                fib
+ .bss.loop_count
+                0x2000002c        0x4 build/lab1/lab1-boot/main.o
+                0x2000002c                loop_count
+ .bss.greeting_len
+                0x20000030        0x4 build/lab1/lab1-boot/main.o
+                0x20000030                greeting_len
+ *(COMMON)
+                0x20000034                        . = ALIGN (0x4)
+                0x20000034                        _ebss = .
+
+.stack_reserve  0x20000034      0x804 load address 0x000001dc
+                0x20000038                        . = ALIGN (0x8)
+ *fill*         0x20000034        0x4 
+                0x20000838                        . = (. + 0x800)
+ *fill*         0x20000038      0x800 
+OUTPUT(build/lab1.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x2da
+ .debug_info    0x00000000      0x19b build/lab1/lab1-boot/main.o
+ .debug_info    0x0000019b      0x13f build/lab1/common/startup.o
+
+.debug_abbrev   0x00000000      0x1ec
+ .debug_abbrev  0x00000000      0x103 build/lab1/lab1-boot/main.o
+ .debug_abbrev  0x00000103       0xe9 build/lab1/common/startup.o
+
+.debug_aranges  0x00000000       0x58
+ .debug_aranges
+                0x00000000       0x30 build/lab1/lab1-boot/main.o
+ .debug_aranges
+                0x00000030       0x28 build/lab1/common/startup.o
+
+.debug_rnglists
+                0x00000000       0x39
+ .debug_rnglists
+                0x00000000       0x20 build/lab1/lab1-boot/main.o
+ .debug_rnglists
+                0x00000020       0x19 build/lab1/common/startup.o
+
+.debug_macro    0x00000000      0xe48
+ .debug_macro   0x00000000       0x1a build/lab1/lab1-boot/main.o
+ .debug_macro   0x0000001a      0xac0 build/lab1/lab1-boot/main.o
+ .debug_macro   0x00000ada      0x34e build/lab1/lab1-boot/main.o
+ .debug_macro   0x00000e28       0x20 build/lab1/common/startup.o
+
+.debug_line     0x00000000      0x1bd
+ .debug_line    0x00000000      0x108 build/lab1/lab1-boot/main.o
+ .debug_line    0x00000108       0xb5 build/lab1/common/startup.o
+
+.debug_str      0x00000000     0x383e
+ .debug_str     0x00000000     0x383e build/lab1/lab1-boot/main.o
+                               0x3903 (size before relaxing)
+ .debug_str     0x0000383e     0x395d build/lab1/common/startup.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/lab1/lab1-boot/main.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/lab1/common/startup.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/lab1/lab1-boot/main.o
+ .ARM.attributes
+                0x0000002d       0x2d build/lab1/common/startup.o
+
+.debug_frame    0x00000000       0xc8
+ .debug_frame   0x00000000       0x80 build/lab1/lab1-boot/main.o
+ .debug_frame   0x00000080       0x48 build/lab1/common/startup.o

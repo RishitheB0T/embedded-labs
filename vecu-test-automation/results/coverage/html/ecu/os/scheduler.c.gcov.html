@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - virtual-ecu coverage (unit + ctest + system) - ecu/os/scheduler.c</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html">top level</a> - <a href="index.html">ecu/os</a> - scheduler.c<span style="font-size: 80%;"> (source / <a href="scheduler.c.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">virtual-ecu coverage (unit + ctest + system)</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">27</td>
+            <td class="headerCovTableEntry">27</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-12 02:05:24</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryMed">81.2&nbsp;%</td>
+            <td class="headerCovTableEntry">16</td>
+            <td class="headerCovTableEntry">13</td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : #include &quot;scheduler.h&quot;</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : </span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : #include &lt;stdio.h&gt;</span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : #include &quot;sim_clock.h&quot;</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : static sched_task_t s_tasks[SCHED_MAX_TASKS];</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : static int s_num_tasks;</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : static uint32_t s_deadline_misses;</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : </span>
+<span id="L11"><span class="lineNum">      11</span>                 :<span class="tlaGNC tlaBgGNC">          26 : int sched_add_task(const char *name, uint32_t period_ms, task_fn_t fn) {</span></span>
+<span id="L12"><span class="lineNum">      12</span>   [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 26 times"> + </span>]:<span class="tlaGNC">          26 :     if (s_num_tasks &gt;= SCHED_MAX_TASKS || period_ms % SCHED_BASE_TICK_MS != 0) return -1;</span></span>
+<span id="L13"><span class="lineNum">      13</span>                 :<span class="tlaGNC">          26 :     s_tasks[s_num_tasks++] = (sched_task_t){ .name = name, .period_ms = period_ms, .fn = fn };</span></span>
+<span id="L14"><span class="lineNum">      14</span>                 :<span class="tlaGNC">          26 :     return 0;</span></span>
+<span id="L15"><span class="lineNum">      15</span>                 :             : }</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             : </span>
+<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">          13 : void sched_run(const volatile sig_atomic_t *running) {</span></span>
+<span id="L18"><span class="lineNum">      18</span>                 :             :     sim_clock_t clk;</span>
+<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">          13 :     sim_clock_init(&amp;clk, SCHED_BASE_TICK_MS);</span></span>
+<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">          13 :     uint32_t now_ms = 0; /* simulated ECU time since power-on */</span></span>
+<span id="L21"><span class="lineNum">      21</span>                 :             : </span>
+<span id="L22"><span class="lineNum">      22</span>         [<span class="tlaGBC" title="Branch 0 was taken 20115 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">       20128 :     while (*running) {</span></span>
+<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">       20115 :         int64_t tick_start = sim_clock_now_ns();</span></span>
+<span id="L24"><span class="lineNum">      24</span>         [<span class="tlaGBC" title="Branch 0 was taken 40230 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 20115 times"> + </span>]:<span class="tlaGNC">       60345 :         for (int i = 0; i &lt; s_num_tasks; i++) {</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">       40230 :             sched_task_t *t = &amp;s_tasks[i];</span></span>
+<span id="L26"><span class="lineNum">      26</span>         [<span class="tlaGBC" title="Branch 0 was taken 18093 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 22137 times"> + </span>]:<span class="tlaGNC">       40230 :             if (now_ms % t-&gt;period_ms != 0) continue;</span></span>
+<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">       22137 :             int64_t t0 = sim_clock_now_ns();</span></span>
+<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">       22137 :             t-&gt;fn(now_ms);</span></span>
+<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">       22137 :             int64_t dt = sim_clock_now_ns() - t0;</span></span>
+<span id="L30"><span class="lineNum">      30</span>         [<span class="tlaGBC" title="Branch 0 was taken 129 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 22008 times"> + </span>]:<span class="tlaGNC">       22137 :             if (dt &gt; t-&gt;max_exec_ns) t-&gt;max_exec_ns = dt;</span></span>
+<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">       22137 :             t-&gt;runs++;</span></span>
+<span id="L32"><span class="lineNum">      32</span>                 :             :         }</span>
+<span id="L33"><span class="lineNum">      33</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20115 times"> + </span>]:<span class="tlaGNC">       20115 :         if (sim_clock_now_ns() - tick_start &gt; clk.period_ns) s_deadline_misses++;</span></span>
+<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">       20115 :         now_ms += SCHED_BASE_TICK_MS;</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">       20115 :         sim_clock_wait(&amp;clk);</span></span>
+<span id="L36"><span class="lineNum">      36</span>                 :             :     }</span>
+<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">          13 : }</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
+<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">          13 : void sched_print_report(void) {</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">          13 :     printf(&quot;[os] task report (deadline misses: %u)\n&quot;, s_deadline_misses);</span></span>
+<span id="L41"><span class="lineNum">      41</span>         [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          39 :     for (int i = 0; i &lt; s_num_tasks; i++)</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          26 :         printf(&quot;[os]   %-14s period %4u ms  runs %7u  WCET %7.1f us\n&quot;, s_tasks[i].name,</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">          26 :                s_tasks[i].period_ms, s_tasks[i].runs, (double)s_tasks[i].max_exec_ns / 1000.0);</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">          13 : }</span></span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

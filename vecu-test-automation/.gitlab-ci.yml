@@ -1,0 +1,57 @@
+# .gitlab-ci.yml - the same continuous-testing pipeline for GitLab CI.
+# Each job runs in a fresh Ubuntu container, so jobs cannot hear each
+# other's UDP test bus and may run in parallel.
+# Set the CI/CD variable VECU_REPO to the clone URL of your virtual-ecu project.
+default:
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq build-essential cmake cppcheck lcov python3-venv git > /dev/null
+    - git clone --depth 1 "$VECU_REPO" virtual-ecu
+    - make venv build sil-lib
+
+variables:
+  VECU_DIR: "$CI_PROJECT_DIR/virtual-ecu"
+  VECU_BUILD: "$CI_PROJECT_DIR/build/vecu"
+  SIL_LIB: "$CI_PROJECT_DIR/build/sil/libcruise_sil.so"
+  VCAN_BACKEND: "udp"
+  SIM_SPEEDUP: "5"
+
+stages: [analyze, test, report]
+
+static-analysis:
+  stage: analyze
+  script: [make lab5]
+  artifacts: {when: always, paths: [results/static/]}
+
+unit-and-b2b:
+  stage: test
+  script: [make lab1 lab2]
+  artifacts:
+    when: always
+    paths: [results/]
+    reports: {junit: results/junit/*.xml}
+
+sil-scenarios:
+  stage: test
+  script: [make lab3]
+  artifacts:
+    when: always
+    paths: [results/]
+    reports: {junit: results/junit/*.xml}
+
+coverage:
+  stage: test
+  script: [make lab4]
+  coverage: '/^lines: (\d+\.\d+)%/'
+  artifacts:
+    when: always
+    paths: [results/coverage/]
+    reports:
+      coverage_report: {coverage_format: cobertura, path: results/coverage/cobertura.xml}
+
+traceability:
+  stage: report
+  needs: [unit-and-b2b, sil-scenarios]
+  before_script: [apt-get update -qq && apt-get install -y -qq python3-venv make > /dev/null, make venv]
+  script: [make trace]
+  artifacts: {when: always, paths: [results/trace/]}

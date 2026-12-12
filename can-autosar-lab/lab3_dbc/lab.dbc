@@ -1,0 +1,49 @@
+VERSION ""
+
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+
+BS_:
+
+BU_: PLANT ECU ENGINE CLUSTER
+
+
+BO_ 256 VEHICLE_SPEED: 8 PLANT
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" ECU,CLUSTER
+ SG_ VehicleAccel : 16|16@1- (0.01,0) [-327.68|327.67] "m/s2" ECU
+ SG_ RoadGrade : 32|16@1- (0.1,0) [-3276.8|3276.7] "%" CLUSTER
+ SG_ SpeedCounter : 48|4@1+ (1,0) [0|15] "" ECU
+ SG_ SpeedChecksum : 56|8@1+ (1,0) [0|255] "" ECU
+
+BO_ 1160 ENGINE_DATA: 8 ENGINE
+ SG_ EngineSpeed : 7|16@0+ (0.25,0) [0|16383.75] "rpm" CLUSTER
+ SG_ CoolantTemp : 23|8@0+ (1,-40) [-40|215] "degC" CLUSTER
+ SG_ ThrottlePos : 31|8@0+ (0.4,0) [0|102] "%" CLUSTER
+ SG_ EngineTorque : 39|12@0- (0.5,0) [-1024|1023.5] "Nm" ECU
+ SG_ OilPressureLow : 43|1@0+ (1,0) [0|1] "" CLUSTER
+ SG_ CheckEngine : 42|1@0+ (1,0) [0|1] "" CLUSTER
+
+BO_ 1296 GEAR_STATUS: 2 ECU
+ SG_ GearPosition : 0|4@1+ (1,0) [0|15] "" CLUSTER
+ SG_ ShiftInProgress : 4|1@1+ (1,0) [0|1] "" CLUSTER
+ SG_ TransOilTemp : 8|8@1+ (1,-40) [-40|215] "degC" CLUSTER
+
+
+
+CM_ BO_ 256 "Same as virtual-ecu: the plant (virtual car) sends speed every 10 ms. Intel byte order.";
+CM_ BO_ 1160 "Engine data in Motorola (big-endian) byte order: the most significant byte comes first.";
+CM_ SG_ 1160 EngineSpeed "Raw 0x1F40 = 8000, times 0.25 = 2000 rpm.";
+CM_ SG_ 1160 CoolantTemp "Offset -40: raw 0 means -40 degC, raw 90 means 50 degC.";
+CM_ SG_ 1160 EngineTorque "Signed 12-bit value that crosses a byte boundary.";
+CM_ SG_ 1296 GearPosition "Uses a value table: 3 means D.";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 1160 20;
+BA_ "GenMsgCycleTime" BO_ 1296 100;
+VAL_ 1296 GearPosition 0 "P" 1 "R" 2 "N" 3 "D" 4 "S" 15 "Invalid" ;

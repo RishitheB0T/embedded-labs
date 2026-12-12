@@ -1,0 +1,32 @@
+[1] scopes: objects die at their closing brace, newest first
+  + engine
+  + brake
+  - brake
+  + gear
+  - gear
+  - engine
+[2] exception: destructors still run on the way out
+  + bus_lock
+  - bus_lock
+  caught: bus off
+[3] unique_ptr: exactly one owner, ownership can move
+  + ecu_config
+  first is empty, second owns ecu_config
+  - ecu_config
+  after reset
+[4] shared_ptr: many owners, the last one turns off the light
+  + speed_map
+  count 1
+  count 2
+  count 1
+  - speed_map
+  after reset
+[5] weak_ptr: watch an object without keeping it alive
+  + calibration
+  expired: no
+  - calibration
+  expired: yes
+  lock() gave nothing: the object is gone
+[6] RAII file handle: closed at the closing brace
+  open handles: +1 (moved)
+  open handles: +0

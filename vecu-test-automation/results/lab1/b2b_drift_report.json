@@ -1,0 +1,32 @@
+{
+  "speed": {
+    "max_dev": 7.123788534224914,
+    "at_s": 7.17,
+    "first_over_tol_s": 0.0,
+    "tol": 1e-06
+  },
+  "target": {
+    "max_dev": 7.139999999997073,
+    "at_s": 7.13,
+    "first_over_tol_s": 0.0,
+    "tol": 1e-06
+  },
+  "throttle": {
+    "max_dev": 59.456863508513344,
+    "at_s": 108.46,
+    "first_over_tol_s": 0.0,
+    "tol": 1e-06
+  },
+  "brake": {
+    "max_dev": 19.182965419372486,
+    "at_s": 73.32,
+    "first_over_tol_s": 7.37,
+    "tol": 1e-06
+  },
+  "state": {
+    "max_dev": 0.0,
+    "at_s": 0.0,
+    "first_over_tol_s": null,
+    "tol": 0
+  }
+}

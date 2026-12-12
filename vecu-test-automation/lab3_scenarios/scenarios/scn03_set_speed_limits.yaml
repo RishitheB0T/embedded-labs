@@ -1,0 +1,10 @@
+id: SCN-03
+title: Set speed is limited to 30..150 km/h
+requirements: [REQ-CC-003]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 200}}
+  - expect: {signal: CRUISE_STATUS.CruiseSetSpeed, near: 150, tol: 0.01, within: 0.3}
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 10}}
+  - expect: {signal: CRUISE_STATUS.CruiseSetSpeed, near: 30, tol: 0.01, within: 0.3}
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 149.99}}
+  - expect: {signal: CRUISE_STATUS.CruiseSetSpeed, near: 149.99, tol: 0.001, within: 0.3}

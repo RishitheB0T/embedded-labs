@@ -1,0 +1,24 @@
+# ASan on the lab 7 VHAL server (asan preset), before the fix. A real bug in the lab's own code:
+# right after a new app connected, the loop read fds[i + 1] for that app, but fds was built before accept().
+=================================================================
+==4224==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000001e7e at pc 0x559e583f0f6e bp 0x7ffd18dbb890 sp 0x7ffd18dbb880
+READ of size 2 at 0x502000001e7e thread T0
+    #0 0x559e583f0f6d in main /tmp/work/cpp-aaos-lab/lab7_minivhal/src/vhal_server.cpp:230
+    #1 0x7f9b55c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x7f9b55c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x559e583e9164 in _start (/tmp/work/cpp-aaos-lab/build/asan/lab7_minivhal/vhal_server+0xeb164) (BuildId: 652ae5de81bb8c74e88d4e25ce49aa535dc5e78b)
+
+0x502000001e7e is located 6 bytes after 8-byte region [0x502000001e70,0x502000001e78)
+allocated by thread T0 here:
+    #0 0x7f9b56cfe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x559e5840b45a in std::__new_allocator<pollfd>::allocate(unsigned long, void const*) (/tmp/work/cpp-aaos-lab/build/asan/lab7_minivhal/vhal_server+0x10d45a) (BuildI
+    #2 0x559e58409d64 in std::_Vector_base<pollfd, std::allocator<pollfd> >::_M_allocate(unsigned long) (/tmp/work/cpp-aaos-lab/build/asan/lab7_minivhal/vhal_server+0x10b
+    #3 0x559e58408339 in void std::vector<pollfd, std::allocator<pollfd> >::_M_realloc_insert<pollfd>(__gnu_cxx::__normal_iterator<pollfd*, std::vector<pollfd, std::alloc
+    #4 0x559e584062c3 in pollfd& std::vector<pollfd, std::allocator<pollfd> >::emplace_back<pollfd>(pollfd&&) (/tmp/work/cpp-aaos-lab/build/asan/lab7_minivhal/vhal_server
+    #5 0x559e584017d1 in std::vector<pollfd, std::allocator<pollfd> >::push_back(pollfd&&) (/tmp/work/cpp-aaos-lab/build/asan/lab7_minivhal/vhal_server+0x1037d1) (BuildId
+    #6 0x559e583f07cf in main /tmp/work/cpp-aaos-lab/lab7_minivhal/src/vhal_server.cpp:211
+    #7 0x7f9b55c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7f9b55c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x559e583e9164 in _start (/tmp/work/cpp-aaos-lab/build/asan/lab7_minivhal/vhal_server+0xeb164) (BuildId: 652ae5de81bb8c74e88d4e25ce49aa535dc5e78b)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/work/cpp-aaos-lab/lab7_minivhal/src/vhal_server.cpp:230 in main

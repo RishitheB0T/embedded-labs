@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="73" column="23"/>
+        </error>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="81" column="39"/>
+        </error>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="111" column="23"/>
+        </error>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="118" column="41"/>
+        </error>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="177" column="23"/>
+        </error>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="182" column="47"/>
+        </error>
+        <error id="misra-c2012-10.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="57" column="15"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="50" column="11"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="51" column="11"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="52" column="21"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="76" column="29"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="80" column="46"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="84" column="32"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="96" column="44"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="113" column="29"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="117" column="45"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="120" column="34"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="140" column="46"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="160" column="43"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="161" column="31"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="162" column="40"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="181" column="40"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="201" column="44"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="202" column="33"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="52" column="69"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="84" column="19"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="108" column="34"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="156" column="18"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="24" column="69"/>
+        </error>
+        <error id="misra-c2012-12.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.h" line="23" column="14"/>
+        </error>
+        <error id="misra-c2012-12.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.h" line="24" column="19"/>
+        </error>
+        <error id="misra-c2012-14.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="58" column="12"/>
+        </error>
+        <error id="misra-c2012-14.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="66" column="12"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="35" column="5"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="39" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="49" column="5"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="68" column="14"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="88" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="89" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="101" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="102" column="9"/>
+        </error>
+        <error id="misra-c2012-15.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="63" column="9"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/cruise_control.c" line="27" column="11"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="45" column="89"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="46" column="93"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="74" column="21"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="75" column="21"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="82" column="46"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="83" column="46"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="112" column="21"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="119" column="39"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="136" column="21"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="142" column="40"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="157" column="21"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/cruise_control.c">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="163" column="40"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/pid.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.c" line="3" column="69"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/pid.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.c" line="43" column="38"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/pid.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.c" line="45" column="46"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/pid.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.c" line="46" column="46"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/pid.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.c" line="20" column="5"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/app/pid.c">
+            <location file="/home/user/work/virtual-ecu/ecu/app/pid.c" line="47" column="5"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="73" column="76"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="74" column="42"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="77" column="100"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="78" column="71"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="84" column="75"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="96" column="44"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="40" column="31"/>
+        </error>
+        <error id="misra-c2012-12.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.h" line="27" column="23"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="36" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="43" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="90" column="5"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="91" column="5"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="24" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="25" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="26" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="27" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="58" column="50"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/bsw/com.c">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="71" column="11"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="28" column="23"/>
+        </error>
+        <error id="misra-c2012-8.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="25" column="23"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="42" column="28"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="49" column="16"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="57" column="35"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="61" column="44"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="41" column="15"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="50" column="15"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="52" column="15"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="65" column="19"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="66" column="19"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="68" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="70" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="74" column="11"/>
+        </error>
+        <error id="misra-c2012-21.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="11" column="0"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/ecu_main.c">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="12" column="53"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="26" column="39"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="34" column="16"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="33" column="45"/>
+        </error>
+        <error id="misra-c2012-13.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="13" column="28"/>
+        </error>
+        <error id="misra-c2012-14.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="22" column="11"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="30" column="13"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="41" column="5"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="40" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="42" column="15"/>
+        </error>
+        <error id="misra-c2012-21.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.h" line="16" column="0"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/ecu/os/scheduler.c">
+            <location file="/home/user/work/virtual-ecu/ecu/os/scheduler.c" line="3" column="0"/>
+        </error>
+        <error id="misra-c2012-2.2" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="149" column="21"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="137" column="16"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="197" column="26"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="166" column="40"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="173" column="31"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="194" column="32"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="209" column="50"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="61" column="42"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="75" column="41"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="83" column="49"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="177" column="21"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="178" column="42"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="199" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="98" column="5"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="127" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="184" column="13"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="195" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="204" column="5"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="74" column="9"/>
+        </error>
+        <error id="misra-c2012-17.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="82" column="9"/>
+        </error>
+        <error id="misra-config" severity="error" msg="Variable &apos;IPPROTO_IP&apos; is unknown" verbose="Variable &apos;IPPROTO_IP&apos; is unknown" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="82" column="24"/>
+        </error>
+        <error id="misra-config" severity="error" msg="Variable &apos;IP_ADD_MEMBERSHIP&apos; is unknown" verbose="Variable &apos;IP_ADD_MEMBERSHIP&apos; is unknown" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="82" column="36"/>
+        </error>
+        <error id="misra-config" severity="error" msg="Variable &apos;EINTR&apos; is unknown" verbose="Variable &apos;EINTR&apos; is unknown" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="178" column="35"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="118" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="153" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="198" column="15"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="150" column="19"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="151" column="19"/>
+        </error>
+        <error id="misra-c2012-18.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="196" column="31"/>
+        </error>
+        <error id="misra-c2012-21.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="4" column="0"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-21.8" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="122" column="30"/>
+        </error>
+        <error id="misra-c2012-21.10" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="17" column="0"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="186" column="37"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="103" column="57"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="109" column="75"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="145" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="189" column="13"/>
+        </error>
+        <error id="misra-config" severity="error" msg="Variable &apos;SIOCGIFINDEX&apos; is unknown" verbose="Variable &apos;SIOCGIFINDEX&apos; is unknown" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="103" column="19"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="101" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="102" column="12"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="106" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="128" column="16"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="141" column="15"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="144" column="15"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="187" column="19"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/can_bus.c">
+            <location file="/home/user/work/virtual-ecu/common/can_bus.c" line="188" column="19"/>
+        </error>
+        <error id="misra-c2012-10.8" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="20" column="20"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="10" column="46"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="16" column="22"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="27" column="13"/>
+        </error>
+        <error id="misra-c2012-21.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="1" column="0"/>
+        </error>
+        <error id="misra-c2012-21.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="15" column="24"/>
+        </error>
+        <error id="misra-c2012-21.8" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="14" column="27"/>
+        </error>
+        <error id="misra-c2012-21.10" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/common/sim_clock.c">
+            <location file="/home/user/work/virtual-ecu/common/sim_clock.c" line="5" column="0"/>
+        </error>
+        <error id="misra-c2012-10.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="127" column="18"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="42" column="37"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="117" column="44"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="121" column="18"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="128" column="25"/>
+        </error>
+        <error id="misra-c2012-10.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="131" column="18"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="41" column="50"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="51" column="43"/>
+        </error>
+        <error id="misra-c2012-14.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="64" column="8"/>
+        </error>
+        <error id="misra-c2012-14.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="81" column="11"/>
+        </error>
+        <error id="misra-c2012-14.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="141" column="8"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="40" column="24"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="43" column="47"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="59" column="42"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="52" column="9"/>
+        </error>
+        <error id="misra-c2012-15.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="104" column="9"/>
+        </error>
+        <error id="misra-c2012-15.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="99" column="13"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="60" column="11"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="98" column="23"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="119" column="21"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="124" column="25"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="129" column="20"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="132" column="19"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="134" column="15"/>
+        </error>
+        <error id="misra-c2012-17.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="140" column="11"/>
+        </error>
+        <error id="misra-c2012-21.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-21.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="14" column="0"/>
+        </error>
+        <error id="misra-c2012-21.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/plant_main.c">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="15" column="0"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/vehicle_model.c">
+            <location file="/home/user/work/virtual-ecu/plant/vehicle_model.c" line="10" column="69"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/vehicle_model.c">
+            <location file="/home/user/work/virtual-ecu/plant/vehicle_model.c" line="53" column="64"/>
+        </error>
+        <error id="misra-c2012-12.1" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="/home/user/work/virtual-ecu/plant/vehicle_model.c">
+            <location file="/home/user/work/virtual-ecu/plant/vehicle_model.c" line="61" column="22"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/ecu/bsw/com.c" line="7" column="19"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="47" column="5"/>
+        </error>
+        <error id="misra-c2012-8.6" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="56" column="5"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="27" column="30"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="22" column="30"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/plant/plant_main.c" line="28" column="13"/>
+        </error>
+        <error id="misra-c2012-5.9" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/ecu/ecu_main.c" line="23" column="13"/>
+        </error>
+        <error id="misra-c2012-2.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="125" column="1"/>
+        </error>
+        <error id="misra-c2012-2.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="188" column="1"/>
+        </error>
+        <error id="misra-c2012-2.3" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="/home/user/work/virtual-ecu/common/can_messages.h" line="168" column="1"/>
+        </error>
+    </errors>
+</results>

@@ -1,0 +1,4 @@
+[vhal] mini VHAL on 127.0.0.1:47110, reading vcan0 (udp-multicast), 8 properties
+[vhal] app connected (1 connected)
+[vhal] app disconnected
+[vhal] stopped, 0 subscriptions left

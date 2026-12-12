@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet twin</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e3e6eb; --ok:#1a7f5a; --bad:#c4322c; --warn:#b26b00;
+          --speed:#2563eb; --set:#98a2b3; --stats:#7c3aed; --if:#0e9f6e; --ae:#d97706; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12151b; --card:#1b2029; --ink:#e6e9ef; --muted:#98a2b3; --line:#2b3240; } }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; } .muted { color:var(--muted); }
+  main { padding:16px 20px; display:grid; gap:16px; }
+  .cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .car { cursor:pointer; } .car.sel { outline:2px solid var(--speed); }
+  .car .big { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); }
+  .on { color:var(--ok); } .off { color:var(--bad); } .alarm { background:var(--bad); color:#fff; border-color:var(--bad); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .two { display:grid; grid-template-columns:2fr 1fr; gap:16px; } @media (max-width:900px) { .two { grid-template-columns:1fr; } }
+  svg { width:100%; height:180px; display:block; } .legend span { margin-right:12px; font-size:12px; }
+  .key { display:inline-block; width:10px; height:3px; vertical-align:middle; margin-right:4px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td, th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:left; }
+  button, select, input { font:inherit; padding:4px 8px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  button { cursor:pointer; } h2 { font-size:15px; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<header><h1>Fleet digital twin</h1><span class="muted" id="status">connecting…</span></header>
+<main>
+  <section class="cars" id="cars"></section>
+  <section class="two">
+    <div class="card">
+      <h2 id="title">Pick a car</h2>
+      <div class="legend"><span><i class="key" style="background:var(--speed)"></i>speed</span><span><i class="key" style="background:var(--set)"></i>set speed</span><span class="muted">km/h, last 60 s</span></div>
+      <svg id="speed" viewBox="0 0 600 180" preserveAspectRatio="none"></svg>
+      <div class="legend"><span><i class="key" style="background:var(--stats)"></i>statistics</span><span><i class="key" style="background:var(--if)"></i>isolation forest</span><span><i class="key" style="background:var(--ae)"></i>autoencoder</span><span class="muted">score ÷ alarm line (dashed line = 1: alarm)</span></div>
+      <svg id="scores" viewBox="0 0 600 180" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="card">
+      <h2>Shadow and commands</h2>
+      <div id="shadow" class="muted">–</div>
+      <p class="row"><input id="kph" type="number" min="30" max="150" value="100" style="width:70px"> km/h <button onclick="cmd({type:'cruise',on:true,set_speed:+kph.value})">Set cruise</button></p>
+      <p class="row"><select id="fault"><option>none</option><option>stuck</option><option>noisy</option><option>spikes</option><option>drift</option><option>brake_drag</option></select><button onclick="cmd({type:'fault',fault:fault.value})">Inject fault</button></p>
+      <p class="muted">The car's test bench steps back for 60 s after a command, then drives its own route again.</p>
+      <h2>Replay a recorded drive</h2>
+      <div id="drives" class="muted">–</div>
+      <div id="replay" class="muted"></div>
+    </div>
+  </section>
+  <section class="card"><h2>Alerts</h2><table><thead><tr><th>time (UTC)</th><th>car</th><th>detector</th><th>where</th><th>likely fault</th><th>score</th></tr></thead><tbody id="alerts"></tbody></table></section>
+</main>
+<script>
+let sel = null;
+const $ = id => document.getElementById(id);
+const get = p => fetch(p).then(r => r.json());
+const fmt = (v, d = 1) => v == null ? '–' : (+v).toFixed(d);
+const STATES = ['OFF', 'ACTIVE', 'FAULT'];
+
+function line(svg, series, lo, hi, extra = '') {
+  const w = 600, h = 180, n = Math.max(...series.map(s => s.y.length), 2);
+  const X = i => i / (n - 1) * w, Y = v => h - 6 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo || 1) * (h - 12);
+  svg.innerHTML = extra.replace('{Y1}', Y(1)) + series.map(s => {
+    const pts = s.y.map((v, i) => v == null ? null : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(' ');
+    return `<polyline fill="none" stroke="var(${s.c})" stroke-width="2" points="${pts}"/>`;
+  }).join('') + `<text x="4" y="12" font-size="11" fill="var(--muted)">${fmt(hi, 0)}</text><text x="4" y="176" font-size="11" fill="var(--muted)">${fmt(lo, 0)}</text>`;
+}
+
+function carCard(c) {
+  const alarm = Object.values(c.alarms || {}).some(Boolean);
+  return `<div class="card car ${c.id === sel ? 'sel' : ''}" onclick="pick('${c.id}')">
+    <div class="row"><b>${c.id}</b><span class="pill ${c.online ? 'on' : 'off'}">${c.replay_of ? 'replay' : c.online ? 'online' : 'offline'}</span>${alarm ? '<span class="pill alarm">ALARM</span>' : ''}</div>
+    <div class="muted">${c.meta.model || ''} ${c.meta.mass_kg ? '· ' + c.meta.mass_kg + ' kg' : ''}</div>
+    <div class="big">${fmt(c.speed_kph)} <span class="muted" style="font-size:13px">km/h</span></div>
+    <div class="muted">set ${fmt(c.set_speed_kph, 0)} · cruise ${STATES[c.cruise_state] || '?'} · ${c.route}</div>
+    <div class="muted">${c.learning ? 'learning normal…' : alarm ? (c.kind || 'model alarm') + (c.likely ? ' · likely ' + c.likely[0] : '') : 'healthy'}${c.bench_fault !== 'none' ? ' · bench fault: ' + c.bench_fault : ''}</div>
+  </div>`;
+}
+
+function pick(id) { sel = id; tick(); }
+
+async function cmd(body) {
+  if (!sel || sel.includes('~')) return alert('Pick a live car first');
+  const r = await fetch(`/api/car/${sel}/cmd`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(r => r.json());
+  if (r.error) alert(r.error);
+}
+
+async function loadDrives() {
+  if (!sel || sel.includes('~')) return;
+  const d = await get(`/api/drives?car=${sel}`);
+  $('drives').innerHTML = (d.drives || []).slice(0, 8).map(x =>
+    `<div class="row">${x.start.slice(11, 19)} · ${x.minutes} min · ${x.route}${x.faults.length ? ' · <b>' + x.faults.join(', ') + '</b>' : ''}
+     <button onclick="replay(${x.drive}, 10)">x10</button><button onclick="replay(${x.drive}, 0)">instant</button></div>`).join('') || 'no drives stored yet';
+}
+
+async function replay(drive, speed) {
+  await fetch('/api/replay', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({car: sel, drive, speed})});
+  sel = sel + '~replay';
+}
+
+async function tick() {
+  try {
+    const f = await get('/api/fleet');
+    $('status').textContent = `${f.cars.filter(c => c.online && !c.replay_of).length} cars online · models: ${f.models.loaded ? 'trained ' + f.models.trained_at : 'none yet (statistics only)'} · ${f.server_time.slice(11, 19)} UTC`;
+    if (!sel && f.cars.length) { sel = f.cars[0].id; loadDrives(); }
+    $('cars').innerHTML = f.cars.map(carCard).join('');
+    const r = f.replay;
+    $('replay').innerHTML = r ? `Replay of ${r.car}, drive ${r.drive}: ${Math.round(r.progress * 100)} % ${r.done ? '(done)' : ''}, ${r.alerts.length} alert(s)` : '';
+    if (sel) {
+      const c = await get(`/api/car/${sel}`);
+      if (c.summary) {
+        const s = c.summary, h = c.history || {};
+        $('title').textContent = `${s.id} · ${s.meta.model || ''}`;
+        const speeds = (h.speed || []).concat(h.set || []);
+        line($('speed'), [{y: h.set || [], c: '--set'}, {y: h.speed || [], c: '--speed'}], Math.min(...speeds, 0), Math.max(...speeds, 10) + 5);
+        line($('scores'), [{y: h.stats || [], c: '--stats'}, {y: h.iforest || [], c: '--if'}, {y: h.autoencoder || [], c: '--ae'}], 0, 3,
+             '<line x1="0" x2="600" y1="{Y1}" y2="{Y1}" stroke="var(--bad)" stroke-dasharray="5 4"/>');
+        const sh = s.shadow;
+        $('shadow').innerHTML = sh.desired ? `desired: <b>${JSON.stringify(Object.fromEntries(Object.entries(sh.desired).filter(([k]) => k !== 'at')))}</b>, ${sh.age_s} s ago<br>reported: set ${fmt(s.set_speed_kph, 0)} km/h, bench fault ${s.bench_fault}<br>${sh.in_sync ? '<span class="on">in sync</span>' : sh.expired ? 'expired: the bench drives again' : '<span style="color:var(--warn)">waiting for the car…</span>'}` : 'no command sent to this car yet';
+        const rows = (c.alerts || []).map(a => `<tr><td>${a.time.slice(11, 19)}</td><td>${a.car}${a.replay ? ' (replay)' : ''}</td><td>${a.detector}</td><td>${a.kind || '–'}</td><td>${a.likely ? a.likely[0] + ' ' + Math.round(a.likely[1] * 100) + '%' : '–'}</td><td>${fmt(a.score, 2)}</td></tr>`);
+        $('alerts').innerHTML = rows.join('') || '<tr><td colspan="6" class="muted">no alerts for this car</td></tr>';
+      }
+    }
+  } catch (e) { $('status').textContent = 'twin service unreachable'; }
+}
+setInterval(tick, 1000); setInterval(loadDrives, 15000); tick();
+document.addEventListener('click', e => { if (e.target.closest('.car')) setTimeout(loadDrives, 50); });
+</script>
+</body>
+</html>

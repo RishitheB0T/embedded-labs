@@ -1,0 +1,26 @@
+[app] connected to the car: virtual-ecu (learning car)
+[app]   0x11100101  INFO_MAKE           STATIC     String
+[app]   0x11400400  GEAR_SELECTION      ON_CHANGE  Integer
+[app]   0x11400409  IGNITION_STATE      ON_CHANGE  Integer
+[app]   0x11600204  PERF_ODOMETER       CONTINUOUS Float
+[app]   0x11600207  PERF_VEHICLE_SPEED  CONTINUOUS Float
+[app]   0x21400101  0x21400101          ON_CHANGE  Integer
+[app]   0x21400110  0x21400110          ON_CHANGE  Integer
+[app]   0x21600102  0x21600102          ON_CHANGE  Float
+[app] writing PERF_VEHICLE_SPEED was refused, as it should be (0x11600207: ACCESS_DENIED)
+[app] asked the car for cruise control at 80 km/h
+[app] speed  57.67 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 7
+[app] speed  79.90 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 12
+[app] speed  80.00 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 17
+[app] speed  79.99 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 22
+[app] speed  79.99 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 27
+[app] speed  80.00 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 32
+[app] speed  80.00 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 37
+[app] speed  79.99 km/h | gear D | ignition ON | cruise ACTIVE, set 80 km/h | speed events 42
+SUMMARY speed_kph=79.99 gear=D cruise=ACTIVE set_kph=80.0 speed_events=42 callback_thread=vhal-events
+--- mini VHAL log ---
+[vhal] mini VHAL on 127.0.0.1:47110, reading vcan0 (udp-multicast), 8 properties
+[vhal] app connected (1 connected)
+[vhal] app disconnected
+[vhal] stopped, 0 subscriptions left
+PASS: the Java app set cruise through the VHAL and watched the car reach 79.99 km/h

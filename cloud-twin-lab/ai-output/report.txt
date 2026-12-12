@@ -1,0 +1,26 @@
+Exam: 19 injected faults in drives never used for training, and 1.69 h of healthy driving in the last 35 % of each car's drives.
+
+fault               ECU self-check                 stats               iforest           autoencoder
+stuck                 6/7 (39.1 s)           7/7 (8.1 s)           7/7 (2.5 s)           7/7 (2.5 s)
+noisy                          0/3           3/3 (0.9 s)           3/3 (1.9 s)           3/3 (1.4 s)
+spikes                 2/2 (0.6 s)           2/2 (0.9 s)                   0/2           2/2 (2.3 s)
+drift                 1/1 (55.9 s)          1/1 (31.4 s)           1/1 (1.7 s)           1/1 (2.7 s)
+brake_drag                     0/6           6/6 (0.9 s)          2/6 (42.4 s)           6/6 (2.2 s)
+false alarms                0.0 /h                0.0 /h                0.0 /h                0.0 /h
+
+caught = faults with an alarm between their start and 5 s after their end; (median delay)
+Fault namer: 0.974 of faulty test windows named correctly.
+Van, statistics detector: 0.0 false alarms/h with its real mass, 57.43 /h when the twin assumes 1500 kg.
+Autoencoder alarm line vs windows-in-a-row:
+    99.0th percentile, 1 in a row: caught   19/19, 1.18 false alarms/h
+    99.0th percentile, 2 in a row: caught   19/19, 0.59 false alarms/h
+    99.0th percentile, 3 in a row: caught   19/19, 0.0 false alarms/h
+    99.5th percentile, 1 in a row: caught   19/19, 0.0 false alarms/h
+    99.5th percentile, 2 in a row: caught   19/19, 0.0 false alarms/h
+    99.5th percentile, 3 in a row: caught   19/19, 0.0 false alarms/h
+    99.9th percentile, 1 in a row: caught   19/19, 0.0 false alarms/h
+    99.9th percentile, 2 in a row: caught   19/19, 0.0 false alarms/h
+    99.9th percentile, 3 in a row: caught   19/19, 0.0 false alarms/h
+   99.99th percentile, 1 in a row: caught   19/19, 0.0 false alarms/h
+   99.99th percentile, 2 in a row: caught   19/19, 0.0 false alarms/h
+   99.99th percentile, 3 in a row: caught   19/19, 0.0 false alarms/h

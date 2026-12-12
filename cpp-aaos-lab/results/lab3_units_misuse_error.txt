@@ -1,0 +1,9 @@
+# Lab 3: the test lab3_units_misuse_fails passes only when this file fails to compile (WILL_FAIL).
+# Real compiler output (g++ 13, from the release preset's test log):
+
+lab3_templates/units_misuse.cpp: In function 'int main()':
+lab3_templates/units_misuse.cpp:12:33: error: could not convert 'from_can' from 'Quantity<KphTag>' to 'Quantity<MpsTag>'
+   12 |     const Mps oops = vhal_speed(from_can);  // error: no conversion from Kph to Mps
+      |                                 ^~~~~~~~
+      |                                 |
+      |                                 Quantity<KphTag>

@@ -1,0 +1,522 @@
+
+build/lab3.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000090 <delay>:
+
+/* A rough busy-wait. "volatile" stops the compiler deleting the empty loop.
+ * Its length depends on CPU speed and compiler flags: Lab 4 replaces it
+ * with a real hardware timer. */
+static void delay(volatile uint32_t count)
+{
+  90:	b480      	push	{r7}
+  92:	b083      	sub	sp, #12
+  94:	af00      	add	r7, sp, #0
+  96:	6078      	str	r0, [r7, #4]
+    while (count > 0u) {
+  98:	e002      	b.n	a0 <delay+0x10>
+        count--;
+  9a:	687b      	ldr	r3, [r7, #4]
+  9c:	3b01      	subs	r3, #1
+  9e:	607b      	str	r3, [r7, #4]
+    while (count > 0u) {
+  a0:	687b      	ldr	r3, [r7, #4]
+  a2:	2b00      	cmp	r3, #0
+  a4:	d1f9      	bne.n	9a <delay+0xa>
+    }
+}
+  a6:	bf00      	nop
+  a8:	bf00      	nop
+  aa:	370c      	adds	r7, #12
+  ac:	46bd      	mov	sp, r7
+  ae:	bc80      	pop	{r7}
+  b0:	4770      	bx	lr
+	...
+
+000000b4 <led_init>:
+
+static void led_init(void)
+{
+  b4:	b480      	push	{r7}
+  b6:	af00      	add	r7, sp, #0
+    SYSCTL_RCGC2 |= RCGC2_GPIOF;           /* 1. clock on for port F           */
+  b8:	4b0e      	ldr	r3, [pc, #56]	@ (f4 <led_init+0x40>)
+  ba:	681b      	ldr	r3, [r3, #0]
+  bc:	4a0d      	ldr	r2, [pc, #52]	@ (f4 <led_init+0x40>)
+  be:	f043 0320 	orr.w	r3, r3, #32
+  c2:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;
+  c4:	4b0b      	ldr	r3, [pc, #44]	@ (f4 <led_init+0x40>)
+  c6:	681b      	ldr	r3, [r3, #0]
+    GPIO_DIR(GPIOF_BASE) |= LED_MASK;      /* 2. pin 0 is an OUTPUT  (OR sets) */
+  c8:	4b0b      	ldr	r3, [pc, #44]	@ (f8 <led_init+0x44>)
+  ca:	681b      	ldr	r3, [r3, #0]
+  cc:	4a0a      	ldr	r2, [pc, #40]	@ (f8 <led_init+0x44>)
+  ce:	f043 0301 	orr.w	r3, r3, #1
+  d2:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOF_BASE) |= LED_MASK;      /* 3. digital function on           */
+  d4:	4b09      	ldr	r3, [pc, #36]	@ (fc <led_init+0x48>)
+  d6:	681b      	ldr	r3, [r3, #0]
+  d8:	4a08      	ldr	r2, [pc, #32]	@ (fc <led_init+0x48>)
+  da:	f043 0301 	orr.w	r3, r3, #1
+  de:	6013      	str	r3, [r2, #0]
+    GPIO_DATA(GPIOF_BASE) &= ~LED_MASK;    /* 4. start with LED off (AND-NOT)  */
+  e0:	4b07      	ldr	r3, [pc, #28]	@ (100 <led_init+0x4c>)
+  e2:	681b      	ldr	r3, [r3, #0]
+  e4:	4a06      	ldr	r2, [pc, #24]	@ (100 <led_init+0x4c>)
+  e6:	f023 0301 	bic.w	r3, r3, #1
+  ea:	6013      	str	r3, [r2, #0]
+}
+  ec:	bf00      	nop
+  ee:	46bd      	mov	sp, r7
+  f0:	bc80      	pop	{r7}
+  f2:	4770      	bx	lr
+  f4:	400fe108 	.word	0x400fe108
+  f8:	40025400 	.word	0x40025400
+  fc:	4002551c 	.word	0x4002551c
+ 100:	400253fc 	.word	0x400253fc
+
+00000104 <main>:
+
+int main(void)
+{
+ 104:	b580      	push	{r7, lr}
+ 106:	b082      	sub	sp, #8
+ 108:	af00      	add	r7, sp, #0
+    uart_init();
+ 10a:	f000 f879 	bl	200 <uart_init>
+    led_init();
+ 10e:	f7ff ffd1 	bl	b4 <led_init>
+    uart_puts("\nLab 3: blinking the LED on PF0 six times\n");
+ 112:	481a      	ldr	r0, [pc, #104]	@ (17c <main+0x78>)
+ 114:	f000 f8cc 	bl	2b0 <uart_puts>
+
+    for (int i = 1; i <= 6; i++) {
+ 118:	2301      	movs	r3, #1
+ 11a:	607b      	str	r3, [r7, #4]
+ 11c:	e026      	b.n	16c <main+0x68>
+        GPIO_DATA(GPIOF_BASE) ^= LED_MASK;                 /* flip (XOR) */
+ 11e:	4b18      	ldr	r3, [pc, #96]	@ (180 <main+0x7c>)
+ 120:	681b      	ldr	r3, [r3, #0]
+ 122:	4a17      	ldr	r2, [pc, #92]	@ (180 <main+0x7c>)
+ 124:	f083 0301 	eor.w	r3, r3, #1
+ 128:	6013      	str	r3, [r2, #0]
+        uint32_t pins = GPIO_DATA(GPIOF_BASE);             /* read back  */
+ 12a:	4b15      	ldr	r3, [pc, #84]	@ (180 <main+0x7c>)
+ 12c:	681b      	ldr	r3, [r3, #0]
+ 12e:	603b      	str	r3, [r7, #0]
+
+        uart_puts("blink ");
+ 130:	4814      	ldr	r0, [pc, #80]	@ (184 <main+0x80>)
+ 132:	f000 f8bd 	bl	2b0 <uart_puts>
+        uart_put_dec(i);
+ 136:	6878      	ldr	r0, [r7, #4]
+ 138:	f000 f8d6 	bl	2e8 <uart_put_dec>
+        uart_puts(": port F data = 0x");
+ 13c:	4812      	ldr	r0, [pc, #72]	@ (188 <main+0x84>)
+ 13e:	f000 f8b7 	bl	2b0 <uart_puts>
+        uart_put_hex(pins, 2);
+ 142:	2102      	movs	r1, #2
+ 144:	6838      	ldr	r0, [r7, #0]
+ 146:	f000 f91b 	bl	380 <uart_put_hex>
+        uart_puts((pins & LED_MASK) ? "  LED ON\n" : "  LED off\n");   /* test (AND) */
+ 14a:	683b      	ldr	r3, [r7, #0]
+ 14c:	f003 0301 	and.w	r3, r3, #1
+ 150:	2b00      	cmp	r3, #0
+ 152:	d001      	beq.n	158 <main+0x54>
+ 154:	4b0d      	ldr	r3, [pc, #52]	@ (18c <main+0x88>)
+ 156:	e000      	b.n	15a <main+0x56>
+ 158:	4b0d      	ldr	r3, [pc, #52]	@ (190 <main+0x8c>)
+ 15a:	4618      	mov	r0, r3
+ 15c:	f000 f8a8 	bl	2b0 <uart_puts>
+        delay(2000000u);
+ 160:	480c      	ldr	r0, [pc, #48]	@ (194 <main+0x90>)
+ 162:	f7ff ff95 	bl	90 <delay>
+    for (int i = 1; i <= 6; i++) {
+ 166:	687b      	ldr	r3, [r7, #4]
+ 168:	3301      	adds	r3, #1
+ 16a:	607b      	str	r3, [r7, #4]
+ 16c:	687b      	ldr	r3, [r7, #4]
+ 16e:	2b06      	cmp	r3, #6
+ 170:	ddd5      	ble.n	11e <main+0x1a>
+    }
+
+    uart_puts("done\n");
+ 172:	4809      	ldr	r0, [pc, #36]	@ (198 <main+0x94>)
+ 174:	f000 f89c 	bl	2b0 <uart_puts>
+    while (1) {
+ 178:	bf00      	nop
+ 17a:	e7fd      	b.n	178 <main+0x74>
+ 17c:	000003c4 	.word	0x000003c4
+ 180:	400253fc 	.word	0x400253fc
+ 184:	000003f0 	.word	0x000003f0
+ 188:	000003f8 	.word	0x000003f8
+ 18c:	0000040c 	.word	0x0000040c
+ 190:	00000418 	.word	0x00000418
+ 194:	001e8480 	.word	0x001e8480
+ 198:	00000424 	.word	0x00000424
+
+0000019c <Reset_Handler>:
+    Default_Handler,            /* IRQ 18: watchdog */
+    Timer0A_Handler,            /* IRQ 19: general-purpose timer 0A */
+};
+
+void Reset_Handler(void)
+{
+ 19c:	b580      	push	{r7, lr}
+ 19e:	b082      	sub	sp, #8
+ 1a0:	af00      	add	r7, sp, #0
+    /* Step 1 "Copy": start values of initialised globals live in flash
+     * (_sidata). Copy them, word by word, to their home in RAM. */
+    uint32_t *src = &_sidata;
+ 1a2:	4b10      	ldr	r3, [pc, #64]	@ (1e4 <Reset_Handler+0x48>)
+ 1a4:	607b      	str	r3, [r7, #4]
+    uint32_t *dst = &_sdata;
+ 1a6:	4b10      	ldr	r3, [pc, #64]	@ (1e8 <Reset_Handler+0x4c>)
+ 1a8:	603b      	str	r3, [r7, #0]
+    while (dst < &_edata) {
+ 1aa:	e007      	b.n	1bc <Reset_Handler+0x20>
+        *dst++ = *src++;
+ 1ac:	687a      	ldr	r2, [r7, #4]
+ 1ae:	1d13      	adds	r3, r2, #4
+ 1b0:	607b      	str	r3, [r7, #4]
+ 1b2:	683b      	ldr	r3, [r7, #0]
+ 1b4:	1d19      	adds	r1, r3, #4
+ 1b6:	6039      	str	r1, [r7, #0]
+ 1b8:	6812      	ldr	r2, [r2, #0]
+ 1ba:	601a      	str	r2, [r3, #0]
+    while (dst < &_edata) {
+ 1bc:	683b      	ldr	r3, [r7, #0]
+ 1be:	4a0b      	ldr	r2, [pc, #44]	@ (1ec <Reset_Handler+0x50>)
+ 1c0:	4293      	cmp	r3, r2
+ 1c2:	d3f3      	bcc.n	1ac <Reset_Handler+0x10>
+    }
+
+    /* Step 2 "Clear": C promises that globals without a start value begin
+     * at 0. RAM holds random junk at power-on, so zero .bss ourselves. */
+    dst = &_sbss;
+ 1c4:	4b0a      	ldr	r3, [pc, #40]	@ (1f0 <Reset_Handler+0x54>)
+ 1c6:	603b      	str	r3, [r7, #0]
+    while (dst < &_ebss) {
+ 1c8:	e004      	b.n	1d4 <Reset_Handler+0x38>
+        *dst++ = 0;
+ 1ca:	683b      	ldr	r3, [r7, #0]
+ 1cc:	1d1a      	adds	r2, r3, #4
+ 1ce:	603a      	str	r2, [r7, #0]
+ 1d0:	2200      	movs	r2, #0
+ 1d2:	601a      	str	r2, [r3, #0]
+    while (dst < &_ebss) {
+ 1d4:	683b      	ldr	r3, [r7, #0]
+ 1d6:	4a07      	ldr	r2, [pc, #28]	@ (1f4 <Reset_Handler+0x58>)
+ 1d8:	4293      	cmp	r3, r2
+ 1da:	d3f6      	bcc.n	1ca <Reset_Handler+0x2e>
+    }
+
+    /* Step 3: hand over to the program. */
+    main();
+ 1dc:	f7ff ff92 	bl	104 <main>
+
+    /* main() should never return on a microcontroller: there is nobody to
+     * return to. If it does, park the CPU here. */
+    while (1) {
+ 1e0:	bf00      	nop
+ 1e2:	e7fd      	b.n	1e0 <Reset_Handler+0x44>
+ 1e4:	00000440 	.word	0x00000440
+ 1e8:	20000000 	.word	0x20000000
+ 1ec:	20000000 	.word	0x20000000
+ 1f0:	20000000 	.word	0x20000000
+ 1f4:	20000000 	.word	0x20000000
+
+000001f8 <Default_Handler>:
+/* Any interrupt we did not write a handler for ends up here. In gdb, if you
+ * find the CPU stuck in this loop, type:  p/x $xpsr & 0x1ff
+ * That number is the exception that fired (3 = HardFault, 15 = SysTick,
+ * 16 + n = IRQ n). */
+void Default_Handler(void)
+{
+ 1f8:	b480      	push	{r7}
+ 1fa:	af00      	add	r7, sp, #0
+    while (1) {
+ 1fc:	bf00      	nop
+ 1fe:	e7fd      	b.n	1fc <Default_Handler+0x4>
+
+00000200 <uart_init>:
+ */
+#include "uart.h"
+#include "lm3s6965.h"
+
+void uart_init(void)
+{
+ 200:	b480      	push	{r7}
+ 202:	af00      	add	r7, sp, #0
+    /* 1. Switch on the clock of the blocks we need. A block without a clock
+     *    is "unplugged": touching its registers on real hardware faults. */
+    SYSCTL_RCGC1 |= RCGC1_UART0;
+ 204:	4b16      	ldr	r3, [pc, #88]	@ (260 <uart_init+0x60>)
+ 206:	681b      	ldr	r3, [r3, #0]
+ 208:	4a15      	ldr	r2, [pc, #84]	@ (260 <uart_init+0x60>)
+ 20a:	f043 0301 	orr.w	r3, r3, #1
+ 20e:	6013      	str	r3, [r2, #0]
+    SYSCTL_RCGC2 |= RCGC2_GPIOA;
+ 210:	4b14      	ldr	r3, [pc, #80]	@ (264 <uart_init+0x64>)
+ 212:	681b      	ldr	r3, [r3, #0]
+ 214:	4a13      	ldr	r2, [pc, #76]	@ (264 <uart_init+0x64>)
+ 216:	f043 0301 	orr.w	r3, r3, #1
+ 21a:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;               /* a dummy read = a few cycles' wait for the clock */
+ 21c:	4b11      	ldr	r3, [pc, #68]	@ (264 <uart_init+0x64>)
+ 21e:	681b      	ldr	r3, [r3, #0]
+
+    /* 2. Hand pins PA0 (receive) and PA1 (transmit) to the UART. */
+    GPIO_AFSEL(GPIOA_BASE) |= (1u << 0) | (1u << 1);
+ 220:	4b11      	ldr	r3, [pc, #68]	@ (268 <uart_init+0x68>)
+ 222:	681b      	ldr	r3, [r3, #0]
+ 224:	4a10      	ldr	r2, [pc, #64]	@ (268 <uart_init+0x68>)
+ 226:	f043 0303 	orr.w	r3, r3, #3
+ 22a:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOA_BASE)   |= (1u << 0) | (1u << 1);
+ 22c:	4b0f      	ldr	r3, [pc, #60]	@ (26c <uart_init+0x6c>)
+ 22e:	681b      	ldr	r3, [r3, #0]
+ 230:	4a0e      	ldr	r2, [pc, #56]	@ (26c <uart_init+0x6c>)
+ 232:	f043 0303 	orr.w	r3, r3, #3
+ 236:	6013      	str	r3, [r2, #0]
+
+    /* 3. Configure while switched off. Baud-rate divisor for 115200 baud:
+     *    12 500 000 / (16 * 115200) = 6.78  ->  6 + 50/64 */
+    UART0_CTL  = 0;
+ 238:	4b0d      	ldr	r3, [pc, #52]	@ (270 <uart_init+0x70>)
+ 23a:	2200      	movs	r2, #0
+ 23c:	601a      	str	r2, [r3, #0]
+    UART0_IBRD = 6;
+ 23e:	4b0d      	ldr	r3, [pc, #52]	@ (274 <uart_init+0x74>)
+ 240:	2206      	movs	r2, #6
+ 242:	601a      	str	r2, [r3, #0]
+    UART0_FBRD = 50;
+ 244:	4b0c      	ldr	r3, [pc, #48]	@ (278 <uart_init+0x78>)
+ 246:	2232      	movs	r2, #50	@ 0x32
+ 248:	601a      	str	r2, [r3, #0]
+    UART0_LCRH = UART_LCRH_WLEN_8 | UART_LCRH_FEN;  /* 8 bits, no parity, 1 stop, FIFOs on */
+ 24a:	4b0c      	ldr	r3, [pc, #48]	@ (27c <uart_init+0x7c>)
+ 24c:	2270      	movs	r2, #112	@ 0x70
+ 24e:	601a      	str	r2, [r3, #0]
+
+    /* 4. Switch on: the whole UART, its transmitter and its receiver. */
+    UART0_CTL = UART_CTL_UARTEN | UART_CTL_TXE | UART_CTL_RXE;
+ 250:	4b07      	ldr	r3, [pc, #28]	@ (270 <uart_init+0x70>)
+ 252:	f240 3201 	movw	r2, #769	@ 0x301
+ 256:	601a      	str	r2, [r3, #0]
+}
+ 258:	bf00      	nop
+ 25a:	46bd      	mov	sp, r7
+ 25c:	bc80      	pop	{r7}
+ 25e:	4770      	bx	lr
+ 260:	400fe104 	.word	0x400fe104
+ 264:	400fe108 	.word	0x400fe108
+ 268:	40004420 	.word	0x40004420
+ 26c:	4000451c 	.word	0x4000451c
+ 270:	4000c030 	.word	0x4000c030
+ 274:	4000c024 	.word	0x4000c024
+ 278:	4000c028 	.word	0x4000c028
+ 27c:	4000c02c 	.word	0x4000c02c
+
+00000280 <uart_putc>:
+
+void uart_putc(char c)
+{
+ 280:	b480      	push	{r7}
+ 282:	b083      	sub	sp, #12
+ 284:	af00      	add	r7, sp, #0
+ 286:	4603      	mov	r3, r0
+ 288:	71fb      	strb	r3, [r7, #7]
+    while (UART0_FR & UART_FR_TXFF) {
+ 28a:	bf00      	nop
+ 28c:	4b06      	ldr	r3, [pc, #24]	@ (2a8 <uart_putc+0x28>)
+ 28e:	681b      	ldr	r3, [r3, #0]
+ 290:	f003 0320 	and.w	r3, r3, #32
+ 294:	2b00      	cmp	r3, #0
+ 296:	d1f9      	bne.n	28c <uart_putc+0xc>
+        /* transmit queue full: wait (this loop is called "polling") */
+    }
+    UART0_DR = (uint32_t)(uint8_t)c;
+ 298:	4a04      	ldr	r2, [pc, #16]	@ (2ac <uart_putc+0x2c>)
+ 29a:	79fb      	ldrb	r3, [r7, #7]
+ 29c:	6013      	str	r3, [r2, #0]
+}
+ 29e:	bf00      	nop
+ 2a0:	370c      	adds	r7, #12
+ 2a2:	46bd      	mov	sp, r7
+ 2a4:	bc80      	pop	{r7}
+ 2a6:	4770      	bx	lr
+ 2a8:	4000c018 	.word	0x4000c018
+ 2ac:	4000c000 	.word	0x4000c000
+
+000002b0 <uart_puts>:
+
+void uart_puts(const char *s)
+{
+ 2b0:	b580      	push	{r7, lr}
+ 2b2:	b082      	sub	sp, #8
+ 2b4:	af00      	add	r7, sp, #0
+ 2b6:	6078      	str	r0, [r7, #4]
+    while (*s) {
+ 2b8:	e00d      	b.n	2d6 <uart_puts+0x26>
+        if (*s == '\n') {
+ 2ba:	687b      	ldr	r3, [r7, #4]
+ 2bc:	781b      	ldrb	r3, [r3, #0]
+ 2be:	2b0a      	cmp	r3, #10
+ 2c0:	d102      	bne.n	2c8 <uart_puts+0x18>
+            uart_putc('\r');   /* terminals want "\r\n" for a new line */
+ 2c2:	200d      	movs	r0, #13
+ 2c4:	f7ff ffdc 	bl	280 <uart_putc>
+        }
+        uart_putc(*s++);
+ 2c8:	687b      	ldr	r3, [r7, #4]
+ 2ca:	1c5a      	adds	r2, r3, #1
+ 2cc:	607a      	str	r2, [r7, #4]
+ 2ce:	781b      	ldrb	r3, [r3, #0]
+ 2d0:	4618      	mov	r0, r3
+ 2d2:	f7ff ffd5 	bl	280 <uart_putc>
+    while (*s) {
+ 2d6:	687b      	ldr	r3, [r7, #4]
+ 2d8:	781b      	ldrb	r3, [r3, #0]
+ 2da:	2b00      	cmp	r3, #0
+ 2dc:	d1ed      	bne.n	2ba <uart_puts+0xa>
+    }
+}
+ 2de:	bf00      	nop
+ 2e0:	bf00      	nop
+ 2e2:	3708      	adds	r7, #8
+ 2e4:	46bd      	mov	sp, r7
+ 2e6:	bd80      	pop	{r7, pc}
+
+000002e8 <uart_put_dec>:
+
+void uart_put_dec(int32_t v)
+{
+ 2e8:	b580      	push	{r7, lr}
+ 2ea:	b088      	sub	sp, #32
+ 2ec:	af00      	add	r7, sp, #0
+ 2ee:	6078      	str	r0, [r7, #4]
+    char buf[12];
+    int i = 0;
+ 2f0:	2300      	movs	r3, #0
+ 2f2:	61fb      	str	r3, [r7, #28]
+    uint32_t u = (v < 0) ? (uint32_t)0 - (uint32_t)v : (uint32_t)v;
+ 2f4:	687b      	ldr	r3, [r7, #4]
+ 2f6:	2b00      	cmp	r3, #0
+ 2f8:	da02      	bge.n	300 <uart_put_dec+0x18>
+ 2fa:	687b      	ldr	r3, [r7, #4]
+ 2fc:	425b      	negs	r3, r3
+ 2fe:	e000      	b.n	302 <uart_put_dec+0x1a>
+ 300:	687b      	ldr	r3, [r7, #4]
+ 302:	61bb      	str	r3, [r7, #24]
+
+    do {                       /* digits come out backwards: 123 -> '3','2','1' */
+        buf[i++] = (char)('0' + u % 10u);
+ 304:	69b9      	ldr	r1, [r7, #24]
+ 306:	4b1d      	ldr	r3, [pc, #116]	@ (37c <uart_put_dec+0x94>)
+ 308:	fba3 2301 	umull	r2, r3, r3, r1
+ 30c:	08da      	lsrs	r2, r3, #3
+ 30e:	4613      	mov	r3, r2
+ 310:	009b      	lsls	r3, r3, #2
+ 312:	4413      	add	r3, r2
+ 314:	005b      	lsls	r3, r3, #1
+ 316:	1aca      	subs	r2, r1, r3
+ 318:	b2d2      	uxtb	r2, r2
+ 31a:	69fb      	ldr	r3, [r7, #28]
+ 31c:	1c59      	adds	r1, r3, #1
+ 31e:	61f9      	str	r1, [r7, #28]
+ 320:	3230      	adds	r2, #48	@ 0x30
+ 322:	b2d2      	uxtb	r2, r2
+ 324:	3320      	adds	r3, #32
+ 326:	443b      	add	r3, r7
+ 328:	f803 2c14 	strb.w	r2, [r3, #-20]
+        u /= 10u;
+ 32c:	69bb      	ldr	r3, [r7, #24]
+ 32e:	4a13      	ldr	r2, [pc, #76]	@ (37c <uart_put_dec+0x94>)
+ 330:	fba2 2303 	umull	r2, r3, r2, r3
+ 334:	08db      	lsrs	r3, r3, #3
+ 336:	61bb      	str	r3, [r7, #24]
+    } while (u != 0u);
+ 338:	69bb      	ldr	r3, [r7, #24]
+ 33a:	2b00      	cmp	r3, #0
+ 33c:	d1e2      	bne.n	304 <uart_put_dec+0x1c>
+    if (v < 0) {
+ 33e:	687b      	ldr	r3, [r7, #4]
+ 340:	2b00      	cmp	r3, #0
+ 342:	da13      	bge.n	36c <uart_put_dec+0x84>
+        buf[i++] = '-';
+ 344:	69fb      	ldr	r3, [r7, #28]
+ 346:	1c5a      	adds	r2, r3, #1
+ 348:	61fa      	str	r2, [r7, #28]
+ 34a:	3320      	adds	r3, #32
+ 34c:	443b      	add	r3, r7
+ 34e:	222d      	movs	r2, #45	@ 0x2d
+ 350:	f803 2c14 	strb.w	r2, [r3, #-20]
+    }
+    while (i > 0) {
+ 354:	e00a      	b.n	36c <uart_put_dec+0x84>
+        uart_putc(buf[--i]);
+ 356:	69fb      	ldr	r3, [r7, #28]
+ 358:	3b01      	subs	r3, #1
+ 35a:	61fb      	str	r3, [r7, #28]
+ 35c:	f107 020c 	add.w	r2, r7, #12
+ 360:	69fb      	ldr	r3, [r7, #28]
+ 362:	4413      	add	r3, r2
+ 364:	781b      	ldrb	r3, [r3, #0]
+ 366:	4618      	mov	r0, r3
+ 368:	f7ff ff8a 	bl	280 <uart_putc>
+    while (i > 0) {
+ 36c:	69fb      	ldr	r3, [r7, #28]
+ 36e:	2b00      	cmp	r3, #0
+ 370:	dcf1      	bgt.n	356 <uart_put_dec+0x6e>
+    }
+}
+ 372:	bf00      	nop
+ 374:	bf00      	nop
+ 376:	3720      	adds	r7, #32
+ 378:	46bd      	mov	sp, r7
+ 37a:	bd80      	pop	{r7, pc}
+ 37c:	cccccccd 	.word	0xcccccccd
+
+00000380 <uart_put_hex>:
+
+void uart_put_hex(uint32_t v, int digits)
+{
+ 380:	b580      	push	{r7, lr}
+ 382:	b084      	sub	sp, #16
+ 384:	af00      	add	r7, sp, #0
+ 386:	6078      	str	r0, [r7, #4]
+ 388:	6039      	str	r1, [r7, #0]
+    for (int shift = (digits - 1) * 4; shift >= 0; shift -= 4) {
+ 38a:	683b      	ldr	r3, [r7, #0]
+ 38c:	3b01      	subs	r3, #1
+ 38e:	009b      	lsls	r3, r3, #2
+ 390:	60fb      	str	r3, [r7, #12]
+ 392:	e00d      	b.n	3b0 <uart_put_hex+0x30>
+        uart_putc("0123456789ABCDEF"[(v >> shift) & 0xFu]);
+ 394:	687a      	ldr	r2, [r7, #4]
+ 396:	68fb      	ldr	r3, [r7, #12]
+ 398:	fa22 f303 	lsr.w	r3, r2, r3
+ 39c:	f003 030f 	and.w	r3, r3, #15
+ 3a0:	4a07      	ldr	r2, [pc, #28]	@ (3c0 <uart_put_hex+0x40>)
+ 3a2:	5cd3      	ldrb	r3, [r2, r3]
+ 3a4:	4618      	mov	r0, r3
+ 3a6:	f7ff ff6b 	bl	280 <uart_putc>
+    for (int shift = (digits - 1) * 4; shift >= 0; shift -= 4) {
+ 3aa:	68fb      	ldr	r3, [r7, #12]
+ 3ac:	3b04      	subs	r3, #4
+ 3ae:	60fb      	str	r3, [r7, #12]
+ 3b0:	68fb      	ldr	r3, [r7, #12]
+ 3b2:	2b00      	cmp	r3, #0
+ 3b4:	daee      	bge.n	394 <uart_put_hex+0x14>
+    }
+}
+ 3b6:	bf00      	nop
+ 3b8:	bf00      	nop
+ 3ba:	3710      	adds	r7, #16
+ 3bc:	46bd      	mov	sp, r7
+ 3be:	bd80      	pop	{r7, pc}
+ 3c0:	0000042c 	.word	0x0000042c

@@ -1,0 +1,470 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+                              build/lab5/lab5-spi-sensor/main.o (__aeabi_dmul)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+                              build/lab5/lab5-spi-sensor/main.o (__aeabi_dsub)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+                              build/lab5/lab5-spi-sensor/main.o (__aeabi_ddiv)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+                              build/lab5/lab5-spi-sensor/main.o (__aeabi_dcmplt)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+                              build/lab5/lab5-spi-sensor/main.o (__aeabi_d2iz)
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/main.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/main.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/main.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/main.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/main.o
+ .text          0x00000000        0x0 build/lab5/lab5-spi-sensor/main.o
+ .data          0x00000000        0x0 build/lab5/lab5-spi-sensor/main.o
+ .bss           0x00000000        0x0 build/lab5/lab5-spi-sensor/main.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/spi.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/spi.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/spi.o
+ .text          0x00000000        0x0 build/lab5/lab5-spi-sensor/spi.o
+ .data          0x00000000        0x0 build/lab5/lab5-spi-sensor/spi.o
+ .bss           0x00000000        0x0 build/lab5/lab5-spi-sensor/spi.o
+ .debug_macro   0x00000000      0xac0 build/lab5/lab5-spi-sensor/spi.o
+ .debug_macro   0x00000000      0x34e build/lab5/lab5-spi-sensor/spi.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/max1111.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/max1111.o
+ .text          0x00000000        0x0 build/lab5/lab5-spi-sensor/max1111.o
+ .data          0x00000000        0x0 build/lab5/lab5-spi-sensor/max1111.o
+ .bss           0x00000000        0x0 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_macro   0x00000000      0xac0 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_macro   0x00000000      0x34e build/lab5/lab5-spi-sensor/max1111.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/sensors.o
+ .group         0x00000000        0xc build/lab5/lab5-spi-sensor/sensors.o
+ .text          0x00000000        0x0 build/lab5/lab5-spi-sensor/sensors.o
+ .data          0x00000000        0x0 build/lab5/lab5-spi-sensor/sensors.o
+ .bss           0x00000000        0x0 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_macro   0x00000000      0xac0 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_macro   0x00000000      0x34e build/lab5/lab5-spi-sensor/sensors.o
+ .group         0x00000000        0xc build/lab5/common/startup.o
+ .group         0x00000000        0xc build/lab5/common/startup.o
+ .text          0x00000000        0x0 build/lab5/common/startup.o
+ .data          0x00000000        0x0 build/lab5/common/startup.o
+ .bss           0x00000000        0x0 build/lab5/common/startup.o
+ .debug_macro   0x00000000      0xac0 build/lab5/common/startup.o
+ .debug_macro   0x00000000      0x34e build/lab5/common/startup.o
+ .group         0x00000000        0xc build/lab5/common/uart.o
+ .group         0x00000000        0xc build/lab5/common/uart.o
+ .group         0x00000000        0xc build/lab5/common/uart.o
+ .text          0x00000000        0x0 build/lab5/common/uart.o
+ .data          0x00000000        0x0 build/lab5/common/uart.o
+ .bss           0x00000000        0x0 build/lab5/common/uart.o
+ .text.uart_getc_nowait
+                0x00000000       0x2c build/lab5/common/uart.o
+ .debug_macro   0x00000000      0xac0 build/lab5/common/uart.o
+ .debug_macro   0x00000000      0x34e build/lab5/common/uart.o
+ .debug_macro   0x00000000      0x13c build/lab5/common/uart.o
+ .group         0x00000000        0xc build/lab5/common/tick.o
+ .group         0x00000000        0xc build/lab5/common/tick.o
+ .group         0x00000000        0xc build/lab5/common/tick.o
+ .text          0x00000000        0x0 build/lab5/common/tick.o
+ .data          0x00000000        0x0 build/lab5/common/tick.o
+ .bss           0x00000000        0x0 build/lab5/common/tick.o
+ .debug_macro   0x00000000      0xac0 build/lab5/common/tick.o
+ .debug_macro   0x00000000      0x34e build/lab5/common/tick.o
+ .debug_macro   0x00000000      0x13c build/lab5/common/tick.o
+ .text          0x00000000      0x254 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_line    0x00000000       0xf5 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_line_str
+                0x00000000       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_info    0x00000000       0x3f /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_abbrev  0x00000000       0x26 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_str     0x00000000       0xba /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .debug_frame   0x00000000       0x30 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .ARM.attributes
+                0x00000000       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldf3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/lab5/lab5-spi-sensor/main.o
+LOAD build/lab5/lab5-spi-sensor/spi.o
+LOAD build/lab5/lab5-spi-sensor/max1111.o
+LOAD build/lab5/lab5-spi-sensor/sensors.o
+LOAD build/lab5/common/startup.o
+LOAD build/lab5/common/uart.o
+LOAD build/lab5/common/tick.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x90
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x90 build/lab5/common/startup.o
+                0x00000000                vector_table
+
+.text           0x00000090     0x1368
+ *(.text*)
+ .text.put_u16  0x00000090       0x2c build/lab5/lab5-spi-sensor/main.o
+ .text.clampl   0x000000bc       0xa4 build/lab5/lab5-spi-sensor/main.o
+ .text.msg_checksum
+                0x00000160       0x38 build/lab5/lab5-spi-sensor/main.o
+ .text.encode_vehicle_speed
+                0x00000198       0xe8 build/lab5/lab5-spi-sensor/main.o
+ .text.led_init
+                0x00000280       0x40 build/lab5/lab5-spi-sensor/main.o
+ .text.print_frame
+                0x000002c0       0x60 build/lab5/lab5-spi-sensor/main.o
+ .text.task_100ms
+                0x00000320      0x1c8 build/lab5/lab5-spi-sensor/main.o
+ .text.main     0x000004e8       0x48 build/lab5/lab5-spi-sensor/main.o
+                0x000004e8                main
+ .text.spi_init
+                0x00000530       0xc8 build/lab5/lab5-spi-sensor/spi.o
+                0x00000530                spi_init
+ .text.spi_select
+                0x000005f8       0x1c build/lab5/lab5-spi-sensor/spi.o
+                0x000005f8                spi_select
+ .text.spi_deselect
+                0x00000614       0x1c build/lab5/lab5-spi-sensor/spi.o
+                0x00000614                spi_deselect
+ .text.spi_transfer
+                0x00000630       0x44 build/lab5/lab5-spi-sensor/spi.o
+                0x00000630                spi_transfer
+ .text.max1111_read
+                0x00000674       0x84 build/lab5/lab5-spi-sensor/max1111.o
+                0x00000674                max1111_read
+ .text.adc_counts_to_mv
+                0x000006f8       0x34 build/lab5/lab5-spi-sensor/sensors.o
+                0x000006f8                adc_counts_to_mv
+ .text.speed_centi_kph
+                0x0000072c       0x30 build/lab5/lab5-spi-sensor/sensors.o
+                0x0000072c                speed_centi_kph
+ .text.accel_centi_mps2
+                0x0000075c       0x34 build/lab5/lab5-spi-sensor/sensors.o
+                0x0000075c                accel_centi_mps2
+ .text.grade_deci_pct
+                0x00000790       0x30 build/lab5/lab5-spi-sensor/sensors.o
+                0x00000790                grade_deci_pct
+ .text.Reset_Handler
+                0x000007c0       0x5c build/lab5/common/startup.o
+                0x000007c0                Reset_Handler
+ .text.Default_Handler
+                0x0000081c        0x8 build/lab5/common/startup.o
+                0x0000081c                DebugMon_Handler
+                0x0000081c                HardFault_Handler
+                0x0000081c                PendSV_Handler
+                0x0000081c                NMI_Handler
+                0x0000081c                UsageFault_Handler
+                0x0000081c                Default_Handler
+                0x0000081c                MemManage_Handler
+                0x0000081c                SVC_Handler
+                0x0000081c                Timer0A_Handler
+                0x0000081c                UART0_Handler
+                0x0000081c                SSI0_Handler
+                0x0000081c                BusFault_Handler
+ .text.uart_init
+                0x00000824       0x80 build/lab5/common/uart.o
+                0x00000824                uart_init
+ .text.uart_putc
+                0x000008a4       0x30 build/lab5/common/uart.o
+                0x000008a4                uart_putc
+ .text.uart_puts
+                0x000008d4       0x38 build/lab5/common/uart.o
+                0x000008d4                uart_puts
+ .text.uart_put_dec
+                0x0000090c       0x98 build/lab5/common/uart.o
+                0x0000090c                uart_put_dec
+ .text.uart_put_hex
+                0x000009a4       0x44 build/lab5/common/uart.o
+                0x000009a4                uart_put_hex
+ .text.uart_put_fixed
+                0x000009e8       0xcc build/lab5/common/uart.o
+                0x000009e8                uart_put_fixed
+ .text.SysTick_Handler
+                0x00000ab4       0x1c build/lab5/common/tick.o
+                0x00000ab4                SysTick_Handler
+ .text.tick_init_1ms
+                0x00000ad0       0x2c build/lab5/common/tick.o
+                0x00000ad0                tick_init_1ms
+ .text          0x00000afc      0x378 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+                0x00000afc                __aeabi_drsub
+                0x00000b04                __aeabi_dsub
+                0x00000b04                __subdf3
+                0x00000b08                __adddf3
+                0x00000b08                __aeabi_dadd
+                0x00000d80                __aeabi_ui2d
+                0x00000d80                __floatunsidf
+                0x00000da0                __floatsidf
+                0x00000da0                __aeabi_i2d
+                0x00000dc4                __extendsfdf2
+                0x00000dc4                __aeabi_f2d
+                0x00000e08                __aeabi_ul2d
+                0x00000e08                __floatundidf
+                0x00000e18                __floatdidf
+                0x00000e18                __aeabi_l2d
+ .text          0x00000e74      0x424 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+                0x00000e74                __aeabi_dmul
+                0x00000e74                __muldf3
+                0x000010c8                __aeabi_ddiv
+                0x000010c8                __divdf3
+ .text          0x00001298      0x110 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+                0x00001298                __gtdf2
+                0x00001298                __gedf2
+                0x000012a0                __ltdf2
+                0x000012a0                __ledf2
+                0x000012a8                __cmpdf2
+                0x000012a8                __eqdf2
+                0x000012a8                __nedf2
+                0x00001324                __aeabi_cdrcmple
+                0x00001334                __aeabi_cdcmple
+                0x00001334                __aeabi_cdcmpeq
+                0x00001344                __aeabi_dcmpeq
+                0x00001358                __aeabi_dcmplt
+                0x0000136c                __aeabi_dcmple
+                0x00001380                __aeabi_dcmpge
+                0x00001394                __aeabi_dcmpgt
+ .text          0x000013a8       0x50 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+                0x000013a8                __fixdfsi
+                0x000013a8                __aeabi_d2iz
+
+.glue_7         0x000013f8        0x0
+ .glue_7        0x000013f8        0x0 linker stubs
+
+.glue_7t        0x000013f8        0x0
+ .glue_7t       0x000013f8        0x0 linker stubs
+
+.vfp11_veneer   0x000013f8        0x0
+ .vfp11_veneer  0x000013f8        0x0 linker stubs
+
+.v4_bx          0x000013f8        0x0
+ .v4_bx         0x000013f8        0x0 linker stubs
+
+.iplt           0x000013f8        0x0
+ .iplt          0x000013f8        0x0 build/lab5/lab5-spi-sensor/main.o
+
+.rodata         0x000013f8       0xc8
+ *(.rodata*)
+ .rodata        0x000013f8       0xaf build/lab5/lab5-spi-sensor/main.o
+ *fill*         0x000014a7        0x1 
+ .rodata.channel_bits
+                0x000014a8        0x4 build/lab5/lab5-spi-sensor/max1111.o
+ .rodata        0x000014ac       0x11 build/lab5/common/uart.o
+                0x000014c0                        . = ALIGN (0x4)
+ *fill*         0x000014bd        0x3 
+
+.rel.dyn        0x000014c0        0x0
+ .rel.iplt      0x000014c0        0x0 build/lab5/lab5-spi-sensor/main.o
+
+.data           0x20000000        0x0 load address 0x000014c0
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x000014c0                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x000014c0
+ .igot.plt      0x20000000        0x0 build/lab5/lab5-spi-sensor/main.o
+
+.bss            0x20000000        0x8 load address 0x000014c0
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ .bss.s_counter
+                0x20000000        0x1 build/lab5/lab5-spi-sensor/main.o
+ *fill*         0x20000001        0x3 
+ .bss.g_ms      0x20000004        0x4 build/lab5/common/tick.o
+                0x20000004                g_ms
+ *(COMMON)
+                0x20000008                        . = ALIGN (0x4)
+                0x20000008                        _ebss = .
+
+.stack_reserve  0x20000008      0x800 load address 0x000014c0
+                0x20000008                        . = ALIGN (0x8)
+                0x20000808                        . = (. + 0x800)
+ *fill*         0x20000008      0x800 
+OUTPUT(build/lab5.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0xe4a
+ .debug_info    0x00000000      0x4ae build/lab5/lab5-spi-sensor/main.o
+ .debug_info    0x000004ae       0xe1 build/lab5/lab5-spi-sensor/spi.o
+ .debug_info    0x0000058f      0x12b build/lab5/lab5-spi-sensor/max1111.o
+ .debug_info    0x000006ba      0x11d build/lab5/lab5-spi-sensor/sensors.o
+ .debug_info    0x000007d7      0x13f build/lab5/common/startup.o
+ .debug_info    0x00000916      0x233 build/lab5/common/uart.o
+ .debug_info    0x00000b49       0xbc build/lab5/common/tick.o
+ .debug_info    0x00000c05       0xd3 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_info    0x00000cd8       0x57 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_info    0x00000d2f       0xdf /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_info    0x00000e0e       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.debug_abbrev   0x00000000      0x6fd
+ .debug_abbrev  0x00000000      0x1cb build/lab5/lab5-spi-sensor/main.o
+ .debug_abbrev  0x000001cb       0x85 build/lab5/lab5-spi-sensor/spi.o
+ .debug_abbrev  0x00000250       0xe5 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_abbrev  0x00000335       0x9a build/lab5/lab5-spi-sensor/sensors.o
+ .debug_abbrev  0x000003cf       0xe9 build/lab5/common/startup.o
+ .debug_abbrev  0x000004b8      0x126 build/lab5/common/uart.o
+ .debug_abbrev  0x000005de       0x7f build/lab5/common/tick.o
+ .debug_abbrev  0x0000065d       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_abbrev  0x00000685       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_abbrev  0x000006ad       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_abbrev  0x000006d5       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.debug_aranges  0x00000000      0x208
+ .debug_aranges
+                0x00000000       0x58 build/lab5/lab5-spi-sensor/main.o
+ .debug_aranges
+                0x00000058       0x38 build/lab5/lab5-spi-sensor/spi.o
+ .debug_aranges
+                0x00000090       0x20 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_aranges
+                0x000000b0       0x38 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_aranges
+                0x000000e8       0x28 build/lab5/common/startup.o
+ .debug_aranges
+                0x00000110       0x50 build/lab5/common/uart.o
+ .debug_aranges
+                0x00000160       0x28 build/lab5/common/tick.o
+ .debug_aranges
+                0x00000188       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_aranges
+                0x000001a8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_aranges
+                0x000001c8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_aranges
+                0x000001e8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.debug_rnglists
+                0x00000000      0x10b
+ .debug_rnglists
+                0x00000000       0x40 build/lab5/lab5-spi-sensor/main.o
+ .debug_rnglists
+                0x00000040       0x26 build/lab5/lab5-spi-sensor/spi.o
+ .debug_rnglists
+                0x00000066       0x14 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_rnglists
+                0x0000007a       0x25 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_rnglists
+                0x0000009f       0x19 build/lab5/common/startup.o
+ .debug_rnglists
+                0x000000b8       0x3a build/lab5/common/uart.o
+ .debug_rnglists
+                0x000000f2       0x19 build/lab5/common/tick.o
+
+.debug_macro    0x00000000     0x126a
+ .debug_macro   0x00000000       0x83 build/lab5/lab5-spi-sensor/main.o
+ .debug_macro   0x00000083      0xac0 build/lab5/lab5-spi-sensor/main.o
+ .debug_macro   0x00000b43      0x34e build/lab5/lab5-spi-sensor/main.o
+ .debug_macro   0x00000e91      0x136 build/lab5/lab5-spi-sensor/main.o
+ .debug_macro   0x00000fc7       0x22 build/lab5/lab5-spi-sensor/main.o
+ .debug_macro   0x00000fe9       0x2e build/lab5/lab5-spi-sensor/main.o
+ .debug_macro   0x00001017       0x33 build/lab5/lab5-spi-sensor/spi.o
+ .debug_macro   0x0000104a      0x13c build/lab5/lab5-spi-sensor/spi.o
+ .debug_macro   0x00001186       0x46 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_macro   0x000011cc       0x24 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_macro   0x000011f0       0x20 build/lab5/common/startup.o
+ .debug_macro   0x00001210       0x2d build/lab5/common/uart.o
+ .debug_macro   0x0000123d       0x2d build/lab5/common/tick.o
+
+.debug_line     0x00000000      0xe30
+ .debug_line    0x00000000      0x353 build/lab5/lab5-spi-sensor/main.o
+ .debug_line    0x00000353      0x171 build/lab5/lab5-spi-sensor/spi.o
+ .debug_line    0x000004c4       0xd3 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_line    0x00000597       0xef build/lab5/lab5-spi-sensor/sensors.o
+ .debug_line    0x00000686       0xb5 build/lab5/common/startup.o
+ .debug_line    0x0000073b      0x241 build/lab5/common/uart.o
+ .debug_line    0x0000097c       0xb9 build/lab5/common/tick.o
+ .debug_line    0x00000a35      0x16f /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_line    0x00000ba4      0x184 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_line    0x00000d28       0xa6 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_line    0x00000dce       0x62 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.debug_str      0x00000000     0x43dd
+ .debug_str     0x00000000     0x43dd build/lab5/lab5-spi-sensor/main.o
+                               0x4148 (size before relaxing)
+ .debug_str     0x000043dd     0x3ea2 build/lab5/lab5-spi-sensor/spi.o
+ .debug_str     0x000043dd     0x3973 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_str     0x000043dd     0x3929 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_str     0x000043dd     0x395d build/lab5/common/startup.o
+ .debug_str     0x000043dd     0x3ee0 build/lab5/common/uart.o
+ .debug_str     0x000043dd     0x3e75 build/lab5/common/tick.o
+ .debug_str     0x000043dd      0x150 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_str     0x000043dd       0xd0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_str     0x000043dd      0x159 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_str     0x000043dd       0xbb /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/lab5/lab5-spi-sensor/main.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/lab5/lab5-spi-sensor/spi.o
+ .comment       0x00000026       0x27 build/lab5/lab5-spi-sensor/max1111.o
+ .comment       0x00000026       0x27 build/lab5/lab5-spi-sensor/sensors.o
+ .comment       0x00000026       0x27 build/lab5/common/startup.o
+ .comment       0x00000026       0x27 build/lab5/common/uart.o
+ .comment       0x00000026       0x27 build/lab5/common/tick.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/lab5/lab5-spi-sensor/main.o
+ .ARM.attributes
+                0x0000002d       0x2d build/lab5/lab5-spi-sensor/spi.o
+ .ARM.attributes
+                0x0000005a       0x2d build/lab5/lab5-spi-sensor/max1111.o
+ .ARM.attributes
+                0x00000087       0x2d build/lab5/lab5-spi-sensor/sensors.o
+ .ARM.attributes
+                0x000000b4       0x2d build/lab5/common/startup.o
+ .ARM.attributes
+                0x000000e1       0x2d build/lab5/common/uart.o
+ .ARM.attributes
+                0x0000010e       0x2d build/lab5/common/tick.o
+ .ARM.attributes
+                0x0000013b       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .ARM.attributes
+                0x00000158       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .ARM.attributes
+                0x00000175       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .ARM.attributes
+                0x00000192       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.debug_frame    0x00000000      0x634
+ .debug_frame   0x00000000      0x134 build/lab5/lab5-spi-sensor/main.o
+ .debug_frame   0x00000134       0x98 build/lab5/lab5-spi-sensor/spi.o
+ .debug_frame   0x000001cc       0x34 build/lab5/lab5-spi-sensor/max1111.o
+ .debug_frame   0x00000200       0xb0 build/lab5/lab5-spi-sensor/sensors.o
+ .debug_frame   0x000002b0       0x48 build/lab5/common/startup.o
+ .debug_frame   0x000002f8      0x108 build/lab5/common/uart.o
+ .debug_frame   0x00000400       0x50 build/lab5/common/tick.o
+ .debug_frame   0x00000450       0xac /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_frame   0x000004fc       0x50 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_frame   0x0000054c       0xc4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_frame   0x00000610       0x24 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)
+
+.debug_line_str
+                0x00000000       0x98
+ .debug_line_str
+                0x00000000       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubdf3.o)
+ .debug_line_str
+                0x00000098       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_muldivdf3.o)
+ .debug_line_str
+                0x00000098       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpdf2.o)
+ .debug_line_str
+                0x00000098       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_fixdfsi.o)

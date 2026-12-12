@@ -1,0 +1,16 @@
+id: SCN-04
+title: No cruise in gear N, and leaving D switches it off
+requirements: [REQ-CC-002, REQ-CC-007]
+setup:
+  restbus_args: [--gear, N]          # the simulated body ECU reports gear N
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 80}}
+  - wait: 2
+  - check: {signal: CRUISE_STATUS.CruiseState, equals: "OFF"}
+  - check: {signal: ACTUATOR_CMD.ThrottleCmd, equals: 0}
+  - node: {start: restbus, args: [--gear, D]}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.5}
+  - wait: 5
+  - node: {start: restbus, args: [--gear, N]}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: "OFF", within: 0.5}
+  - expect: {signal: ACTUATOR_CMD.ThrottleCmd, equals: 0, within: 0.1}

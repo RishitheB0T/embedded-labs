@@ -1,0 +1,60 @@
+# scripts/test_vcan.sh on a real Linux kernel (6.8, vcan0 + can-isotp), 11 Dec 2026
+# OUT=... VIRTUAL_ECU=../virtual-ecu TIE_IN_SECONDS=25 ./scripts/test_vcan.sh
+
+== Lab 1: frames on vcan0
+PASS  our can_dump sees a frame sent by cansend
+PASS  candump sees a frame sent by our can_send
+PASS  a 29-bit (extended) ID goes through too
+PASS  the kernel filter 100:7FF lets 0x100 through
+PASS  the kernel filter 100:7FF blocks 0x200
+== Lab 2: bits on the wire (no bus needed)
+PASS  CRC-15 and bit stuffing match published examples
+PASS  arbitration: the lowest ID wins
+== Lab 3: DBC signals
+PASS  our C decoder agrees with cantools
+PASS  cantools decodes live frames from the bus
+PASS  bus load estimate
+== Lab 4: ISO-TP and UDS diagnostics
+PASS  17 UDS checks: our C tester against our C ECU
+PASS  the ECU really used SocketCAN, not the fallback
+PASS  the kernel's ISO-TP reads our 20-byte VIN answer
+PASS  udsoncan (Python) reads the VIN
+FAIL  udsoncan unlocks, writes and waits out the slow routine (wanted: self-test routine : passed)
+      VIN               : MAT1VECU2026LAB01
+      Traceback (most recent call last):
+        File "/opt/work/can-autosar-lab/lab4_diag/tester_udsoncan.py", line 79, in <module>
+          main(sys.argv[1] if len(sys.argv) > 1 else "vcan0")
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/opt/work/can-autosar-lab/lab4_diag/tester_udsoncan.py", line 52, in main
+          print("vehicle speed     :", "unknown" if raw == 0xFFFF else f"{raw * 0.01:.2f} km/h")
+                                                                          ~~~~^~~~~~
+      TypeError: can't multiply sequence by non-int of type 'float'
+PASS  isotpdump shows the requests and answers
+== Lab 5: the mini AUTOSAR stack
+PASS  SIL test with fake CAN hardware
+PASS  CLUSTER_STATUS (0x400) comes every 100 ms (9 frames in 1 s)
+PASS  the cluster shows 125 km/h
+PASS  overspeed warning is on at 125 km/h
+PASS  speed frames stop: the cluster shows the lost-signal flag
+== Tie-in: the cluster and the UDS ECU join the virtual-ecu car
+PASS  the UDS ECU reads the plant's live speed
+PASS  the real plant's frames pass the checksum and timing checks
+PASS  the cluster shows cruise ACTIVE, read from the vECU's CRUISE_STATUS
+      cluster log (last lines):
+      [cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+      [os] task report
+      [os]   Task_10ms    every   10 ms  ran   2885 times  longest run 3074 us
+      [os]   Task_1000ms  every 1000 ms  ran     29 times  longest run 5400 us
+
+23 passed, 1 failed, 0 skipped   (program output in the OUT folder)
+
+# The one failure was a bug in lab4_diag/tester_udsoncan.py (a pack-string DID codec returns a tuple).
+# After the fix, that check alone was run again on vcan0:
+
+[NegativeResponseException] : WriteDataByIdentifier service execution returned a negative response ServiceNotSupportedInActiveSession (0x7f)
+VIN               : MAT1VECU2026LAB01
+vehicle speed     : 87.65 km/h
+write in default  : refused, ServiceNotSupportedInActiveSession
+overspeed limit   : 100 km/h (written)
+self-test routine : passed
+stored DTCs       : none

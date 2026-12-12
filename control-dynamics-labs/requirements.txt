@@ -1,0 +1,12 @@
+# Python packages for the control and vehicle dynamics labs.
+# Install into a virtual environment:  make venv
+# (or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
+#
+# `make check` passed on 2026-12-11 with each of these sets:
+#   Python 3.13, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, fmpy 0.3.32   (newest)
+#   Python 3.12, numpy 2.1.3, scipy 1.14.1, matplotlib 3.9.2,  fmpy 0.3.32   (oldest numpy fmpy 0.3.32 takes)
+#   Python 3.12, numpy 1.26.4, scipy 1.11.4, matplotlib 3.8.4, no fmpy      (Lab 7 skipped, all else passed)
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+fmpy>=0.3.20

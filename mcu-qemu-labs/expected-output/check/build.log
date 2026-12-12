@@ -1,0 +1,12 @@
+   text	   data	    bss	    dec	    hex	filename
+    472	      4	   2100	   2576	    a10	build/lab1.elf
+   text	   data	    bss	    dec	    hex	filename
+   1344	      4	   2052	   3400	    d48	build/lab2.elf
+   text	   data	    bss	    dec	    hex	filename
+   1088	      0	   2048	   3136	    c40	build/lab3.elf
+   text	   data	    bss	    dec	    hex	filename
+   1464	      4	   2068	   3536	    dd0	build/lab4.elf
+   text	   data	    bss	    dec	    hex	filename
+   5312	      0	   2056	   7368	   1cc8	build/lab5.elf
+   text	   data	    bss	    dec	    hex	filename
+    548	      0	   2048	   2596	    a24	build/lab6.elf

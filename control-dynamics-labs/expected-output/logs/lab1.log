@@ -1,0 +1,52 @@
+
+Part A - the engine lag is a first-order transfer function: 1/(0.3s + 1)
+------------------------------------------------------------------------
+  command jumps from 0 to 1. After tau = 0.3 s the force is at 0.632 (63 % of the way),
+  after 3*tau = 0.9 s at 0.950. The pole is at s = -3.333:
+  the leftover gap shrinks like e^(-3.33 t).
+[lab1] PASS  first-order step at t = tau is 1 - 1/e: 0.6321 (expected 0.6321 +/- 0.002)
+[lab1] PASS  first-order step at t = 3 tau is 95 %: 0.9502 (expected 0.95 +/- 0.002)
+[lab1] PASS  pole of 1/(0.3s+1) is -1/tau: -3.333 1/s (expected -3.333 +/- 1e-09 1/s)
+  saved plot out/lab1_first_order.png
+
+Part B - a cruise loop from blocks: P gain -> engine lag -> car -> feedback
+---------------------------------------------------------------------------
+  car (no drag) = 0.12/s : 1 % throttle adds 0.12 km/h every second
+  Kp =     5: poles [-2.55 -0.78], zeta = 1.18, wn = 1.41 rad/s, rise 3.02 s, no overshoot
+  Kp =    20: poles [-1.67+2.29j -1.67-2.29j], zeta = 0.59, wn = 2.83 rad/s, rise 0.65 s, overshoot 10.1 %
+[lab1] PASS  Kp=20: simulated overshoot matches exp(-zeta*pi/sqrt(1-zeta^2)): 10.11 % (expected 10.11 +/- 0.5 %)
+  Kp =   100: poles [-1.67+6.1j -1.67-6.1j], zeta = 0.26, wn = 6.32 rad/s, rise 0.20 s, overshoot 42.4 %
+[lab1] PASS  Kp=100: simulated overshoot matches exp(-zeta*pi/sqrt(1-zeta^2)): 42.39 % (expected 42.39 +/- 0.5 %)
+[lab1] PASS  more gain -> faster rise (Kp 100 rises faster than Kp 5)
+[lab1] PASS  zero steady-state error: the car itself integrates: 1 (expected 1 +/- 0.002)
+  mini Simulink run order: car: speed -> engine lag -> set speed change -> scope -> car: km/h per s per % -> error -> P controller
+  block diagram vs transfer function, largest difference: 0.0091 km/h
+[lab1] PASS  mini Simulink matches the closed-loop transfer function: 0.009143 km/h (limit < 0.05 km/h)
+  as expected: algebraic loop: no block with memory between sum, gain
+[lab1] PASS  a loop with no memory block is refused (algebraic loop)
+  saved plot out/lab1_gain_and_poles.png
+
+Part C - a second-order system: one corner of the car on its spring and damper
+------------------------------------------------------------------------------
+  natural frequency wn = sqrt(k/m) = 7.30 rad/s = 1.16 Hz (car bodies bounce at 1 to 1.5 Hz)
+  zeta = 0.1: damper c =    548 N.s/m, overshoot  72.9 % (formula  72.9 %), peak after 0.432 s (formula pi/wd = 0.432 s)
+  zeta = 0.3: damper c =   1643 N.s/m, overshoot  37.2 % (formula  37.2 %), peak after 0.451 s (formula pi/wd = 0.451 s)
+[lab1] PASS  suspension overshoot at zeta 0.3 matches the formula: 37.23 % (expected 37.23 +/- 0.5 %)
+[lab1] PASS  suspension peak time is pi / damped frequency: 0.451 s (expected 0.451 +/- 0.005 s)
+[lab1] PASS  static sag = F/k: 49.06 mm (expected 49.05 +/- 0.5 mm)
+  zeta = 0.7: damper c =   3834 N.s/m, overshoot   4.6 % (formula   4.6 %), peak after 0.603 s (formula pi/wd = 0.602 s)
+[lab1] PASS  natural frequency sqrt(k/m): 7.303 rad/s (expected 7.303 +/- 0.01 rad/s)
+  saved plot out/lab1_suspension.png
+
+Part D - stability: a speed-sensor filter 1/(0.1s + 1) and too much gain
+------------------------------------------------------------------------
+  poles cross the imaginary axis at Kp = 111.1 (Routh-Hurwitz formula: 111.1)
+  there the loop rings forever at 5.77 rad/s (formula sqrt(1/0.03) = 5.77)
+[lab1] PASS  critical gain from poles equals the Routh-Hurwitz limit: 111.1 (expected 111.1 +/- 0.2)
+[lab1] PASS  oscillation frequency at the limit: 5.774 rad/s (expected 5.774 +/- 0.01 rad/s)
+  Kp = 90: max real pole -0.211; wobble early 0.92, late 0.28
+[lab1] PASS  Kp = 90 is stable: the wobble dies out
+  Kp = 130: max real pole +0.171; wobble early 1.63, late 3.97
+[lab1] PASS  Kp = 130 is unstable: the wobble grows
+  saved plot out/lab1_stability.png
+[lab1] 17 of 17 checks passed

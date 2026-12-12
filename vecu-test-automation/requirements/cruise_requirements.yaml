@@ -1,0 +1,165 @@
+# cruise_requirements.yaml - the software requirements of the cruise-control ECU.
+#
+# Plain idea: before anyone writes a test, someone writes down what the ECU
+# MUST do, one testable sentence per requirement, each with an ID. Tests then
+# point back at these IDs, so for every requirement we can show which tests
+# prove it and whether they pass (that link is called traceability).
+#
+# Written for the learning module from the virtual-ecu code and its guide. The
+# safety flags are a teaching example, not a real hazard analysis.
+#
+# verify_at lists the test levels that must cover the requirement:
+#   unit  = the C function alone (Lab 2, through ctypes)
+#   sil   = closed loop or the vECU on the virtual CAN bus (Labs 1 and 3)
+#   hil   = real-time, HIL-style rig (Lab 7)
+
+- id: REQ-CC-001
+  title: Engage when every condition is met
+  text: >-
+    When the cruise switch is ON, the brake pedal is released, the ignition is ON,
+    the gear is D, the body status is valid and the speed signal is valid,
+    cruise control shall become ACTIVE within one 10 ms cycle.
+  safety: false
+  verify_at: [unit, sil]
+
+- id: REQ-CC-002
+  title: Never engage when one condition is missing
+  text: >-
+    If any single engage condition of REQ-CC-001 is false, cruise control shall
+    stay OFF and command no throttle.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-003
+  title: Set speed limits
+  text: The set speed in use shall be limited to the range 30 to 150 km/h.
+  safety: false
+  verify_at: [unit, sil]
+
+- id: REQ-CC-004
+  title: Reach and hold the set speed
+  text: >-
+    On a flat road, after the set speed changes, the vehicle speed shall settle
+    within +/-1 km/h of the set speed within 25 s, overshooting by at most 1.5 km/h.
+  safety: false
+  verify_at: [sil]
+
+- id: REQ-CC-005
+  title: Brake cancels cruise
+  text: >-
+    Pressing the brake pedal while cruise is ACTIVE shall switch cruise OFF and
+    release the throttle within 300 ms.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-006
+  title: No re-engage after a brake cancel
+  text: >-
+    After a brake cancel, cruise shall stay OFF until the driver switches the
+    cruise switch OFF and ON again.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-007
+  title: Leaving drive switches cruise off
+  text: >-
+    Leaving gear D or switching the ignition OFF while cruise is ACTIVE shall
+    switch cruise OFF.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-008
+  title: Body status timeout
+  text: >-
+    If BODY_STATUS (gear, ignition) has not been received for more than 500 ms,
+    cruise shall switch OFF and shall not engage.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-009
+  title: Speed signal timeout
+  text: >-
+    If VEHICLE_SPEED has not been received for more than 100 ms, the ECU shall
+    enter FAULT with fault flag 0x01 and command zero throttle and zero brake.
+  safety: true
+  verify_at: [unit, sil, hil]
+
+- id: REQ-CC-010
+  title: Corrupted speed frames
+  text: >-
+    Three VEHICLE_SPEED frames in a row with a wrong checksum or a frozen alive
+    counter shall put the ECU in FAULT with fault flag 0x02.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-011
+  title: Implausible speed jump
+  text: >-
+    A speed change of more than 3 km/h between two 10 ms cycles shall put the ECU
+    in FAULT with fault flag 0x04.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-012
+  title: Leaving FAULT
+  text: >-
+    The ECU shall leave FAULT (to OFF) only when the cruise switch is OFF and the
+    speed signal is healthy again.
+  safety: true
+  verify_at: [unit, sil]
+
+- id: REQ-CC-013
+  title: Hold speed uphill
+  text: >-
+    On a 6 % uphill, the speed shall not drop more than 5 km/h below the set speed
+    and shall be back within +/-1 km/h within 20 s.
+  safety: false
+  verify_at: [sil]
+
+- id: REQ-CC-014
+  title: Slow down with the brake
+  text: >-
+    When the set speed is lowered by more than 20 km/h, the ECU shall use the brake
+    and the speed shall settle within +/-1 km/h of the new set speed within 30 s.
+  safety: false
+  verify_at: [sil]
+
+- id: REQ-CC-015
+  title: Actuator command timing
+  text: >-
+    ACTUATOR_CMD shall be sent every 10 ms. In real time, the mean period shall be
+    10 +/- 0.5 ms and 99 % of the periods shall be within 10 +/- 2 ms.
+  safety: true
+  verify_at: [sil, hil]
+
+- id: REQ-CC-016
+  title: Protected actuator command
+  text: >-
+    Every ACTUATOR_CMD frame shall carry a valid checksum and an alive counter that
+    increases by 1 (modulo 16) from frame to frame.
+  safety: true
+  verify_at: [sil]
+
+- id: REQ-CC-017
+  title: Start-up
+  text: >-
+    After power-up the ECU shall start in state OFF and send its first ACTUATOR_CMD
+    within 100 ms.
+  safety: false
+  verify_at: [hil]
+
+- id: REQ-CC-018
+  title: Bumpless engage
+  text: >-
+    When cruise engages with the speed already at the set speed, the first throttle
+    command shall not exceed 10 %, whatever happened before.
+  safety: false
+  verify_at: [unit]
+
+- id: REQ-CC-019
+  title: No integral windup
+  text: >-
+    After the controller output has been saturated for 10 s, a reversed error shall
+    turn the controller output negative (braking) within 1 s.
+  safety: false
+  verify_at: [unit]

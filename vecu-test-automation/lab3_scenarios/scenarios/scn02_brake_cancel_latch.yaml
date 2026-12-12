@@ -1,0 +1,18 @@
+id: SCN-02
+title: Brake cancels cruise and blocks re-engaging
+requirements: [REQ-CC-005, REQ-CC-006]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 60}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 10
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, BrakePedal: 1, DriverSetSpeed: 60}}
+  - expect: {signal: ACTUATOR_CMD.ThrottleCmd, equals: 0, within: 0.3}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: "OFF", within: 0.3}
+  - note: pedal released, cruise switch still on - cruise must stay off
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, BrakePedal: 0, DriverSetSpeed: 60}}
+  - wait: 2
+  - check: {signal: CRUISE_STATUS.CruiseState, equals: "OFF"}
+  - send: {DRIVER_CMD: {CruiseSwitch: 0, DriverSetSpeed: 60}}
+  - wait: 0.2
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 60}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.3}

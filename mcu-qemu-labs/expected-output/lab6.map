@@ -1,0 +1,222 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/lab6/lab6-compiler-output/volatile_demo.o
+ .group         0x00000000        0xc build/lab6/lab6-compiler-output/volatile_demo.o
+ .group         0x00000000        0xc build/lab6/lab6-compiler-output/volatile_demo.o
+ .text          0x00000000        0x0 build/lab6/lab6-compiler-output/volatile_demo.o
+ .data          0x00000000        0x0 build/lab6/lab6-compiler-output/volatile_demo.o
+ .bss           0x00000000        0x0 build/lab6/lab6-compiler-output/volatile_demo.o
+ .group         0x00000000        0xc build/lab6/common/startup.o
+ .group         0x00000000        0xc build/lab6/common/startup.o
+ .text          0x00000000        0x0 build/lab6/common/startup.o
+ .data          0x00000000        0x0 build/lab6/common/startup.o
+ .bss           0x00000000        0x0 build/lab6/common/startup.o
+ .debug_macro   0x00000000      0xac0 build/lab6/common/startup.o
+ .debug_macro   0x00000000      0x34e build/lab6/common/startup.o
+ .group         0x00000000        0xc build/lab6/common/uart.o
+ .group         0x00000000        0xc build/lab6/common/uart.o
+ .group         0x00000000        0xc build/lab6/common/uart.o
+ .text          0x00000000        0x0 build/lab6/common/uart.o
+ .data          0x00000000        0x0 build/lab6/common/uart.o
+ .bss           0x00000000        0x0 build/lab6/common/uart.o
+ .text.uart_putc
+                0x00000000       0x10 build/lab6/common/uart.o
+ .text.uart_put_dec
+                0x00000000       0x6c build/lab6/common/uart.o
+ .rodata.uart_put_hex.str1.4
+                0x00000000       0x11 build/lab6/common/uart.o
+ .text.uart_put_hex
+                0x00000000       0x34 build/lab6/common/uart.o
+ .text.uart_put_fixed
+                0x00000000       0xc0 build/lab6/common/uart.o
+ .text.uart_getc_nowait
+                0x00000000       0x18 build/lab6/common/uart.o
+ .debug_macro   0x00000000      0xac0 build/lab6/common/uart.o
+ .debug_macro   0x00000000      0x34e build/lab6/common/uart.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/lab6/lab6-compiler-output/volatile_demo.o
+LOAD build/lab6/common/startup.o
+LOAD build/lab6/common/uart.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x90
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x90 build/lab6/common/startup.o
+                0x00000000                vector_table
+
+.text           0x00000090      0x160
+ *(.text*)
+ .text.send_abc_no_volatile
+                0x00000090        0xc build/lab6/lab6-compiler-output/volatile_demo.o
+                0x00000090                send_abc_no_volatile
+ .text.send_abc_volatile
+                0x0000009c       0x14 build/lab6/lab6-compiler-output/volatile_demo.o
+                0x0000009c                send_abc_volatile
+ .text.delay_no_volatile
+                0x000000b0        0x4 build/lab6/lab6-compiler-output/volatile_demo.o
+                0x000000b0                delay_no_volatile
+ .text.startup.main
+                0x000000b4       0x44 build/lab6/lab6-compiler-output/volatile_demo.o
+                0x000000b4                main
+ .text.Default_Handler
+                0x000000f8        0x4 build/lab6/common/startup.o
+                0x000000f8                DebugMon_Handler
+                0x000000f8                HardFault_Handler
+                0x000000f8                SysTick_Handler
+                0x000000f8                PendSV_Handler
+                0x000000f8                NMI_Handler
+                0x000000f8                UsageFault_Handler
+                0x000000f8                Default_Handler
+                0x000000f8                MemManage_Handler
+                0x000000f8                SVC_Handler
+                0x000000f8                Timer0A_Handler
+                0x000000f8                UART0_Handler
+                0x000000f8                SSI0_Handler
+                0x000000f8                BusFault_Handler
+ .text.Reset_Handler
+                0x000000fc       0x60 build/lab6/common/startup.o
+                0x000000fc                Reset_Handler
+ .text.uart_init
+                0x0000015c       0x60 build/lab6/common/uart.o
+                0x0000015c                uart_init
+ .text.uart_puts
+                0x000001bc       0x34 build/lab6/common/uart.o
+                0x000001bc                uart_puts
+
+.glue_7         0x000001f0        0x0
+ .glue_7        0x000001f0        0x0 linker stubs
+
+.glue_7t        0x000001f0        0x0
+ .glue_7t       0x000001f0        0x0 linker stubs
+
+.vfp11_veneer   0x000001f0        0x0
+ .vfp11_veneer  0x000001f0        0x0 linker stubs
+
+.v4_bx          0x000001f0        0x0
+ .v4_bx         0x000001f0        0x0 linker stubs
+
+.iplt           0x000001f0        0x0
+ .iplt          0x000001f0        0x0 build/lab6/lab6-compiler-output/volatile_demo.o
+
+.rodata         0x000001f0       0x34
+ *(.rodata*)
+ .rodata.main.str1.4
+                0x000001f0       0x32 build/lab6/lab6-compiler-output/volatile_demo.o
+                0x00000224                        . = ALIGN (0x4)
+ *fill*         0x00000222        0x2 
+
+.rel.dyn        0x00000224        0x0
+ .rel.iplt      0x00000224        0x0 build/lab6/lab6-compiler-output/volatile_demo.o
+
+.data           0x20000000        0x0 load address 0x00000224
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x00000224                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x00000224
+ .igot.plt      0x20000000        0x0 build/lab6/lab6-compiler-output/volatile_demo.o
+
+.bss            0x20000000        0x0 load address 0x00000224
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+
+.stack_reserve  0x20000000      0x800 load address 0x00000224
+                0x20000000                        . = ALIGN (0x8)
+                0x20000800                        . = (. + 0x800)
+ *fill*         0x20000000      0x800 
+OUTPUT(build/lab6.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x666
+ .debug_info    0x00000000      0x197 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_info    0x00000197      0x152 build/lab6/common/startup.o
+ .debug_info    0x000002e9      0x37d build/lab6/common/uart.o
+
+.debug_abbrev   0x00000000      0x3cc
+ .debug_abbrev  0x00000000      0x107 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_abbrev  0x00000107       0xf5 build/lab6/common/startup.o
+ .debug_abbrev  0x000001fc      0x1d0 build/lab6/common/uart.o
+
+.debug_loclists
+                0x00000000      0x354
+ .debug_loclists
+                0x00000000       0x17 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_loclists
+                0x00000017       0x46 build/lab6/common/startup.o
+ .debug_loclists
+                0x0000005d      0x2f7 build/lab6/common/uart.o
+
+.debug_aranges  0x00000000       0xb0
+ .debug_aranges
+                0x00000000       0x38 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_aranges
+                0x00000038       0x28 build/lab6/common/startup.o
+ .debug_aranges
+                0x00000060       0x50 build/lab6/common/uart.o
+
+.debug_rnglists
+                0x00000000      0x103
+ .debug_rnglists
+                0x00000000       0x25 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_rnglists
+                0x00000025       0x19 build/lab6/common/startup.o
+ .debug_rnglists
+                0x0000003e       0xc5 build/lab6/common/uart.o
+
+.debug_macro    0x00000000     0x110c
+ .debug_macro   0x00000000       0x3f build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_macro   0x0000003f      0xac0 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_macro   0x00000aff      0x34e build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_macro   0x00000e4d      0x136 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_macro   0x00000f83       0x20 build/lab6/common/startup.o
+ .debug_macro   0x00000fa3       0x2d build/lab6/common/uart.o
+ .debug_macro   0x00000fd0      0x13c build/lab6/common/uart.o
+
+.debug_line     0x00000000      0x673
+ .debug_line    0x00000000      0x12f build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_line    0x0000012f       0xcd build/lab6/common/startup.o
+ .debug_line    0x000001fc      0x477 build/lab6/common/uart.o
+
+.debug_str      0x00000000     0x3ec5
+ .debug_str     0x00000000     0x3ec5 build/lab6/lab6-compiler-output/volatile_demo.o
+                               0x3f0f (size before relaxing)
+ .debug_str     0x00003ec5     0x3960 build/lab6/common/startup.o
+ .debug_str     0x00003ec5     0x3ee3 build/lab6/common/uart.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/lab6/lab6-compiler-output/volatile_demo.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/lab6/common/startup.o
+ .comment       0x00000026       0x27 build/lab6/common/uart.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/lab6/lab6-compiler-output/volatile_demo.o
+ .ARM.attributes
+                0x0000002d       0x2d build/lab6/common/startup.o
+ .ARM.attributes
+                0x0000005a       0x2d build/lab6/common/uart.o
+
+.debug_frame    0x00000000      0x170
+ .debug_frame   0x00000000       0x58 build/lab6/lab6-compiler-output/volatile_demo.o
+ .debug_frame   0x00000058       0x38 build/lab6/common/startup.o
+ .debug_frame   0x00000090       0xe0 build/lab6/common/uart.o

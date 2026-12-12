@@ -1,0 +1,30 @@
+# pyproject.toml - packaging for the vecutest helpers (like a Maven pom.xml).
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecutest"
+version = "1.0.0"
+description = "Test-automation helpers for the virtual-ecu virtual ECU (learning module)"
+requires-python = ">=3.10"
+
+# Registers our UDP driver with python-can, so can.Bus(interface="vecu_udp") works.
+# Java bridge: a META-INF/services file that registers a JDBC driver.
+[project.entry-points."can.interface"]
+vecu_udp = "vecutest.vecu_udp_bus:VecuUdpBus"
+
+[tool.setuptools]
+packages = ["vecutest"]
+
+[tool.pytest.ini_options]
+# xunit1 keeps each test's requirement IDs (<properties>) in the JUnit XML.
+junit_family = "xunit1"
+junit_logging = "system-out"
+markers = [
+    "req(*ids): requirement IDs this test verifies (traceability)",
+    "level(name): test level: unit, mil-sil, sil, hil",
+    "slow: takes longer than a few seconds",
+]
+addopts = "-ra"
+testpaths = ["lab1_xil", "lab2_requirements", "lab3_scenarios", "lab7_hil"]

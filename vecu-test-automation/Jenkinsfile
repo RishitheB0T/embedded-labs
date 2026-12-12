@@ -1,0 +1,61 @@
+// Jenkinsfile - continuous testing (CT) pipeline for the virtual-ecu virtual ECU.
+//
+// Plain idea: on every change, a Jenkins agent builds the ECU, runs the
+// static analysis, the unit, back-to-back and scenario tests, measures
+// coverage, builds the traceability matrix and publishes the reports.
+// Any failed gate turns the build red.
+//
+// Agent needs: gcc, cmake, cppcheck, lcov, python3-venv (Ubuntu 24.04:
+//   sudo apt install build-essential cmake cppcheck lcov python3-venv).
+// Plugins used: Pipeline, JUnit, Warnings Next Generation (recordIssues),
+// Coverage (recordCoverage), HTML Publisher (publishHTML).
+// Workspace layout: this repository at the top, virtual-ecu checked out into ./virtual-ecu.
+pipeline {
+  agent { label 'linux' }
+  options { disableConcurrentBuilds(); timestamps() }   // the UDP test bus is shared per machine
+  parameters { string(name: 'VECU_REPO', defaultValue: 'https://github.com/<you>/virtual-ecu.git') }
+  environment {
+    VECU_DIR = "${WORKSPACE}/virtual-ecu"
+    VECU_BUILD = "${WORKSPACE}/build/vecu"
+    SIL_LIB = "${WORKSPACE}/build/sil/libcruise_sil.so"
+    VCAN_BACKEND = 'udp'      // CI agents have no vcan0
+    SIM_SPEEDUP = '5'
+    PY = '.venv/bin/python'
+  }
+  stages {
+    stage('Checkout SUT') {   // SUT = system under test
+      steps { dir('virtual-ecu') { git url: params.VECU_REPO, branch: 'main' } }
+    }
+    stage('Setup') {
+      steps { sh 'make venv' }
+    }
+    stage('Build') {
+      steps { sh 'make build sil-lib' }
+    }
+    stage('Static analysis') {
+      steps { sh 'make lab5' }
+    }
+    stage('Unit + back-to-back') {
+      steps { sh 'make lab1 lab2' }
+    }
+    stage('SIL scenarios') {
+      steps { sh 'make lab3' }
+    }
+    stage('Coverage + mutants') {
+      steps { sh 'make lab4' }
+    }
+    stage('Traceability') {
+      steps { sh 'make trace' }
+    }
+  }
+  post {
+    always {
+      junit allowEmptyResults: true, testResults: 'results/junit/*.xml'
+      recordIssues tools: [cppCheck(pattern: 'results/static/*.xml')]
+      recordCoverage tools: [[parser: 'COBERTURA', pattern: 'results/coverage/cobertura.xml']]
+      publishHTML target: [reportDir: 'results/coverage/html', reportFiles: 'index.html', reportName: 'Coverage (lcov)', allowMissing: true]
+      publishHTML target: [reportDir: 'results/trace', reportFiles: 'traceability.html', reportName: 'Traceability', allowMissing: true]
+      archiveArtifacts artifacts: 'results/**', allowEmptyArchive: true
+    }
+  }
+}

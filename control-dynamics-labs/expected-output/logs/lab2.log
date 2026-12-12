@@ -1,0 +1,52 @@
+
+Part A - the forces on the car
+------------------------------
+   80 km/h,   0 % grade: drag  195.6 N + tyres 176.6 N + hill    0.0 N =  372.1 N ->   8.3 kW, throttle  7.4 %
+   80 km/h,   6 % grade: drag  195.6 N + tyres 176.6 N + hill  881.3 N = 1253.1 N ->  27.8 kW, throttle 25.1 %
+  120 km/h,   0 % grade: drag  440.0 N + tyres 176.6 N + hill    0.0 N =  616.6 N ->  20.6 kW, throttle 12.3 %
+  air drag grows with speed squared and overtakes the tyres at 76 km/h
+[lab2] PASS  air drag at 80 km/h = 0.5*rho*CdA*v^2: 195.6 N (expected 195.6 +/- 0.1 N)
+[lab2] PASS  hill force on 6 % = m*g*sin(atan(0.06)): 881.3 N (expected 881.3 +/- 0.1 N)
+[lab2] PASS  drag equals rolling resistance at: 76.02 km/h (expected 76 +/- 0.2 km/h)
+  saved plot out/lab2_forces.png
+
+Part B - a full-throttle launch: Python vs C vs solve_ivp
+---------------------------------------------------------
+  Python model (Euler, dt = 10 ms): 0-100 km/h in 9.14 s
+  solve_ivp (RK45, variable step):  0-100 km/h in 9.14 s
+[lab2] PASS  Euler at 10 ms agrees with RK45 on the 0-100 time: 9.137 s (expected 9.137 +/- 0.05 s)
+  virtual-ecu C model:                0-100 km/h in 9.14 s; largest difference from Python 0.00e+00 km/h
+[lab2] PASS  Python model and virtual-ecu C model agree step by step: 0 km/h (limit < 1e-09 km/h)
+
+Part C - what the model is missing: a power limit
+-------------------------------------------------
+  virtual-ecu model: 5000 N at any speed -> top speed 397 km/h and 552 kW at the top. No sedan does that.
+  add 'force x speed <= 100 kW': top speed 219 km/h
+  0-100 km/h with the power limit: 9.59 s (was 9.14 s); speed after 240 s: 219.1 km/h
+[lab2] PASS  top speed without a power limit (5000 N = road load): 397.3 km/h (expected 397.4 +/- 1 km/h)
+[lab2] PASS  top speed with 100 kW: 219.1 km/h (expected 219.3 +/- 1 km/h)
+[lab2] PASS  the long run creeps up to the power-limited top speed: 0.000963 km/h (limit < 3 km/h)
+  saved plot out/lab2_launch.png
+
+Part D - calibrate the twin: a coast-down test
+----------------------------------------------
+  146 samples over 145 s from 120 to 15 km/h
+  fitted road load: F0 = 176.9 N, F2 = 0.3951 N/(m/s)^2
+  -> Crr = 0.0120 (true 0.012), CdA = 0.658 m^2 (true 0.660)
+[lab2] PASS  coast-down fit recovers rolling resistance Crr: 0.01202 (expected 0.012 +/- 0.00036)
+[lab2] PASS  coast-down fit recovers drag area CdA: 0.6585 m^2 (expected 0.66 +/- 0.02 m^2)
+  saved plot out/lab2_coastdown.png
+
+Part E - linearise around 80 km/h: the transfer function for Lab 3
+------------------------------------------------------------------
+  trim: 7.44 % throttle holds 80 km/h. Drag slope b = rho*CdA*v0 = 17.60 N per m/s
+  small changes:  speed(s)/throttle(s) = 10.23 / ((85.2s + 1)(0.3s + 1))  [km/h per %]
+  = gain 10.23 km/h per %, car time constant 85.2 s, engine lag 0.3 s
+[lab2] PASS  trim throttle at 80 km/h: 7.443 % (expected 7.44 +/- 0.01 %)
+[lab2] PASS  car time constant m/b: 85.23 s (expected 85.2 +/- 0.1 s)
+  + 1.0 % throttle for 60 s: real model + 5.11 km/h, linear model + 5.15 km/h (0.7 % off)
+[lab2] PASS  linear model is good for small changes: 0.7223 % (limit < 2 %)
+  +20.0 % throttle for 60 s: real model +90.20 km/h, linear model +103.01 km/h (14.2 % off)
+[lab2] PASS  linear model drifts for big changes: 14.2 % (limit > 10 %)
+  saved plot out/lab2_linear.png
+[lab2] 14 of 14 checks passed

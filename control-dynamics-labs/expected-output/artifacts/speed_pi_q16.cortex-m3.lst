@@ -1,0 +1,125 @@
+
+out/pil/speed_pi_q16.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.SpeedPiQ_init:
+
+00000000 <SpeedPiQ_init>:
+   0:	movs	r3, #0
+   2:	strd	r1, r3, [r0]
+   6:	bx	lr
+
+Disassembly of section .text.SpeedPiQ_step:
+
+00000000 <SpeedPiQ_step>:
+   0:	mov.w	ip, #32768	@ 0x8000
+   4:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   8:	subs	r3, r2, r3
+   a:	movs	r6, #0
+   c:	mov	r2, ip
+   e:	ldr	r4, [r1, #4]
+  10:	ldr	r5, [r0, #4]
+  12:	add	r4, r3
+  14:	smlal	r2, r6, r4, r5
+  18:	movs	r5, #0
+  1a:	ldr	r4, [r0, #0]
+  1c:	lsrs	r2, r2, #16
+  1e:	smlal	ip, r5, r4, r3
+  22:	ldr	r4, [r1, #0]
+  24:	orr.w	r2, r2, r6, lsl #16
+  28:	mov.w	ip, ip, lsr #16
+  2c:	orr.w	ip, ip, r5, lsl #16
+  30:	adds	r7, r2, r4
+  32:	mov.w	r2, r2, asr #31
+  36:	adc.w	fp, r2, r4, asr #31
+  3a:	adds.w	r2, ip, r7
+  3e:	mov	r9, r2
+  40:	ldr	r5, [r0, #12]
+  42:	sub	sp, #12
+  44:	adc.w	sl, fp, ip, asr #31
+  48:	ldr	r0, [r0, #8]
+  4a:	mov.w	r8, r5, asr #31
+  4e:	cmp	r5, r9
+  50:	mov.w	lr, ip, asr #31
+  54:	str.w	r9, [sp, #4]
+  58:	sbcs.w	r9, r8, sl
+  5c:	str.w	lr, [sp]
+  60:	mov	r2, r4
+  62:	mov.w	r6, r4, asr #31
+  66:	mov.w	lr, r0, asr #31
+  6a:	blt.n	118 <SpeedPiQ_step+0x118>
+  6c:	ldr.w	r9, [sp, #4]
+  70:	cmp	r9, r0
+  72:	sbcs.w	sl, sl, lr
+  76:	blt.n	a4 <SpeedPiQ_step+0xa4>
+  78:	cmp.w	r7, #2147483648	@ 0x80000000
+  7c:	sbcs.w	r2, fp, #4294967295	@ 0xffffffff
+  80:	blt.n	c6 <SpeedPiQ_step+0xc6>
+  82:	cmp.w	r7, #2147483648	@ 0x80000000
+  86:	sbcs.w	r2, fp, #0
+  8a:	blt.n	dc <SpeedPiQ_step+0xdc>
+  8c:	mvn.w	r2, #2147483648	@ 0x80000000
+  90:	movs	r6, #0
+  92:	mov	r4, r2
+  94:	cmp	r5, r2
+  96:	sbcs.w	r7, r8, r6
+  9a:	bge.n	f0 <SpeedPiQ_step+0xf0>
+  9c:	mov	r2, r5
+  9e:	mov	r6, r8
+  a0:	mov	r4, r5
+  a2:	b.n	f0 <SpeedPiQ_step+0xf0>
+  a4:	cmp	r3, #0
+  a6:	blt.n	e2 <SpeedPiQ_step+0xe2>
+  a8:	cmp.w	r7, #2147483648	@ 0x80000000
+  ac:	sbcs.w	r2, fp, #4294967295	@ 0xffffffff
+  b0:	blt.n	c6 <SpeedPiQ_step+0xc6>
+  b2:	cmp.w	r7, #2147483648	@ 0x80000000
+  b6:	sbcs.w	r2, fp, #0
+  ba:	blt.n	dc <SpeedPiQ_step+0xdc>
+  bc:	mvn.w	r2, #2147483648	@ 0x80000000
+  c0:	movs	r6, #0
+  c2:	mov	r4, r2
+  c4:	b.n	94 <SpeedPiQ_step+0x94>
+  c6:	cmp.w	lr, #4294967295	@ 0xffffffff
+  ca:	it	eq
+  cc:	cmpeq.w	r0, #2147483648	@ 0x80000000
+  d0:	mov	r2, r0
+  d2:	mov	r6, lr
+  d4:	bne.n	ee <SpeedPiQ_step+0xee>
+  d6:	mov.w	r4, #2147483648	@ 0x80000000
+  da:	b.n	f0 <SpeedPiQ_step+0xf0>
+  dc:	mov	r4, r7
+  de:	mov	r6, fp
+  e0:	mov	r2, r7
+  e2:	cmp	r2, r0
+  e4:	sbcs.w	r7, r6, lr
+  e8:	bge.n	94 <SpeedPiQ_step+0x94>
+  ea:	mov	r2, r0
+  ec:	mov	r6, lr
+  ee:	mov	r4, r0
+  f0:	strd	r4, r3, [r1]
+  f4:	ldr	r3, [sp, #0]
+  f6:	adds.w	ip, ip, r2
+  fa:	adc.w	r3, r3, r6
+  fe:	cmp	ip, r0
+ 100:	sbcs.w	lr, r3, lr
+ 104:	blt.n	112 <SpeedPiQ_step+0x112>
+ 106:	cmp	r5, ip
+ 108:	sbcs.w	r3, r8, r3
+ 10c:	ite	ge
+ 10e:	movge	r0, ip
+ 110:	movlt	r0, r5
+ 112:	add	sp, #12
+ 114:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+ 118:	cmp	r3, #0
+ 11a:	bgt.n	e2 <SpeedPiQ_step+0xe2>
+ 11c:	ldr.w	r9, [sp, #4]
+ 120:	cmp	r9, r0
+ 122:	sbcs.w	r9, sl, lr
+ 126:	bge.n	a8 <SpeedPiQ_step+0xa8>
+ 128:	cmp	r3, #0
+ 12a:	bne.n	e2 <SpeedPiQ_step+0xe2>
+ 12c:	cmp.w	r7, #2147483648	@ 0x80000000
+ 130:	sbcs.w	r2, fp, #4294967295	@ 0xffffffff
+ 134:	blt.n	ea <SpeedPiQ_step+0xea>
+ 136:	b.n	b2 <SpeedPiQ_step+0xb2>

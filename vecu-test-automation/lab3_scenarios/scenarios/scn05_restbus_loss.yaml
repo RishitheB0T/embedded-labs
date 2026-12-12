@@ -1,0 +1,12 @@
+id: SCN-05
+title: Body ECU goes silent while cruising
+requirements: [REQ-CC-008]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 5
+  - node: {stop: restbus}
+  # 500 ms timeout + up to 100 ms until the next CRUISE_STATUS + margin
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: "OFF", within: 0.7}
+  - wait: 2
+  - check: {signal: CRUISE_STATUS.CruiseState, equals: "OFF"}

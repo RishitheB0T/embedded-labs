@@ -1,0 +1,23 @@
+build debug                                               PASS
+tests debug                                               PASS
+build asan                                                PASS
+tests asan                                                PASS
+build tsan                                                PASS
+tests tsan                                                PASS
+build release                                             PASS
+tests release                                             PASS
+lab 4: C++ ECU drives the C car to 80 km/h                PASS
+labs 7+8: Java app -> VHAL -> ECU -> car                  PASS
+
+PASS  build debug
+PASS  tests debug
+PASS  build asan
+PASS  tests asan
+PASS  build tsan
+PASS  tests tsan
+PASS  build release
+PASS  tests release
+PASS  lab 4: C++ ECU drives the C car to 80 km/h
+PASS  labs 7+8: Java app -> VHAL -> ECU -> car
+debug preset: Total Tests: 93
+exit 0

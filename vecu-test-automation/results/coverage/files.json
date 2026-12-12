@@ -1,0 +1,818 @@
+{
+ "files": {
+  "common/can_bus.c": {
+   "unit": {
+    "lines": 108,
+    "lines_hit": 0,
+    "branches": 50,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 108,
+    "lines_hit": 0,
+    "branches": 50,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 108,
+    "lines_hit": 79,
+    "branches": 50,
+    "branches_hit": 20
+   },
+   "all": {
+    "lines": 108,
+    "lines_hit": 79,
+    "branches": 50,
+    "branches_hit": 20
+   }
+  },
+  "common/can_messages.h": {
+   "unit": {
+    "lines": 93,
+    "lines_hit": 0,
+    "branches": 46,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 93,
+    "lines_hit": 51,
+    "branches": 46,
+    "branches_hit": 21
+   },
+   "system": {
+    "lines": 93,
+    "lines_hit": 72,
+    "branches": 46,
+    "branches_hit": 22
+   },
+   "all": {
+    "lines": 93,
+    "lines_hit": 77,
+    "branches": 46,
+    "branches_hit": 27
+   }
+  },
+  "common/sim_clock.c": {
+   "unit": {
+    "lines": 23,
+    "lines_hit": 0,
+    "branches": 8,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 23,
+    "lines_hit": 0,
+    "branches": 8,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 23,
+    "lines_hit": 23,
+    "branches": 8,
+    "branches_hit": 5
+   },
+   "all": {
+    "lines": 23,
+    "lines_hit": 23,
+    "branches": 8,
+    "branches_hit": 5
+   }
+  },
+  "ecu/app/cruise_control.c": {
+   "unit": {
+    "lines": 57,
+    "lines_hit": 57,
+    "branches": 53,
+    "branches_hit": 51
+   },
+   "ctest": {
+    "lines": 57,
+    "lines_hit": 57,
+    "branches": 53,
+    "branches_hit": 47
+   },
+   "system": {
+    "lines": 57,
+    "lines_hit": 57,
+    "branches": 53,
+    "branches_hit": 49
+   },
+   "all": {
+    "lines": 57,
+    "lines_hit": 57,
+    "branches": 53,
+    "branches_hit": 51
+   }
+  },
+  "ecu/app/pid.c": {
+   "unit": {
+    "lines": 32,
+    "lines_hit": 32,
+    "branches": 20,
+    "branches_hit": 14
+   },
+   "ctest": {
+    "lines": 32,
+    "lines_hit": 32,
+    "branches": 20,
+    "branches_hit": 17
+   },
+   "system": {
+    "lines": 32,
+    "lines_hit": 32,
+    "branches": 20,
+    "branches_hit": 9
+   },
+   "all": {
+    "lines": 32,
+    "lines_hit": 32,
+    "branches": 20,
+    "branches_hit": 18
+   }
+  },
+  "ecu/bsw/com.c": {
+   "unit": {
+    "lines": 65,
+    "lines_hit": 0,
+    "branches": 34,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 65,
+    "lines_hit": 0,
+    "branches": 34,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 65,
+    "lines_hit": 64,
+    "branches": 34,
+    "branches_hit": 32
+   },
+   "all": {
+    "lines": 65,
+    "lines_hit": 64,
+    "branches": 34,
+    "branches_hit": 32
+   }
+  },
+  "ecu/ecu_main.c": {
+   "unit": {
+    "lines": 35,
+    "lines_hit": 0,
+    "branches": 10,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 35,
+    "lines_hit": 0,
+    "branches": 10,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 35,
+    "lines_hit": 35,
+    "branches": 10,
+    "branches_hit": 7
+   },
+   "all": {
+    "lines": 35,
+    "lines_hit": 35,
+    "branches": 10,
+    "branches_hit": 7
+   }
+  },
+  "ecu/os/scheduler.c": {
+   "unit": {
+    "lines": 27,
+    "lines_hit": 0,
+    "branches": 16,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 27,
+    "lines_hit": 0,
+    "branches": 16,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 27,
+    "lines_hit": 27,
+    "branches": 16,
+    "branches_hit": 13
+   },
+   "all": {
+    "lines": 27,
+    "lines_hit": 27,
+    "branches": 16,
+    "branches_hit": 13
+   }
+  },
+  "plant/plant_main.c": {
+   "unit": {
+    "lines": 72,
+    "lines_hit": 0,
+    "branches": 40,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 72,
+    "lines_hit": 0,
+    "branches": 40,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 72,
+    "lines_hit": 64,
+    "branches": 40,
+    "branches_hit": 27
+   },
+   "all": {
+    "lines": 72,
+    "lines_hit": 64,
+    "branches": 40,
+    "branches_hit": 27
+   }
+  },
+  "plant/vehicle_model.c": {
+   "unit": {
+    "lines": 35,
+    "lines_hit": 33,
+    "branches": 10,
+    "branches_hit": 5
+   },
+   "ctest": {
+    "lines": 35,
+    "lines_hit": 35,
+    "branches": 10,
+    "branches_hit": 8
+   },
+   "system": {
+    "lines": 35,
+    "lines_hit": 33,
+    "branches": 10,
+    "branches_hit": 7
+   },
+   "all": {
+    "lines": 35,
+    "lines_hit": 35,
+    "branches": 10,
+    "branches_hit": 8
+   }
+  },
+  "plant/vehicle_model.h": {
+   "unit": {
+    "lines": 1,
+    "lines_hit": 0,
+    "branches": 0,
+    "branches_hit": 0
+   },
+   "ctest": {
+    "lines": 1,
+    "lines_hit": 1,
+    "branches": 0,
+    "branches_hit": 0
+   },
+   "system": {
+    "lines": 1,
+    "lines_hit": 1,
+    "branches": 0,
+    "branches_hit": 0
+   },
+   "all": {
+    "lines": 1,
+    "lines_hit": 1,
+    "branches": 0,
+    "branches_hit": 0
+   }
+  }
+ },
+ "cruise_lines": {
+  "24": {
+   "levels": {
+    "unit": 30487,
+    "ctest": 37024,
+    "system": 39405
+   },
+   "branches": [
+    27,
+    106889,
+    85,
+    106804
+   ]
+  },
+  "26": {
+   "levels": {
+    "unit": 38,
+    "ctest": 12,
+    "system": 13
+   },
+   "branches": []
+  },
+  "27": {
+   "levels": {
+    "unit": 38,
+    "ctest": 12,
+    "system": 13
+   },
+   "branches": []
+  },
+  "28": {
+   "levels": {
+    "unit": 38,
+    "ctest": 12,
+    "system": 13
+   },
+   "branches": []
+  },
+  "29": {
+   "levels": {
+    "unit": 38,
+    "ctest": 12,
+    "system": 13
+   },
+   "branches": []
+  },
+  "30": {
+   "levels": {
+    "unit": 38,
+    "ctest": 12,
+    "system": 13
+   },
+   "branches": []
+  },
+  "33": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "34": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "35": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": [
+    99,
+    53986
+   ]
+  },
+  "39": {
+   "levels": {
+    "unit": 15399,
+    "ctest": 18515,
+    "system": 20072
+   },
+   "branches": [
+    53924,
+    62,
+    5,
+    53919
+   ]
+  },
+  "40": {
+   "levels": {
+    "unit": 3,
+    "ctest": 1,
+    "system": 1
+   },
+   "branches": []
+  },
+  "41": {
+   "levels": {
+    "unit": 15399,
+    "ctest": 18515,
+    "system": 20072
+   },
+   "branches": []
+  },
+  "42": {
+   "levels": {
+    "unit": 15399,
+    "ctest": 18515,
+    "system": 20072
+   },
+   "branches": []
+  },
+  "44": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "47": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "48": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "49": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": [
+    110,
+    53975
+   ]
+  },
+  "51": {
+   "levels": {
+    "unit": 15399,
+    "ctest": 18515,
+    "system": 20061
+   },
+   "branches": [
+    53665,
+    310,
+    53610,
+    55
+   ]
+  },
+  "52": {
+   "levels": {
+    "unit": 30852,
+    "ctest": 37032,
+    "system": 40176
+   },
+   "branches": [
+    53975,
+    110,
+    53338,
+    272,
+    53287,
+    51,
+    53024,
+    263,
+    52939,
+    85
+   ]
+  },
+  "53": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "56": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": [
+    1154,
+    52796,
+    135
+   ]
+  },
+  "57": {
+   "levels": {
+    "unit": 436,
+    "ctest": 15,
+    "system": 703
+   },
+   "branches": []
+  },
+  "58": {
+   "levels": {
+    "unit": 436,
+    "ctest": 15,
+    "system": 703
+   },
+   "branches": [
+    0,
+    1154
+   ]
+  },
+  "59": {
+   "levels": {
+    "unit": 436,
+    "ctest": 15,
+    "system": 703
+   },
+   "branches": [
+    60,
+    1094
+   ]
+  },
+  "60": {
+   "levels": {
+    "unit": 34,
+    "ctest": 11,
+    "system": 15
+   },
+   "branches": []
+  },
+  "61": {
+   "levels": {
+    "unit": 34,
+    "ctest": 11,
+    "system": 15
+   },
+   "branches": []
+  },
+  "62": {
+   "levels": {
+    "unit": 34,
+    "ctest": 11,
+    "system": 15
+   },
+   "branches": []
+  },
+  "64": {
+   "levels": {
+    "unit": 436,
+    "ctest": 15,
+    "system": 703
+   },
+   "branches": []
+  },
+  "65": {
+   "levels": {
+    "unit": 15014,
+    "ctest": 18500,
+    "system": 19282
+   },
+   "branches": []
+  },
+  "66": {
+   "levels": {
+    "unit": 15014,
+    "ctest": 18500,
+    "system": 19282
+   },
+   "branches": [
+    13,
+    52783
+   ]
+  },
+  "67": {
+   "levels": {
+    "unit": 15008,
+    "ctest": 18497,
+    "system": 19278
+   },
+   "branches": [
+    5,
+    52778
+   ]
+  },
+  "68": {
+   "levels": {
+    "unit": 15005,
+    "ctest": 18496,
+    "system": 19277
+   },
+   "branches": [
+    7,
+    52771
+   ]
+  },
+  "69": {
+   "levels": {
+    "unit": 15014,
+    "ctest": 18500,
+    "system": 19282
+   },
+   "branches": []
+  },
+  "70": {
+   "levels": {
+    "unit": 3,
+    "ctest": 2,
+    "system": 130
+   },
+   "branches": []
+  },
+  "72": {
+   "levels": {
+    "unit": 3,
+    "ctest": 2,
+    "system": 130
+   },
+   "branches": []
+  },
+  "74": {
+   "levels": {
+    "unit": 3,
+    "ctest": 2,
+    "system": 130
+   },
+   "branches": [
+    5,
+    130,
+    4,
+    1,
+    4,
+    0
+   ]
+  },
+  "75": {
+   "levels": {
+    "unit": 1,
+    "ctest": 1,
+    "system": 2
+   },
+   "branches": []
+  },
+  "76": {
+   "levels": {
+    "unit": 1,
+    "ctest": 1,
+    "system": 2
+   },
+   "branches": []
+  },
+  "78": {
+   "levels": {
+    "unit": 3,
+    "ctest": 2,
+    "system": 130
+   },
+   "branches": []
+  },
+  "82": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "83": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "84": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": [
+    52831,
+    1254
+   ]
+  },
+  "86": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": []
+  },
+  "87": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": []
+  },
+  "88": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": [
+    11774,
+    41057
+   ]
+  },
+  "89": {
+   "levels": {
+    "unit": 14005,
+    "ctest": 17666,
+    "system": 9386
+   },
+   "branches": []
+  },
+  "96": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": []
+  },
+  "97": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": []
+  },
+  "99": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": []
+  },
+  "100": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": []
+  },
+  "101": {
+   "levels": {
+    "unit": 15034,
+    "ctest": 18507,
+    "system": 19290
+   },
+   "branches": [
+    46145,
+    6686
+   ]
+  },
+  "102": {
+   "levels": {
+    "unit": 896,
+    "ctest": 4890,
+    "system": 900
+   },
+   "branches": []
+  },
+  "105": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "106": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "107": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  },
+  "108": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": [
+    144,
+    53941
+   ]
+  },
+  "109": {
+   "levels": {
+    "unit": 15453,
+    "ctest": 18517,
+    "system": 20115
+   },
+   "branches": []
+  }
+ }
+}

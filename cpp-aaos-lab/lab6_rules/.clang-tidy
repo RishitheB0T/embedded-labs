@@ -1,0 +1,26 @@
+# .clang-tidy - the checks this lab turns on. Each one approximates an
+# automotive rule; check_rules.py prints which rule. clang-tidy is free and
+# good for learning, but it is not a certified MISRA or AUTOSAR checker:
+# projects that must prove compliance use tools such as Polyspace, Helix QAC
+# or Parasoft C/C++test.
+Checks: >
+  -*,
+  bugprone-switch-missing-default-case,
+  cppcoreguidelines-avoid-goto,
+  cppcoreguidelines-avoid-magic-numbers,
+  cppcoreguidelines-explicit-virtual-functions,
+  cppcoreguidelines-narrowing-conversions,
+  cppcoreguidelines-no-malloc,
+  cppcoreguidelines-owning-memory,
+  cppcoreguidelines-pro-type-cstyle-cast,
+  cppcoreguidelines-special-member-functions,
+  google-explicit-constructor,
+  google-runtime-int,
+  readability-braces-around-statements
+CheckOptions:
+  - key: cppcoreguidelines-narrowing-conversions.WarnOnFloatingPointNarrowingConversion
+    value: true
+  - key: cppcoreguidelines-avoid-magic-numbers.IgnoredIntegerValues
+    value: '0;1'
+WarningsAsErrors: ''
+HeaderFilterRegex: 'lab6_rules/.*'

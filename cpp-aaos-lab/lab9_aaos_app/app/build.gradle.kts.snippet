@@ -1,0 +1,8 @@
+// Add ONE line inside the android { } block of app/build.gradle.kts.
+// Everything else Android Studio generated stays as it is.
+
+android {
+    // ... namespace, compileSdk, defaultConfig and so on, as generated ...
+
+    useLibrary("android.car")  // NEW: lets your code use android.car.* (Car, CarPropertyManager, VehiclePropertyIds)
+}

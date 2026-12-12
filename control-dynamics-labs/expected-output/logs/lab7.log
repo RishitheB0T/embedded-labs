@@ -1,0 +1,69 @@
+
+Part A - build the FMUs: compile, add the label, zip
+----------------------------------------------------
+  out/VehiclePlant.fmu: 6.1 KB
+  out/SpeedPI.fmu: 5.4 KB
+
+Part B - look inside
+--------------------
+  modelDescription.xml                  2809 bytes
+  binaries/linux64/SpeedPI.so          17216 bytes
+  VehiclePlant (FMI 2.0, co-simulation):
+    vr 0: throttle_pct         input     continuous start=0 [%]
+    vr 1: brake_pct            input     continuous start=0 [%]
+    vr 2: grade_pct            input     continuous start=0 [%]
+    vr 3: speed_kph            output    continuous start=None [km/h]
+    vr 4: accel_mps2           output    continuous start=None [m/s2]
+    vr 5: distance_m           output    continuous start=None [m]
+    vr 6: mass_kg              parameter fixed      start=1500 [kg]
+    vr 7: max_drive_force_n    parameter fixed      start=5000 [N]
+[lab7] PASS  FMPy validates VehiclePlant.fmu: no problems
+  SpeedPI (FMI 2.0, co-simulation):
+    vr 0: set_speed_kph        input     continuous start=0 [km/h]
+    vr 1: speed_kph            input     continuous start=0 [km/h]
+    vr 2: effort_pct           output    discrete   start=None [%]
+    vr 3: throttle_pct         output    discrete   start=None [%]
+    vr 4: brake_pct            output    discrete   start=None [%]
+    vr 5: kp                   parameter tunable    start=8.2355556
+    vr 6: ki                   parameter tunable    start=2.0833333
+    vr 7: initial_effort_pct   parameter fixed      start=0 [%]
+[lab7] PASS  FMPy validates SpeedPI.fmu: no problems
+[lab7] PASS  the label's Kp start value matches the generated code inside: 8.236 (expected 8.236 +/- 1e-05)
+
+Part C - one FMU alone: simulate_fmu with a throttle input table
+----------------------------------------------------------------
+  60 % throttle from t = 1 s: 119.77 km/h after 20 s; largest difference from the Python car 3.33e-12 km/h
+[lab7] PASS  plant FMU behaves exactly like the Python model: 3.325e-12 km/h (limit < 1e-06 km/h)
+
+Part D - co-simulation: SpeedPI.fmu drives VehiclePlant.fmu
+-----------------------------------------------------------
+  10 ms Gauss-Seidel co-simulation, 90 s: 80.00 km/h before the hill, dips 1.80 km/h on it, 100.00 km/h at the end
+  largest difference from the Python model (MIL): 1.57e-06 km/h
+[lab7] PASS  co-simulation matches MIL: 1.565e-06 km/h (limit < 0.01 km/h)
+[lab7] PASS  holds 80 km/h before the hill: 0.0006926 km/h (limit < 0.1 km/h)
+[lab7] PASS  dip on the 6 % hill: 1.797 km/h (limit < 3 km/h)
+[lab7] PASS  reaches the new set speed of 100 km/h: 0.0001295 km/h (limit < 0.2 km/h)
+
+Part E - communication step size and ordering
+---------------------------------------------
+  Between exchanges each FMU only sees the last value it was given, so a long step
+  acts like a delay in the loop. Jacobi adds one more step of delay than Gauss-Seidel.
+  gauss-seidel h = 0.01 s: largest error   0.00 km/h, swing in the last 15 s  0.03 km/h
+  gauss-seidel h = 0.10 s: largest error   0.23 km/h, swing in the last 15 s  0.03 km/h
+  gauss-seidel h = 0.50 s: largest error   1.40 km/h, swing in the last 15 s  0.01 km/h
+  gauss-seidel h = 1.00 s: largest error   2.32 km/h, swing in the last 15 s  0.03 km/h
+  jacobi       h = 0.01 s: largest error   0.12 km/h, swing in the last 15 s  0.03 km/h
+  jacobi       h = 0.10 s: largest error   1.15 km/h, swing in the last 15 s  0.02 km/h
+  jacobi       h = 0.50 s: largest error   5.77 km/h, swing in the last 15 s  0.60 km/h
+  jacobi       h = 1.00 s: largest error  19.68 km/h, swing in the last 15 s 27.87 km/h
+[lab7] PASS  Gauss-Seidel at 0.1 s stays within 0.5 km/h of MIL: 0.2299 km/h (limit < 0.5 km/h)
+[lab7] PASS  Jacobi needs a smaller step than Gauss-Seidel (error at 0.5 s): 5.766 (limit > 1.403)
+[lab7] PASS  Jacobi at 1 s never settles: a co-simulation-made oscillation: 27.87 km/h (limit > 5 km/h)
+  saved plot out/lab7_cosim.png
+
+Part F - calibrate without recompiling: set the FMU's Kp parameter
+------------------------------------------------------------------
+  kp =  4.0: dips 2.67 km/h on the hill, overshoots 100 km/h by 7.62 km/h
+  kp = 16.0: dips 1.18 km/h on the hill, overshoots 100 km/h by 0.78 km/h
+[lab7] PASS  a stiffer Kp cuts the hill dip (same .fmu file, new parameter): 1.179 (limit < 1.797)
+[lab7] 12 of 12 checks passed

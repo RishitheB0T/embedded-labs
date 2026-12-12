@@ -1,0 +1,63 @@
+{
+ "label": "before",
+ "suites": [
+  "lab2_requirements"
+ ],
+ "score_pct": 50.0,
+ "mutants": [
+  {
+   "mutant": "ramp",
+   "file": "cruise_control.h",
+   "meaning": "someone retuned the ramp in C but not in the model",
+   "killed": false,
+   "killed_by": [],
+   "compiler_warnings": 0
+  },
+  {
+   "mutant": "no-latch",
+   "file": "cruise_control.c",
+   "meaning": "brake cancel no longer blocks re-engaging",
+   "killed": true,
+   "killed_by": [
+    "test_no_reengage_until_switch_off_and_on"
+   ],
+   "compiler_warnings": 0
+  },
+  {
+   "mutant": "jump-ge",
+   "file": "cruise_control.c",
+   "meaning": "plausibility limit: > became >= (off by one at the boundary)",
+   "killed": true,
+   "killed_by": [
+    "test_speed_jump_boundary[53.0-False]"
+   ],
+   "compiler_warnings": 0
+  },
+  {
+   "mutant": "gear",
+   "file": "cruise_control.c",
+   "meaning": "engages in any gear except P",
+   "killed": true,
+   "killed_by": [
+    "test_never_engages_with_one_condition_missing[gear N]"
+   ],
+   "compiler_warnings": 0
+  },
+  {
+   "mutant": "no-reset",
+   "file": "cruise_control.c",
+   "meaning": "controller memory is not cleared when cruise engages",
+   "killed": false,
+   "killed_by": [],
+   "compiler_warnings": 0
+  },
+  {
+   "mutant": "no-antiwindup",
+   "file": "pid.c",
+   "meaning": "integral keeps growing while the output is saturated",
+   "killed": false,
+   "killed_by": [],
+   "compiler_warnings": 2
+  }
+ ]
+}

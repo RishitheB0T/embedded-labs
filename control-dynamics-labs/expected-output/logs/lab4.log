@@ -1,0 +1,49 @@
+
+Part A - the car's numbers
+--------------------------
+  wheelbase 2.8 m, 57 % of the weight on the front axle
+  understeer gradient K_us = 0.00429 rad per m/s^2 = 2.41 deg per g (road cars: about 1 to 4)
+  characteristic speed sqrt(L/K_us) = 92 km/h: where the car turns most eagerly
+[lab4] PASS  understeer gradient: 2.409 deg/g (expected 2.41 +/- 0.01 deg/g)
+[lab4] PASS  characteristic speed: 92.02 km/h (expected 92 +/- 0.5 km/h)
+
+Part B - step steer at 80 km/h: 2 deg at the road wheels (about 30 deg at the steering wheel)
+---------------------------------------------------------------------------------------------
+  yaw rate settles at 9.04 deg/s (formula v d/(L + K_us v^2) = 9.04), 63 % reached 113 ms after the steer
+  peak 9.63 deg/s (6.5 % overshoot); sideways acceleration 3.51 m/s^2 = 0.36 g
+[lab4] PASS  steady yaw rate matches the formula: 0.1578 rad/s (expected 0.1578 +/- 0.00079 rad/s)
+[lab4] PASS  sideways acceleration = speed x yaw rate: 3.506 m/s^2 (expected 3.506 +/- 0.001 m/s^2)
+[lab4] PASS  stays in the tyres' linear range (below 0.4 g): 0.3574 g (limit < 0.4 g)
+  saved plot out/lab4_step_steer.png
+
+Part C - three cars: understeer, neutral, oversteer (the rear tyres grip less and less)
+---------------------------------------------------------------------------------------
+  understeer: rear stiffness   100 kN/rad, K_us = +2.41 deg/g, characteristic speed 92 km/h
+  neutral   : rear stiffness    60 kN/rad, K_us = +0.00 deg/g
+  oversteer : rear stiffness    50 kN/rad, K_us = -1.20 deg/g, CRITICAL speed 130 km/h
+  oversteer car: an eigenvalue of A crosses zero at 130.1 km/h (formula sqrt(L/-K_us) = 130.1 km/h). Faster than that it spins without any steering input.
+[lab4] PASS  oversteer car's eigenvalue crosses zero at the critical speed: 130.1 km/h (expected 130.1 +/- 0.2 km/h)
+  understeer car at  40 km/h: eigenvalues [-11.16+3.78j -11.16-3.78j], yaw damping zeta = 0.95
+  understeer car at  80 km/h: eigenvalues [-5.58+4.49j -5.58-4.49j], yaw damping zeta = 0.78
+  understeer car at 120 km/h: eigenvalues [-3.72+4.61j -3.72-4.61j], yaw damping zeta = 0.63
+  understeer car at 160 km/h: eigenvalues [-2.79+4.65j -2.79-4.65j], yaw damping zeta = 0.51
+[lab4] PASS  yaw damping falls as speed rises: 0.5148 (limit < 0.9)
+  saved plot out/lab4_yaw_gain.png
+
+Part D - kinematic vs dynamic bicycle, 1 deg of steer held
+----------------------------------------------------------
+   10 km/h: dynamic model turns on a   162 m circle; the kinematic model (no tyre slip, R = L/tan d) says 160 m
+[lab4] PASS  at 10 km/h both models agree within 2 %: 1.191 % (limit < 2 %)
+  100 km/h: dynamic model turns on a   350 m circle; the kinematic model (no tyre slip, R = L/tan d) says 160 m
+[lab4] PASS  at 100 km/h the understeering car runs much wider: 2.181 (limit > 1.5)
+[lab4] PASS  dynamic radius = (L + K_us v^2)/d: 349.9 m (expected 349.9 +/- 3.5 m)
+
+Part E - a lane change at 80 km/h with a look-ahead steering controller
+-----------------------------------------------------------------------
+  ends 3.497 m to the side (target 3.5 m), at most +0.077 m past the lane centre
+  largest sideways acceleration 0.84 m/s^2, largest road-wheel angle 0.49 deg
+[lab4] PASS  lane change ends on the new lane centre: 0.003021 m (limit < 0.05 m)
+[lab4] PASS  no wobble past the lane centre: 0.07669 m (limit < 0.2 m)
+[lab4] PASS  comfortable: sideways acceleration below 4 m/s^2: 0.8367 m/s^2 (limit < 4 m/s^2)
+  saved plot out/lab4_paths.png
+[lab4] 13 of 13 checks passed

@@ -1,0 +1,76 @@
+
+Part A - P alone leaves a gap; I closes it
+------------------------------------------
+  P only (Kp = 8.23): settles 0.89 km/h low on the flat and 3.01 km/h low on the hill.
+  Why: P only pushes when there is an error. Holding 80 km/h needs 7.4 % throttle,
+  so it needs an error of 7.4 / 8.23 = 0.90 km/h to make it.
+  PI (Ki = 2.08): dips 1.80 km/h when the hill starts, then back to 80.00 km/h before the hill ends.
+[lab3] PASS  P-only gap on the flat = trim throttle / Kp: 0.8938 km/h (expected 0.9043 +/- 0.05 km/h)
+[lab3] PASS  P-only gap on the 6 % hill = hill throttle / Kp: 3.01 km/h (expected 3.045 +/- 0.15 km/h)
+[lab3] PASS  PI is back on 80 km/h before the hill ends: 0.0004525 km/h (limit < 0.05 km/h)
+[lab3] PASS  PI dip on the 6 % hill: 1.797 km/h (limit < 3 km/h)
+  saved plot out/lab3_p_vs_pi.png
+
+Part B - tuning by pole placement
+---------------------------------
+  target poles: zeta = 1.0, wn = 0.5 rad/s (both at s = -0.5, settles in about 4/(zeta*wn) = 8 s)
+  Kp = (2 zeta wn T - 1)/K = 8.24 % per km/h     Ki = wn^2 T / K = 2.08 % per km/h per s
+  check: closed-loop poles without the engine lag = [-0.5 -0.5]
+[lab3] PASS  pole placement puts the poles at -wn: -0.5 rad/s (expected -0.5 +/- 0.001 rad/s)
+[lab3] PASS  designed Kp: 8.236 (expected 8.23 +/- 0.01)
+[lab3] PASS  designed Ki: 2.083 (expected 2.08 +/- 0.01)
+  with the 0.3 s engine lag the poles move a little: [-1.485+0.116j -1.485-0.116j -0.376+0.j   ]
+  +10 km/h step: overshoot 18.0 % on the linear model, 18.0 % on the full car.
+  The poles have no overshoot (zeta = 1), but the PI adds a zero at s = -Ki/Kp = -0.25:
+  a kick on the way up.
+[lab3] PASS  linear model predicts the full car's step overshoot: 17.97 % (expected 18.03 +/- 2 %)
+  The fix virtual-ecu uses: ramp the target instead of jumping it, and add feedforward,
+  the throttle the planned acceleration needs (30 % per m/s^2), so the PI only corrects.
+  ramp 6 km/h per s + feedforward: overshoot 13.0 %
+  ramp 2 km/h per s + feedforward: overshoot 4.3 %
+[lab3] PASS  a 2 km/h/s ramp with feedforward cuts the overshoot below 5 %: 4.324 % (limit < 5 %)
+  virtual-ecu's hand-tuned Kp = 8, Ki = 1.6 put the poles at wn = 0.44 rad/s, zeta = 1.11:
+  almost the same design, found by trial in the SIL test.
+[lab3] PASS  virtual-ecu gains correspond to wn: 0.4382 rad/s (expected 0.44 +/- 0.01 rad/s)
+
+Part C - stability margins and delay
+------------------------------------
+  loop with 0.10 s of delay: crosses 0 dB at wc = 0.98 rad/s, phase margin 54.2 deg,
+  gain margin 9.8x (19.8 dB) at 5.22 rad/s
+  extra delay it can take = phase margin / wc = 0.946 rad / 0.98 rad/s = 0.97 s
+[lab3] PASS  phase margin above the usual 45 deg target: 54.22 deg (limit > 45 deg)
+[lab3] PASS  gain margin above the usual 6 dB target: 19.83 dB (limit > 6 dB)
+  extra delay 0.77 s (0.8 x margin): wobble 0.66 early, 0.01 late
+[lab3] PASS  80 % of the delay margin: still stable
+  extra delay 1.16 s (1.2 x margin): wobble 4.43 early, 91.74 late
+[lab3] PASS  120 % of the delay margin: unstable
+  saved plot out/lab3_bode.png
+  saved plot out/lab3_delay.png
+
+Part D - integrator windup: set speed jumps from 30 to 100 km/h
+---------------------------------------------------------------
+  anti-windup = none       : peak  139.4 km/h, overshoot  39.4 km/h
+  anti-windup = clamp      : peak  109.2 km/h, overshoot   9.2 km/h
+  anti-windup = conditional: peak  101.1 km/h, overshoot   1.1 km/h
+[lab3] PASS  windup: no protection overshoots most
+[lab3] PASS  conditional integration (virtual-ecu) keeps the overshoot small: 1.137 km/h (limit < 2 km/h)
+  saved plot out/lab3_windup.png
+
+Part E - the D term and a noisy speed sensor (0.3 km/h of jitter)
+-----------------------------------------------------------------
+  Kd = 0          : throttle jitter  2.49 %, speed wobble 0.025 km/h
+  Kd = 2, filtered: throttle jitter  7.32 %, speed wobble 0.026 km/h
+  Kd = 2, raw     : throttle jitter 50.33 %, speed wobble 0.173 km/h
+[lab3] PASS  raw D turns sensor noise into throttle noise (x5 or more): 20.19 (limit > 5)
+[lab3] PASS  the D filter removes most of it: 7.317 (limit < 25.17)
+  saved plot out/lab3_noise.png
+
+Part F - the Ziegler-Nichols recipe (1942), for comparison
+----------------------------------------------------------
+  with 0.1 s delay: ultimate gain Ku = 88.0, period Tu = 1.15 s
+  ZN PI rules: Kp = 0.45 Ku = 39.6, Ti = Tu/1.2 -> Ki = 41.5
+  step overshoot: Ziegler-Nichols 100 %, pole placement 21 %
+  ZN asks for 40 % throttle per km/h of error: far too nervous for a car. It is a
+  starting point for factory loops, not a final tuning.
+[lab3] PASS  Ziegler-Nichols is much more aggressive than the pole-placement design: 100.1 % (limit > 42.82 %)
+[lab3] 19 of 19 checks passed

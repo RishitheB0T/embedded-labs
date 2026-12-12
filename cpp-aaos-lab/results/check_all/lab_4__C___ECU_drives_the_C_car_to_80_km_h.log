@@ -1,0 +1,14 @@
+sent: cruise
+--- C++ ECU log (first and last lines) ---
+[ecu++] C++ cruise ECU running on vcan0 (udp-multicast), speed-up x10.0
+[ecu++] t=  0.00s cruise state -> OFF (faults=0x00)
+[ecu++] t=   0.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+...
+[ecu++] t=  69.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  70.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] stopped. rx=8405 tx=7706 e2e_errors=0 tx_errors=0
+[os++] task report (deadline misses: 1)
+[os++]   Task_10ms      period   10 ms  runs    7005  WCET  1562.2 us
+[os++]   Task_100ms     period  100 ms  runs     701  WCET    54.1 us
+--- plant: final speed 80.00 km/h after 60 simulated seconds ---
+PASS: the C++ ECU holds the C car at 80 km/h

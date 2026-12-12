@@ -1,0 +1,233 @@
+{
+ "normal": {
+  "r_imu": [
+   -0.0001304678729760076,
+   0.039304942041434886
+  ],
+  "r_phys": [
+   0.0028529185949980676,
+   0.04239344608281891
+  ]
+ },
+ "detectors": {
+  "ECU self-check": {
+   "faults": {
+    "brake_drag": {
+     "caught": "0/6",
+     "median_delay_s": null
+    },
+    "drift": {
+     "caught": "1/1",
+     "median_delay_s": 55.9
+    },
+    "noisy": {
+     "caught": "0/3",
+     "median_delay_s": null
+    },
+    "spikes": {
+     "caught": "2/2",
+     "median_delay_s": 0.6
+    },
+    "stuck": {
+     "caught": "6/7",
+     "median_delay_s": 39.1
+    }
+   },
+   "false_alarms_per_hour": 0.0,
+   "false_alarms": 0
+  },
+  "stats": {
+   "faults": {
+    "brake_drag": {
+     "caught": "6/6",
+     "median_delay_s": 0.9
+    },
+    "drift": {
+     "caught": "1/1",
+     "median_delay_s": 31.4
+    },
+    "noisy": {
+     "caught": "3/3",
+     "median_delay_s": 0.9
+    },
+    "spikes": {
+     "caught": "2/2",
+     "median_delay_s": 0.9
+    },
+    "stuck": {
+     "caught": "7/7",
+     "median_delay_s": 8.1
+    }
+   },
+   "false_alarms_per_hour": 0.0,
+   "false_alarms": 0
+  },
+  "iforest": {
+   "faults": {
+    "brake_drag": {
+     "caught": "2/6",
+     "median_delay_s": 42.4
+    },
+    "drift": {
+     "caught": "1/1",
+     "median_delay_s": 1.7
+    },
+    "noisy": {
+     "caught": "3/3",
+     "median_delay_s": 1.9
+    },
+    "spikes": {
+     "caught": "0/2",
+     "median_delay_s": null
+    },
+    "stuck": {
+     "caught": "7/7",
+     "median_delay_s": 2.5
+    }
+   },
+   "false_alarms_per_hour": 0.0,
+   "false_alarms": 0
+  },
+  "autoencoder": {
+   "faults": {
+    "brake_drag": {
+     "caught": "6/6",
+     "median_delay_s": 2.2
+    },
+    "drift": {
+     "caught": "1/1",
+     "median_delay_s": 2.7
+    },
+    "noisy": {
+     "caught": "3/3",
+     "median_delay_s": 1.4
+    },
+    "spikes": {
+     "caught": "2/2",
+     "median_delay_s": 2.3
+    },
+    "stuck": {
+     "caught": "7/7",
+     "median_delay_s": 2.5
+    }
+   },
+   "false_alarms_per_hour": 0.0,
+   "false_alarms": 0
+  }
+ },
+ "per_car_false_alarms_per_hour": {
+  "ECU self-check": {
+   "car-01": 0.0,
+   "car-02": 0.0,
+   "car-03": 0.0,
+   "car-04": 0.0
+  },
+  "stats": {
+   "car-01": 0.0,
+   "car-02": 0.0,
+   "car-03": 0.0,
+   "car-04": 0.0
+  },
+  "iforest": {
+   "car-01": 0.0,
+   "car-02": 0.0,
+   "car-03": 0.0,
+   "car-04": 0.0
+  },
+  "autoencoder": {
+   "car-01": 0.0,
+   "car-02": 0.0,
+   "car-03": 0.0,
+   "car-04": 0.0
+  }
+ },
+ "test_healthy_hours": 1.69,
+ "test_fault_episodes": 19,
+ "namer_accuracy_on_faulty_windows": 0.974,
+ "experiment_wrong_mass_van_stats": {
+  "right_mass_2100kg": {
+   "false_alarms": 0,
+   "healthy_hours": 0.4,
+   "per_hour": 0.0
+  },
+  "wrong_mass_1500kg": {
+   "false_alarms": 23,
+   "healthy_hours": 0.4,
+   "per_hour": 57.43
+  }
+ },
+ "experiment_threshold_and_persistence_autoencoder": [
+  {
+   "percentile": 99.0,
+   "windows_in_a_row": 1,
+   "caught": "19/19",
+   "false_alarms_per_hour": 1.18
+  },
+  {
+   "percentile": 99.0,
+   "windows_in_a_row": 2,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.59
+  },
+  {
+   "percentile": 99.0,
+   "windows_in_a_row": 3,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.5,
+   "windows_in_a_row": 1,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.5,
+   "windows_in_a_row": 2,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.5,
+   "windows_in_a_row": 3,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.9,
+   "windows_in_a_row": 1,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.9,
+   "windows_in_a_row": 2,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.9,
+   "windows_in_a_row": 3,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.99,
+   "windows_in_a_row": 1,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.99,
+   "windows_in_a_row": 2,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  },
+  {
+   "percentile": 99.99,
+   "windows_in_a_row": 3,
+   "caught": "19/19",
+   "false_alarms_per_hour": 0.0
+  }
+ ]
+}

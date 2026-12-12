@@ -1,0 +1,45 @@
+
+Lab 1 - transfer functions, poles, feedback, stability
+[octave] PASS  engine lag pole = -1/tau: -3.3333 (expected -3.3333 +/- 1e-06 1/s)
+[octave] PASS  step response after one time constant: 0.63212 (expected 0.6321 +/- 0.001)
+[octave] PASS  step response after three time constants: 0.95021 (expected 0.9502 +/- 0.001)
+  Kp =  20: wn = 2.83 rad/s, zeta = 0.59, overshoot 10.1 % (formula 10.1 %)
+[octave] PASS  Kp = 20 overshoot matches the formula: 10.114 (expected 10.114 +/- 0.3 %)
+  Kp = 100: wn = 6.32 rad/s, zeta = 0.26, overshoot 42.4 % (formula 42.4 %)
+[octave] PASS  Kp = 100 overshoot matches the formula: 42.392 (expected 42.392 +/- 0.3 %)
+[octave] PASS  suspension static sag: 49.05 (expected 49.05 +/- 0.01 mm)
+[octave] PASS  suspension overshoot at zeta 0.3: 37.233 (expected 37.23 +/- 0.2 %)
+[octave] PASS  suspension peak time: 0.451 (expected 0.451 +/- 0.002 s)
+  with the sensor filter: gain margin 111.1 at 5.77 rad/s -> the loop goes unstable past Kp = 111.1
+[octave] PASS  critical gain = gain margin (Routh-Hurwitz says 111.1): 111.11 (expected 111.1 +/- 0.1)
+[octave] PASS  it would oscillate at: 5.7735 (expected 5.774 +/- 0.01 rad/s)
+[octave] PASS  Kp = 90 is stable (all poles in the left half)
+[octave] PASS  Kp = 130 is unstable (a pole in the right half)
+
+Lab 3 - PI design, step response, margins with delay, Ziegler-Nichols
+  K = 10.227 km/h per %, T = 85.23 s, Kp = 8.2356, Ki = 2.0833
+[octave] PASS  designed Kp: 8.2356 (expected 8.2356 +/- 0.001)
+[octave] PASS  designed Ki: 2.0833 (expected 2.0833 +/- 0.001)
+[octave] PASS  step overshoot from the PI zero (Python: 17.92 %): 17.919 (expected 17.92 +/- 0.1 %)
+  with 0.1 s delay: crossover 0.98 rad/s, phase margin 54.2 deg, gain margin 19.8 dB
+[octave] PASS  phase margin (Python: 54.2 deg): 54.22 (expected 54.2 +/- 0.3 deg)
+[octave] PASS  gain margin (Python: 19.8 dB): 19.83 (expected 19.8 +/- 0.2 dB)
+[octave] PASS  delay margin = PM / wc (Python: 0.97 s): 0.96636 (expected 0.97 +/- 0.02 s)
+  Ziegler-Nichols: Ku = 88.0, Tu = 1.15 s
+[octave] PASS  ultimate gain Ku (Python: 88.0): 87.98 (expected 88 +/- 0.5)
+[octave] PASS  ultimate period Tu (Python: 1.15 s): 1.1458 (expected 1.15 +/- 0.01 s)
+
+Lab 6 - discretise the PI for a 10 ms ECU task
+  Tustin PI: u[k] = u[k-1] + 8.24597 e[k] -8.22514 e[k-1]
+[octave] PASS  b0 (Python: 8.24597): 8.246 (expected 8.246 +/- 0.0001)
+[octave] PASS  b1 (Python: -8.22514): -8.2251 (expected -8.2251 +/- 0.0001)
+[octave] PASS  denominator is z - 1 (an accumulator)
+  the discrete loop goes unstable at Ts = 2.62 s
+[octave] PASS  critical sample time (Python: 2.62 s): 2.6166 (expected 2.62 +/- 0.01 s)
+
+Lab 4 - bicycle model as a state-space object
+  eigenvalues at 80 km/h: -5.58 +4.49j, -5.58 -4.49j
+[octave] PASS  eigenvalue real part at 80 km/h (Python: -5.58): -5.58 (expected -5.58 +/- 0.01)
+[octave] PASS  steady yaw rate for 2 deg of steer (Python: 9.04 deg/s): 9.04 (expected 9.04 +/- 0.01 deg/s)
+[octave] PASS  oversteer car critical speed (Python: 130.1 km/h): 130.13 (expected 130.1 +/- 0.2 km/h)
+[octave] 27 of 27 checks passed

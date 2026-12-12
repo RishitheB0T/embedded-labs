@@ -1,0 +1,11 @@
+id: SCN-07
+title: Speed sensor spikes are caught as implausible
+requirements: [REQ-CC-011]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 5
+  - road: {grade: 0, sensor_fault: SPIKES}      # the plant adds +60 km/h once per second
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: FAULT, within: 1.5}
+  - check: {signal: CRUISE_STATUS.CruiseFaultFlags, bits_set: 0x04}
+  - expect: {signal: ACTUATOR_CMD.ThrottleCmd, equals: 0, within: 0.05}

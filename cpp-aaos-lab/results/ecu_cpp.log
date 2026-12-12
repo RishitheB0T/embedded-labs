@@ -1,0 +1,78 @@
+[ecu++] C++ cruise ECU running on vcan0 (udp-multicast), speed-up x10.0
+[ecu++] t=  0.00s cruise state -> OFF (faults=0x00)
+[ecu++] t=   0.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   1.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   2.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   3.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   4.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   5.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   6.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   7.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   8.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=   9.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t=  10.0s target=  0.00 set= 30.00 thr=  0.0% brk=  0.0%
+[ecu++] t= 10.02s cruise state -> ACTIVE (faults=0x00)
+[ecu++] t=  11.0s target=  5.94 set= 80.00 thr= 60.2% brk=  0.0%
+[ecu++] t=  12.0s target= 11.94 set= 80.00 thr= 57.2% brk=  0.0%
+[ecu++] t=  13.0s target= 17.94 set= 80.00 thr= 55.4% brk=  0.0%
+[ecu++] t=  14.0s target= 23.94 set= 80.00 thr= 54.7% brk=  0.0%
+[ecu++] t=  15.0s target= 29.94 set= 80.00 thr= 54.5% brk=  0.0%
+[ecu++] t=  16.0s target= 35.94 set= 80.00 thr= 54.6% brk=  0.0%
+[ecu++] t=  17.0s target= 41.94 set= 80.00 thr= 54.7% brk=  0.0%
+[ecu++] t=  18.0s target= 47.94 set= 80.00 thr= 55.0% brk=  0.0%
+[ecu++] t=  19.0s target= 53.94 set= 80.00 thr= 55.4% brk=  0.0%
+[ecu++] t=  20.0s target= 59.94 set= 80.00 thr= 55.8% brk=  0.0%
+[ecu++] t=  21.0s target= 65.94 set= 80.00 thr= 56.2% brk=  0.0%
+[ecu++] t=  22.0s target= 71.94 set= 80.00 thr= 56.7% brk=  0.0%
+[ecu++] t=  23.0s target= 77.94 set= 80.00 thr= 57.2% brk=  0.0%
+[ecu++] t=  24.0s target= 80.00 set= 80.00 thr=  0.0% brk=  0.3%
+[ecu++] t=  25.0s target= 80.00 set= 80.00 thr=  3.2% brk=  0.0%
+[ecu++] t=  26.0s target= 80.00 set= 80.00 thr=  6.0% brk=  0.0%
+[ecu++] t=  27.0s target= 80.00 set= 80.00 thr=  7.2% brk=  0.0%
+[ecu++] t=  28.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  29.0s target= 80.00 set= 80.00 thr=  7.6% brk=  0.0%
+[ecu++] t=  30.0s target= 80.00 set= 80.00 thr=  7.6% brk=  0.0%
+[ecu++] t=  31.0s target= 80.00 set= 80.00 thr=  7.6% brk=  0.0%
+[ecu++] t=  32.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  33.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  34.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  35.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  36.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  37.0s target= 80.00 set= 80.00 thr=  7.6% brk=  0.0%
+[ecu++] t=  38.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  39.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  40.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  41.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  42.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  43.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  44.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  45.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  46.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  47.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  48.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  49.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  50.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  51.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  52.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  53.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  54.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  55.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  56.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  57.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  58.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  59.0s target= 80.00 set= 80.00 thr=  7.6% brk=  0.0%
+[ecu++] t=  60.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  61.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  62.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  63.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  64.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  65.0s target= 80.00 set= 80.00 thr=  7.3% brk=  0.0%
+[ecu++] t=  66.0s target= 80.00 set= 80.00 thr=  7.3% brk=  0.0%
+[ecu++] t=  67.0s target= 80.00 set= 80.00 thr=  7.5% brk=  0.0%
+[ecu++] t=  68.0s target= 80.00 set= 80.00 thr=  7.3% brk=  0.0%
+[ecu++] t=  69.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] t=  70.0s target= 80.00 set= 80.00 thr=  7.4% brk=  0.0%
+[ecu++] stopped. rx=8405 tx=7706 e2e_errors=0 tx_errors=0
+[os++] task report (deadline misses: 1)
+[os++]   Task_10ms      period   10 ms  runs    7005  WCET  1562.2 us
+[os++]   Task_100ms     period  100 ms  runs     701  WCET    54.1 us

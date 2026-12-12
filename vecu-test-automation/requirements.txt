@@ -1,0 +1,9 @@
+# Python packages for the labs, pinned so every machine (and CI) gets the same versions.
+# Install:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e . --no-deps
+python-can==4.6.1
+cantools==45.3.1
+pytest==9.2.0
+pytest-html==4.2.0
+pytest-timeout==2.4.0
+PyYAML==6.0.4
+gcovr==8.9

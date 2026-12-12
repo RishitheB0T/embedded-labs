@@ -1,0 +1,22 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from BackToBack
+[ RUN      ] BackToBack.PidMatchesC
+[       OK ] BackToBack.PidMatchesC (207 ms)
+[ RUN      ] BackToBack.CruiseControllerMatchesC
+[       OK ] BackToBack.CruiseControllerMatchesC (915 ms)
+[ RUN      ] BackToBack.VehicleModelMatchesC
+[       OK ] BackToBack.VehicleModelMatchesC (295 ms)
+[ RUN      ] BackToBack.EncodersMatchC
+[       OK ] BackToBack.EncodersMatchC (29 ms)
+[ RUN      ] BackToBack.DecodersMatchC
+[       OK ] BackToBack.DecodersMatchC (29 ms)
+[ RUN      ] BackToBack.ClosedLoopMatchesC
+[ b2b ] 9758700 values compared between C and C++, all identical
+[       OK ] BackToBack.ClosedLoopMatchesC (1 ms)
+[----------] 6 tests from BackToBack (1478 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (1478 ms total)
+[  PASSED  ] 6 tests.

@@ -1,0 +1,70 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=2481)
+  Read of size 8 at 0x560f6ef9c040 by thread T2:
+    #0 receive_task /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:25 (bug_race_tsan+0x1339) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #1 void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)()) /usr/include/c++/13/bits/invoke.h:61 (bug_race_tsan+0x212c) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #2 std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)()) /usr/include/c++/13/bits/invoke.h:96 (bug_race_tsan+0x2081) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #3 void std::thread::_Invoker<std::tuple<void (*)()> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (bug_race_tsan+0x1fd6) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #4 std::thread::_Invoker<std::tuple<void (*)()> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (bug_race_tsan+0x1f78) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (bug_race_tsan+0x1f2a) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x560f6ef9c040 by thread T1:
+    #0 receive_task /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:25 (bug_race_tsan+0x1353) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #1 void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)()) /usr/include/c++/13/bits/invoke.h:61 (bug_race_tsan+0x212c) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #2 std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)()) /usr/include/c++/13/bits/invoke.h:96 (bug_race_tsan+0x2081) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #3 void std::thread::_Invoker<std::tuple<void (*)()> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (bug_race_tsan+0x1fd6) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #4 std::thread::_Invoker<std::tuple<void (*)()> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (bug_race_tsan+0x1f78) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (bug_race_tsan+0x1f2a) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is global '(anonymous namespace)::g_rx_frames' of size 8 at 0x560f6ef9c040 (bug_race_tsan+0x5040)
+
+  Thread T2 (tid=2484, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 main /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:32 (bug_race_tsan+0x13c7) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+
+  Thread T1 (tid=2483, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 main /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:31 (bug_race_tsan+0x13b1) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+
+SUMMARY: ThreadSanitizer: data race /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:25 in receive_task
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2481)
+  Write of size 8 at 0x560f6ef9c040 by thread T2:
+    #0 receive_task /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:25 (bug_race_tsan+0x1353) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #1 void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)()) /usr/include/c++/13/bits/invoke.h:61 (bug_race_tsan+0x212c) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #2 std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)()) /usr/include/c++/13/bits/invoke.h:96 (bug_race_tsan+0x2081) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #3 void std::thread::_Invoker<std::tuple<void (*)()> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (bug_race_tsan+0x1fd6) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #4 std::thread::_Invoker<std::tuple<void (*)()> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (bug_race_tsan+0x1f78) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (bug_race_tsan+0x1f2a) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x560f6ef9c040 by thread T1:
+    #0 receive_task /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:25 (bug_race_tsan+0x1353) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #1 void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)()) /usr/include/c++/13/bits/invoke.h:61 (bug_race_tsan+0x212c) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #2 std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)()) /usr/include/c++/13/bits/invoke.h:96 (bug_race_tsan+0x2081) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #3 void std::thread::_Invoker<std::tuple<void (*)()> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (bug_race_tsan+0x1fd6) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #4 std::thread::_Invoker<std::tuple<void (*)()> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (bug_race_tsan+0x1f78) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (bug_race_tsan+0x1f2a) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is global '(anonymous namespace)::g_rx_frames' of size 8 at 0x560f6ef9c040 (bug_race_tsan+0x5040)
+
+  Thread T2 (tid=2484, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 main /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:32 (bug_race_tsan+0x13c7) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+
+  Thread T1 (tid=2483, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 main /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:31 (bug_race_tsan+0x13b1) (BuildId: f11e6fe5b3727d9a4deb9ec44575d17e04f0b6e0)
+
+SUMMARY: ThreadSanitizer: data race /tmp/work/cpp-aaos-lab/lab5_debug/bug_race.cpp:25 in receive_task
+==================
+frames counted: 400000 (expected 400000)
+ThreadSanitizer: reported 2 warnings

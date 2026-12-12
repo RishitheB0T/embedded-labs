@@ -1,0 +1,7 @@
+1. after b.accelerate(50): a=50 b=50
+2. after r.accelerate(30): a=80
+3. after byValue(a):      a=90
+4. (Java has no pass-by-reference of a variable)
+5. (Java has no pointers you can see)
+6. a.speedKph() = 90
+7. fleet.get(0)=95 a=95

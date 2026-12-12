@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml: the app's ID card. Android reads it before running any code.
+     Lines marked NEW are the ones a car app adds to what Android Studio generated.
+     If your project has another name, keep Android Studio's <application> attributes
+     (theme, icons) and copy only the NEW lines. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- NEW: a car-only app. Without this, the app cannot be published for cars. -->
+    <uses-feature android:name="android.hardware.type.automotive" android:required="true" />
+
+    <!-- NEW: speed is a "dangerous" permission: the driver must say yes on screen (see MainActivity). -->
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <!-- NEW: gear needs CAR_POWERTRAIN, a "normal" permission: granted when the app is installed. -->
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="vECU Speedo"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.VecuSpeedo">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- NEW: "safe to show while driving". Activities without it are blocked when
+                 the car moves (speed above 0 and gear not P). Keep such screens simple:
+                 big text, no typing, no video. -->
+            <meta-data android:name="distractionOptimized" android:value="true" />
+        </activity>
+    </application>
+</manifest>

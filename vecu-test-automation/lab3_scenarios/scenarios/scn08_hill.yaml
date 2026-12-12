@@ -1,0 +1,10 @@
+id: SCN-08
+title: A 6 % hill at 90 km/h
+requirements: [REQ-CC-013]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 90}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 25
+  - road: {grade: 6.0}
+  - hold: {signal: VEHICLE_SPEED.VehicleSpeed, for: 20, min: 85}
+  - check: {signal: VEHICLE_SPEED.VehicleSpeed, near: 90, tol: 1.0}

@@ -1,0 +1,18 @@
+{
+ "car-01": {
+  "model": "Sedan (commuter)",
+  "mass_kg": 1500.0
+ },
+ "car-02": {
+  "model": "Sedan (highway)",
+  "mass_kg": 1500.0
+ },
+ "car-03": {
+  "model": "Sedan (test car)",
+  "mass_kg": 1500.0
+ },
+ "car-04": {
+  "model": "Van (loaded)",
+  "mass_kg": 2100.0
+ }
+}

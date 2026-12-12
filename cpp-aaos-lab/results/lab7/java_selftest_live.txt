@@ -1,0 +1,19 @@
+ok   PERF_VEHICLE_SPEED = SYSTEM | GLOBAL | FLOAT | 0x0207
+ok   PERF_VEHICLE_SPEED = 291504647, Android's number
+ok   GEAR_SELECTION = 289408000
+ok   GEAR_SELECTION holds an INT32
+ok   VehicleGear numbers
+ok   parse a vendor property ID
+ok   parse a speed value line
+ok   parse an UNAVAILABLE value with no number
+ok   a STRING value keeps its spaces
+ok   parse a config line
+ok   live: 8 properties listed
+ok   live: read INFO_MAKE
+ok   live: writing speed throws PropertyAccessDeniedSecurityException
+ok   live: cruise request 999 km/h throws IllegalArgumentException
+ok   live: subscribe to GEAR_SELECTION
+ok   live: the current gear arrives at once (even before OK SUB)
+ok   live: callbacks run on the event thread, not main
+ok   live: a STATIC property cannot be subscribed
+RESULT: PASS (18/18)

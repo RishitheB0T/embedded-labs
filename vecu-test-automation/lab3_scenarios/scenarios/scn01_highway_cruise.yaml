@@ -1,0 +1,13 @@
+# Each scenario is one short story for the car. The engine is vecutest/scenario.py.
+# Times are simulated seconds. Signal names come from virtual-ecu's vehicle.dbc.
+id: SCN-01
+title: Highway cruise at 80 km/h
+requirements: [REQ-CC-001, REQ-CC-004]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, BrakePedal: 0, DriverSetSpeed: 80}}
+  # CRUISE_STATUS is sent every 100 ms, so "one cycle" can take up to 0.11 s to show.
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - check: {signal: CRUISE_STATUS.CruiseSetSpeed, near: 80, tol: 0.01}
+  - wait: 25
+  - check: {signal: VEHICLE_SPEED.VehicleSpeed, near: 80, tol: 1.0}
+  - hold: {signal: VEHICLE_SPEED.VehicleSpeed, for: 10, min: 79, max: 81}

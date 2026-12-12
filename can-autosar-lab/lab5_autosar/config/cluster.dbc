@@ -1,0 +1,56 @@
+VERSION ""
+
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+
+BS_:
+
+BU_: PLANT ECU CLUSTER
+
+
+BO_ 256 VEHICLE_SPEED: 8 PLANT
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" ECU,CLUSTER
+ SG_ VehicleAccel : 16|16@1- (0.01,0) [-327.68|327.67] "m/s2" ECU
+ SG_ RoadGrade : 32|16@1- (0.1,0) [-3276.8|3276.7] "%" ECU
+ SG_ SpeedCounter : 48|4@1+ (1,0) [0|15] "" ECU
+ SG_ SpeedChecksum : 56|8@1+ (1,0) [0|255] "" ECU
+
+BO_ 528 CRUISE_STATUS: 4 ECU
+ SG_ CruiseState : 0|8@1+ (1,0) [0|2] "" CLUSTER
+ SG_ CruiseSetSpeed : 8|16@1+ (0.01,0) [0|655.35] "km/h" CLUSTER
+ SG_ CruiseFaultFlags : 24|8@1+ (1,0) [0|255] "" CLUSTER
+
+BO_ 1024 CLUSTER_STATUS: 3 CLUSTER
+ SG_ DisplaySpeed : 0|16@1+ (1,0) [0|65535] "km/h" Vector__XXX
+ SG_ OverspeedWarning : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ SpeedSignalLost : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CruiseIcon : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+
+
+
+CM_ BO_ 256 "From the virtual-ecu plant (or tools/speed_source).";
+CM_ BO_ 528 "From the virtual-ecu cruise ECU.";
+CM_ BO_ 1024 "Sent by our mini AUTOSAR cluster ECU every 100 ms.";
+CM_ SG_ 1024 DisplaySpeed "Whole km/h for the speedometer; 65535 means no valid speed (display shows ---).";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "ComRxTimeoutMs" INT 0 65535;
+BA_DEF_ SG_  "GenSigStartValue" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "ComRxTimeoutMs" 0;
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 528 100;
+BA_ "GenMsgCycleTime" BO_ 1024 100;
+BA_ "ComRxTimeoutMs" BO_ 256 100;
+BA_ "ComRxTimeoutMs" BO_ 528 500;
+BA_ "GenSigStartValue" SG_ 1024 DisplaySpeed 65535;
+BA_ "GenSigStartValue" SG_ 1024 SpeedSignalLost 1;
+BA_ "GenSigStartValue" SG_ 1024 CruiseIcon 3;
+VAL_ 1024 DisplaySpeed 65535 "NOT_AVAILABLE" ;
+VAL_ 1024 CruiseIcon 0 "OFF" 1 "ACTIVE" 2 "FAULT" 3 "UNKNOWN" ;
+VAL_ 528 CruiseState 0 "OFF" 1 "ACTIVE" 2 "FAULT" ;

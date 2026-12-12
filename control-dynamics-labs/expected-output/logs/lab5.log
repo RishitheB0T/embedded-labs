@@ -1,0 +1,55 @@
+
+Part A - the battery as an equivalent circuit
+---------------------------------------------
+  96 cells in series, 170 Ah: open-circuit voltage 288 V empty, 359 V half, 401 V full
+  energy stored from full to empty: 61.2 kWh
+  100 kW at 90 % SOC: 275 A, terminal voltage sags from 392 V to 364 V
+[lab5] PASS  pack stores about 61 kWh: 61.16 kWh (expected 61 +/- 1 kWh)
+[lab5] PASS  power = terminal voltage x current: 1e+05 W (expected 1e+05 +/- 1 W)
+
+Part B - the motor's efficiency map (a 2-D lookup table)
+--------------------------------------------------------
+  table: 41 speeds x 63 torques; best efficiency 96.8 % at 8434 rpm, 169 N m
+  base speed (full torque ends) 4621 rpm = 64 km/h
+[lab5] PASS  lookup table reproduces the loss model between grid points: 2325 W (expected 2324 +/- 23 W)
+[lab5] PASS  peak motor efficiency is realistic (93 to 97 %): 96.8 %
+
+Part C - forward simulation of the WLTC (1800 s, 23.3 km)
+---------------------------------------------------------
+  cycle: 1801 points, 23.266 km, top speed 131.3 km/h
+  driven 23.266 km; speed error within 2 km/h for 100.00 % of the time (largest 0.47 km/h)
+  SOC 90 % -> 85.1 %; battery current -88 A to 132 A; terminal voltage 373 V to 399 V
+  consumption at the battery terminals 135 Wh/km, from the chemistry 138 Wh/km
+  regeneration pushed 0.91 kWh back into the battery
+  simple range estimate: 61.2 kWh / 138 Wh/km = 442 km
+[lab5] PASS  distance driven matches the cycle: 23.27 km (expected 23.27 +/- 0.12 km)
+[lab5] PASS  driver stays within the WLTP +/-2 km/h band 99 % of the time: 100 % (limit > 99 %)
+[lab5] PASS  consumption is in the range real mid-size EVs show (120 to 200 Wh/km): 135 Wh/km
+[lab5] PASS  SOC drop = amp-hours used / capacity (coulomb counting): 4.854 % (expected 4.854 +/- 1e-06 %)
+
+Part D - energy audit: every joule accounted for
+------------------------------------------------
+  chemistry gave 3.217 kWh = terminals 3.136 + R0 0.067 + R1/C1 0.014
+  terminals 3.136 kWh = aux 0.150 + motor/inverter loss 0.550 + gearbox loss 0.138 + wheels 2.298
+  wheels 2.298 kWh = air 1.266 + tyres 1.027 + friction brakes 0.004 + motion left 0.000
+[lab5] PASS  battery side balances: 5.629e-13 % (limit < 1e-06 %)
+[lab5] PASS  powertrain chain balances: 4.62e-13 % (limit < 1e-06 %)
+[lab5] PASS  car side balances (work = energy): 8.444e-13 % (limit < 0.01 %)
+    Air drag              1.266 kWh   39.4 %
+    Tyre rolling          1.027 kWh   31.9 %
+    Friction brakes       0.004 kWh    0.1 %
+    Motor and inverter    0.550 kWh   17.1 %
+    Gearbox               0.138 kWh    4.3 %
+    Battery resistance    0.081 kWh    2.5 %
+    Auxiliaries           0.150 kWh    4.7 %
+[lab5] PASS  the parts add up to what the chemistry gave: 1.158e+07 J (expected 1.158e+07 +/- 12 J)
+
+Part E - cross-check: the quick backward calculation (one step per second, no driver)
+-------------------------------------------------------------------------------------
+  backward model: 135 Wh/km at the terminals (forward simulation: 135 Wh/km)
+[lab5] PASS  backward and forward models agree within 3 %: 134.8 Wh/km (expected 134.8 +/- 4 Wh/km)
+  saved plot out/lab5_wltc.png
+  saved plot out/lab5_motor_map.png
+  saved plot out/lab5_energy.png
+  saved plot out/lab5_battery.png
+[lab5] 13 of 13 checks passed

@@ -1,0 +1,291 @@
+{
+ "requirements": [
+  {
+   "id": "REQ-CC-001",
+   "title": "Engage when every condition is met",
+   "safety": false,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_engages_when_every_condition_is_met",
+    "test_scenario[scn01_highway_cruise]"
+   ]
+  },
+  {
+   "id": "REQ-CC-002",
+   "title": "Never engage when one condition is missing",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_never_engages_with_one_condition_missing[switch off]",
+    "test_never_engages_with_one_condition_missing[brake pressed]",
+    "test_never_engages_with_one_condition_missing[ignition off]",
+    "test_never_engages_with_one_condition_missing[gear N]",
+    "test_never_engages_with_one_condition_missing[body status missing]",
+    "test_never_engages_with_one_condition_missing[speed invalid]",
+    "test_scenario[scn04_wrong_gear]"
+   ]
+  },
+  {
+   "id": "REQ-CC-003",
+   "title": "Set speed limits",
+   "safety": false,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_set_speed_is_limited[-5.0-30.0]",
+    "test_set_speed_is_limited[0.0-30.0]",
+    "test_set_speed_is_limited[29.99-30.0]",
+    "test_set_speed_is_limited[30.0-30.0]",
+    "test_set_speed_is_limited[30.01-30.01]",
+    "test_set_speed_is_limited[80.0-80.0]",
+    "test_set_speed_is_limited[149.99-149.99]",
+    "test_set_speed_is_limited[150.0-150.0]",
+    "test_set_speed_is_limited[150.01-150.0]",
+    "test_set_speed_is_limited[400.0-150.0]",
+    "test_scenario[scn03_set_speed_limits]"
+   ]
+  },
+  {
+   "id": "REQ-CC-004",
+   "title": "Reach and hold the set speed",
+   "safety": false,
+   "levels": {
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_model_and_code_agree",
+    "test_same_requirement_on_three_rungs",
+    "test_reaches_and_holds_set_speed",
+    "test_scenario[scn01_highway_cruise]"
+   ]
+  },
+  {
+   "id": "REQ-CC-005",
+   "title": "Brake cancels cruise",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_model_and_code_agree",
+    "test_brake_cancels_in_the_same_cycle",
+    "test_scenario[scn02_brake_cancel_latch]"
+   ]
+  },
+  {
+   "id": "REQ-CC-006",
+   "title": "No re-engage after a brake cancel",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_no_reengage_until_switch_off_and_on",
+    "test_scenario[scn02_brake_cancel_latch]"
+   ]
+  },
+  {
+   "id": "REQ-CC-007",
+   "title": "Leaving drive switches cruise off",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_leaving_drive_switches_off[gear N]",
+    "test_leaving_drive_switches_off[gear R]",
+    "test_leaving_drive_switches_off[gear P]",
+    "test_leaving_drive_switches_off[ignition off]",
+    "test_scenario[scn04_wrong_gear]"
+   ]
+  },
+  {
+   "id": "REQ-CC-008",
+   "title": "Body status timeout",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_missing_body_status_switches_off",
+    "test_scenario[scn05_restbus_loss]"
+   ]
+  },
+  {
+   "id": "REQ-CC-009",
+   "title": "Speed signal timeout",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass",
+    "hil": "missing"
+   },
+   "status": "partly covered",
+   "tests": [
+    "test_speed_timeout_gives_fault_and_releases_actuators",
+    "test_scenario[scn06_speed_timeout]"
+   ]
+  },
+  {
+   "id": "REQ-CC-010",
+   "title": "Corrupted speed frames",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_e2e_error_gives_fault_flag_0x02",
+    "test_scenario[scn10_e2e_corruption]"
+   ]
+  },
+  {
+   "id": "REQ-CC-011",
+   "title": "Implausible speed jump",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_speed_jump_boundary[52.99-False]",
+    "test_speed_jump_boundary[53.0-False]",
+    "test_speed_jump_boundary[53.01-True]",
+    "test_speed_jump_boundary[47.01-False]",
+    "test_speed_jump_boundary[47.0-False]",
+    "test_speed_jump_boundary[46.99-True]",
+    "test_speed_jump_boundary[110.0-True]",
+    "test_scenario[scn07_sensor_spikes]"
+   ]
+  },
+  {
+   "id": "REQ-CC-012",
+   "title": "Leaving FAULT",
+   "safety": true,
+   "levels": {
+    "unit": "pass",
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_fault_is_left_only_with_switch_off_and_healthy_signal",
+    "test_scenario[scn06_speed_timeout]",
+    "test_scenario[scn10_e2e_corruption]"
+   ]
+  },
+  {
+   "id": "REQ-CC-013",
+   "title": "Hold speed uphill",
+   "safety": false,
+   "levels": {
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_model_and_code_agree",
+    "test_holds_speed_on_a_6_percent_hill",
+    "test_scenario[scn08_hill]"
+   ]
+  },
+  {
+   "id": "REQ-CC-014",
+   "title": "Slow down with the brake",
+   "safety": false,
+   "levels": {
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_slows_down_with_the_brake",
+    "test_scenario[scn09_slow_down]"
+   ]
+  },
+  {
+   "id": "REQ-CC-015",
+   "title": "Actuator command timing",
+   "safety": true,
+   "levels": {
+    "sil": "pass",
+    "hil": "missing"
+   },
+   "status": "partly covered",
+   "tests": [
+    "test_cycle_times_match_the_dbc_comments"
+   ]
+  },
+  {
+   "id": "REQ-CC-016",
+   "title": "Protected actuator command",
+   "safety": true,
+   "levels": {
+    "sil": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_actuator_frames_are_protected"
+   ]
+  },
+  {
+   "id": "REQ-CC-017",
+   "title": "Start-up",
+   "safety": false,
+   "levels": {
+    "hil": "missing"
+   },
+   "status": "not tested",
+   "tests": []
+  },
+  {
+   "id": "REQ-CC-018",
+   "title": "Bumpless engage",
+   "safety": false,
+   "levels": {
+    "unit": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_reengage_starts_with_a_clean_controller"
+   ]
+  },
+  {
+   "id": "REQ-CC-019",
+   "title": "No integral windup",
+   "safety": false,
+   "levels": {
+    "unit": "pass"
+   },
+   "status": "covered",
+   "tests": [
+    "test_no_integral_windup"
+   ]
+  }
+ ],
+ "orphans": [
+  "test_b2b_catches_an_unsynced_change",
+  "test_every_frame_is_in_the_dbc",
+  "test_pid_survives_zero_dt"
+ ],
+ "tests": 56
+}

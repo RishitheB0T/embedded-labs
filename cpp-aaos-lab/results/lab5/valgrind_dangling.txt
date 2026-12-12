@@ -1,0 +1,57 @@
+==2478== Memcheck, a memory error detector
+==2478== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2478== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2478== Command: ./bug_dangling
+==2478== 
+==2478== Invalid read of size 1
+==2478==    at 0x109304: main (bug_dangling.cpp:35)
+==2478==  Address 0x4e24084 is 4 bytes inside a block of size 12 free'd
+==2478==    at 0x484A61D: operator delete(void*, unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2478==    by 0x109A96: std::__new_allocator<Frame>::deallocate(Frame*, unsigned long) (new_allocator.h:172)
+==2478==    by 0x1095E1: deallocate (alloc_traits.h:517)
+==2478==    by 0x1095E1: std::_Vector_base<Frame, std::allocator<Frame> >::_M_deallocate(Frame*, unsigned long) (stl_vector.h:390)
+==2478==    by 0x109997: void std::vector<Frame, std::allocator<Frame> >::_M_realloc_insert<Frame>(__gnu_cxx::__normal_iterator<Frame*, std::vector<Frame, std::allocator<Frame> > >, Frame&&) (vector.tcc:519)
+==2478==    by 0x1096EF: Frame& std::vector<Frame, std::allocator<Frame> >::emplace_back<Frame>(Frame&&) (vector.tcc:123)
+==2478==    by 0x10951F: std::vector<Frame, std::allocator<Frame> >::push_back(Frame&&) (stl_vector.h:1299)
+==2478==    by 0x1092F5: main (bug_dangling.cpp:31)
+==2478==  Block was alloc'd at
+==2478==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2478==    by 0x109F80: std::__new_allocator<Frame>::allocate(unsigned long, void const*) (new_allocator.h:151)
+==2478==    by 0x109CB2: allocate (alloc_traits.h:482)
+==2478==    by 0x109CB2: std::_Vector_base<Frame, std::allocator<Frame> >::_M_allocate(unsigned long) (stl_vector.h:381)
+==2478==    by 0x109840: void std::vector<Frame, std::allocator<Frame> >::_M_realloc_insert<Frame>(__gnu_cxx::__normal_iterator<Frame*, std::vector<Frame, std::allocator<Frame> > >, Frame&&) (vector.tcc:459)
+==2478==    by 0x1096EF: Frame& std::vector<Frame, std::allocator<Frame> >::emplace_back<Frame>(Frame&&) (vector.tcc:123)
+==2478==    by 0x10951F: std::vector<Frame, std::allocator<Frame> >::push_back(Frame&&) (stl_vector.h:1299)
+==2478==    by 0x1092AA: main (bug_dangling.cpp:22)
+==2478== 
+==2478== Invalid read of size 4
+==2478==    at 0x10930F: main (bug_dangling.cpp:34)
+==2478==  Address 0x4e24080 is 0 bytes inside a block of size 12 free'd
+==2478==    at 0x484A61D: operator delete(void*, unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2478==    by 0x109A96: std::__new_allocator<Frame>::deallocate(Frame*, unsigned long) (new_allocator.h:172)
+==2478==    by 0x1095E1: deallocate (alloc_traits.h:517)
+==2478==    by 0x1095E1: std::_Vector_base<Frame, std::allocator<Frame> >::_M_deallocate(Frame*, unsigned long) (stl_vector.h:390)
+==2478==    by 0x109997: void std::vector<Frame, std::allocator<Frame> >::_M_realloc_insert<Frame>(__gnu_cxx::__normal_iterator<Frame*, std::vector<Frame, std::allocator<Frame> > >, Frame&&) (vector.tcc:519)
+==2478==    by 0x1096EF: Frame& std::vector<Frame, std::allocator<Frame> >::emplace_back<Frame>(Frame&&) (vector.tcc:123)
+==2478==    by 0x10951F: std::vector<Frame, std::allocator<Frame> >::push_back(Frame&&) (stl_vector.h:1299)
+==2478==    by 0x1092F5: main (bug_dangling.cpp:31)
+==2478==  Block was alloc'd at
+==2478==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2478==    by 0x109F80: std::__new_allocator<Frame>::allocate(unsigned long, void const*) (new_allocator.h:151)
+==2478==    by 0x109CB2: allocate (alloc_traits.h:482)
+==2478==    by 0x109CB2: std::_Vector_base<Frame, std::allocator<Frame> >::_M_allocate(unsigned long) (stl_vector.h:381)
+==2478==    by 0x109840: void std::vector<Frame, std::allocator<Frame> >::_M_realloc_insert<Frame>(__gnu_cxx::__normal_iterator<Frame*, std::vector<Frame, std::allocator<Frame> > >, Frame&&) (vector.tcc:459)
+==2478==    by 0x1096EF: Frame& std::vector<Frame, std::allocator<Frame> >::emplace_back<Frame>(Frame&&) (vector.tcc:123)
+==2478==    by 0x10951F: std::vector<Frame, std::allocator<Frame> >::push_back(Frame&&) (stl_vector.h:1299)
+==2478==    by 0x1092AA: main (bug_dangling.cpp:22)
+==2478== 
+first frame id 0x100, byte0 0x40
+==2478== 
+==2478== HEAP SUMMARY:
+==2478==     in use at exit: 0 bytes in 0 blocks
+==2478==   total heap usage: 8 allocs, 8 frees, 78,580 bytes allocated
+==2478== 
+==2478== All heap blocks were freed -- no leaks are possible
+==2478== 
+==2478== For lists of detected and suppressed errors, rerun with: -s
+==2478== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)

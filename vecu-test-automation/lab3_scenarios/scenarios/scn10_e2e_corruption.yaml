@@ -1,0 +1,26 @@
+id: SCN-10
+title: Corrupted and frozen speed frames
+requirements: [REQ-CC-010, REQ-CC-012]
+# The plant is frozen while we inject, so ONLY broken frames arrive, exactly
+# like a speed sensor whose frames get corrupted. (With the plant still
+# sending good frames in between, "three bad in a row" depends on luck: an
+# early version of this scenario was flaky for exactly that reason.)
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 5
+  - node: {freeze: plant}
+  - inject: {mode: bad_checksum, for: 0.08}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: FAULT, within: 0.3}
+  - check: {signal: CRUISE_STATUS.CruiseFaultFlags, bits_set: 0x02}
+  - node: {resume: plant}
+  - send: {DRIVER_CMD: {CruiseSwitch: 0, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: "OFF", within: 0.5}
+  - note: now the other E2E check - an alive counter that stops counting
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.3}
+  - node: {freeze: plant}
+  - inject: {mode: frozen_counter, for: 0.08}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: FAULT, within: 0.3}
+  - check: {signal: CRUISE_STATUS.CruiseFaultFlags, bits_set: 0x02}
+  - node: {resume: plant}

@@ -1,0 +1,6 @@
+Timer with period zero, disabling
+
+without volatile: C
+with volatile:    ABC
+done
+qemu-system-arm: terminating on signal 15 from pid 1422 (timeout)

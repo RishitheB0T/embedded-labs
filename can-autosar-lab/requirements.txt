@@ -1,0 +1,5 @@
+# Python tools for the labs (versions the labs were tested with; newer ones will most likely work too)
+cantools==45.3.1      # reads DBC files, decodes and encodes CAN frames, generates C code
+python-can==4.6.1     # opens a CAN bus from Python (vcan0, real adapters, log files)
+can-isotp==2.0.7      # ISO-TP in Python: splits long messages into CAN frames
+udsoncan==1.26.1      # UDS diagnostic client in Python

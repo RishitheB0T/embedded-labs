@@ -1,0 +1,343 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+                              /tmp/cclJ9Dsi.o (__aeabi_fmul)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                              /tmp/cclJ9Dsi.o (__aeabi_fsub)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                              /tmp/cclJ9Dsi.o (__aeabi_fcmplt)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/cc8ddaPZ.o
+ .data          0x00000000        0x0 /tmp/cc8ddaPZ.o
+ .bss           0x00000000        0x0 /tmp/cc8ddaPZ.o
+ .text          0x00000000        0x0 /tmp/cclJ9Dsi.o
+ .data          0x00000000        0x0 /tmp/cclJ9Dsi.o
+ .bss           0x00000000        0x0 /tmp/cclJ9Dsi.o
+ .text          0x00000000        0x0 /tmp/ccmhN0F1.o
+ .data          0x00000000        0x0 /tmp/ccmhN0F1.o
+ .bss           0x00000000        0x0 /tmp/ccmhN0F1.o
+ .text          0x00000000        0x0 /tmp/ccxuIexc.o
+ .data          0x00000000        0x0 /tmp/ccxuIexc.o
+ .bss           0x00000000        0x0 /tmp/ccxuIexc.o
+ .text          0x00000000        0x0 /tmp/ccsACpUW.o
+ .data          0x00000000        0x0 /tmp/ccsACpUW.o
+ .bss           0x00000000        0x0 /tmp/ccsACpUW.o
+ .text.uart_put_fixed
+                0x00000000       0xc0 /tmp/ccsACpUW.o
+ .text.uart_getc_nowait
+                0x00000000       0x18 /tmp/ccsACpUW.o
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/cc8ddaPZ.o
+LOAD /tmp/cclJ9Dsi.o
+LOAD /tmp/ccmhN0F1.o
+LOAD /tmp/ccxuIexc.o
+LOAD /tmp/ccsACpUW.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x90
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x90 /tmp/ccxuIexc.o
+                0x00000000                vector_table
+
+.text           0x00000090      0x974
+ *(.text*)
+ .text.startup.main
+                0x00000090      0x138 /tmp/cc8ddaPZ.o
+                0x00000090                main
+ .text.SpeedPi_init
+                0x000001c8        0x8 /tmp/cclJ9Dsi.o
+                0x000001c8                SpeedPi_init
+ .text.SpeedPi_step
+                0x000001d0       0xdc /tmp/cclJ9Dsi.o
+                0x000001d0                SpeedPi_step
+ .text.SpeedPiQ_init
+                0x000002ac        0x8 /tmp/ccmhN0F1.o
+                0x000002ac                SpeedPiQ_init
+ .text.SpeedPiQ_step
+                0x000002b4      0x138 /tmp/ccmhN0F1.o
+                0x000002b4                SpeedPiQ_step
+ .text.Default_Handler
+                0x000003ec        0x4 /tmp/ccxuIexc.o
+                0x000003ec                DebugMon_Handler
+                0x000003ec                HardFault_Handler
+                0x000003ec                SysTick_Handler
+                0x000003ec                PendSV_Handler
+                0x000003ec                NMI_Handler
+                0x000003ec                UsageFault_Handler
+                0x000003ec                Default_Handler
+                0x000003ec                MemManage_Handler
+                0x000003ec                SVC_Handler
+                0x000003ec                Timer0A_Handler
+                0x000003ec                UART0_Handler
+                0x000003ec                SSI0_Handler
+                0x000003ec                BusFault_Handler
+ .text.Reset_Handler
+                0x000003f0       0x60 /tmp/ccxuIexc.o
+                0x000003f0                Reset_Handler
+ .text.uart_init
+                0x00000450       0x60 /tmp/ccsACpUW.o
+                0x00000450                uart_init
+ .text.uart_putc
+                0x000004b0       0x10 /tmp/ccsACpUW.o
+                0x000004b0                uart_putc
+ .text.uart_puts
+                0x000004c0       0x34 /tmp/ccsACpUW.o
+                0x000004c0                uart_puts
+ .text.uart_put_dec
+                0x000004f4       0x6c /tmp/ccsACpUW.o
+                0x000004f4                uart_put_dec
+ .text.uart_put_hex
+                0x00000560       0x34 /tmp/ccsACpUW.o
+                0x00000560                uart_put_hex
+ .text          0x00000594      0x168 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+                0x00000594                __mulsf3
+                0x00000594                __aeabi_fmul
+ .text          0x000006fc      0x21c /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                0x000006fc                __aeabi_frsub
+                0x00000704                __subsf3
+                0x00000704                __aeabi_fsub
+                0x00000708                __aeabi_fadd
+                0x00000708                __addsf3
+                0x00000868                __aeabi_ui2f
+                0x00000868                __floatunsisf
+                0x00000870                __aeabi_i2f
+                0x00000870                __floatsisf
+                0x0000088c                __floatundisf
+                0x0000088c                __aeabi_ul2f
+                0x0000089c                __floatdisf
+                0x0000089c                __aeabi_l2f
+ .text          0x00000918       0xec /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                0x00000918                __gtsf2
+                0x00000918                __gesf2
+                0x00000920                __lesf2
+                0x00000920                __ltsf2
+                0x00000928                __nesf2
+                0x00000928                __eqsf2
+                0x00000928                __cmpsf2
+                0x00000988                __aeabi_cfrcmple
+                0x00000990                __aeabi_cfcmple
+                0x00000990                __aeabi_cfcmpeq
+                0x000009a0                __aeabi_fcmpeq
+                0x000009b4                __aeabi_fcmplt
+                0x000009c8                __aeabi_fcmple
+                0x000009dc                __aeabi_fcmpge
+                0x000009f0                __aeabi_fcmpgt
+
+.glue_7         0x00000a04        0x0
+ .glue_7        0x00000a04        0x0 linker stubs
+
+.glue_7t        0x00000a04        0x0
+ .glue_7t       0x00000a04        0x0 linker stubs
+
+.vfp11_veneer   0x00000a04        0x0
+ .vfp11_veneer  0x00000a04        0x0 linker stubs
+
+.v4_bx          0x00000a04        0x0
+ .v4_bx         0x00000a04        0x0 linker stubs
+
+.iplt           0x00000a04        0x0
+ .iplt          0x00000a04        0x0 /tmp/cc8ddaPZ.o
+
+.rodata         0x00000a04     0x7d64
+ *(.rodata*)
+ .rodata.main.str1.4
+                0x00000a04       0x41 /tmp/cc8ddaPZ.o
+                                 0x2f (size before relaxing)
+ *fill*         0x00000a45        0x3 
+ .rodata.vecq_speed_kph
+                0x00000a48     0x1f40 /tmp/cc8ddaPZ.o
+ .rodata.vecq_set_kph
+                0x00002988     0x1f40 /tmp/cc8ddaPZ.o
+ .rodata.vec_speed_kph
+                0x000048c8     0x1f40 /tmp/cc8ddaPZ.o
+ .rodata.vec_set_kph
+                0x00006808     0x1f40 /tmp/cc8ddaPZ.o
+ .rodata.SpeedPi_P_default
+                0x00008748       0x10 /tmp/cclJ9Dsi.o
+                0x00008748                SpeedPi_P_default
+ .rodata.SpeedPiQ_P_default
+                0x00008758       0x10 /tmp/ccmhN0F1.o
+                0x00008758                SpeedPiQ_P_default
+ .rodata.uart_put_hex.str1.4
+                0x00008768       0x11 /tmp/ccsACpUW.o
+                0x0000877c                        . = ALIGN (0x4)
+
+.rel.dyn        0x00008768        0x0
+ .rel.iplt      0x00008768        0x0 /tmp/cc8ddaPZ.o
+
+.data           0x20000000        0x0 load address 0x00008768
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x00008768                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x00008768
+ .igot.plt      0x20000000        0x0 /tmp/cc8ddaPZ.o
+
+.bss            0x20000000     0x3e80 load address 0x00008768
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ .bss.out_q     0x20000000     0x1f40 /tmp/cc8ddaPZ.o
+ .bss.out_f     0x20001f40     0x1f40 /tmp/cc8ddaPZ.o
+ *(COMMON)
+                0x20003e80                        . = ALIGN (0x4)
+                0x20003e80                        _ebss = .
+
+.stack_reserve  0x20003e80      0x800 load address 0x00008768
+                0x20003e80                        . = ALIGN (0x8)
+                0x20004680                        . = (. + 0x800)
+ *fill*         0x20003e80      0x800 
+OUTPUT(/tmp/work/control-dynamics-labs/out/pil/pil.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0x13f1
+ .debug_info    0x00000000      0x664 /tmp/cc8ddaPZ.o
+ .debug_info    0x00000664      0x35e /tmp/cclJ9Dsi.o
+ .debug_info    0x000009c2      0x384 /tmp/ccmhN0F1.o
+ .debug_info    0x00000d46      0x14e /tmp/ccxuIexc.o
+ .debug_info    0x00000e94      0x379 /tmp/ccsACpUW.o
+ .debug_info    0x0000120d       0x3f /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_info    0x0000124c       0xca /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_info    0x00001316       0xdb /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_abbrev   0x00000000      0x8aa
+ .debug_abbrev  0x00000000      0x20e /tmp/cc8ddaPZ.o
+ .debug_abbrev  0x0000020e      0x17b /tmp/cclJ9Dsi.o
+ .debug_abbrev  0x00000389      0x1ea /tmp/ccmhN0F1.o
+ .debug_abbrev  0x00000573       0xf3 /tmp/ccxuIexc.o
+ .debug_abbrev  0x00000666      0x1ce /tmp/ccsACpUW.o
+ .debug_abbrev  0x00000834       0x26 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_abbrev  0x0000085a       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_abbrev  0x00000882       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_loclists
+                0x00000000      0x858
+ .debug_loclists
+                0x00000000       0x8a /tmp/cc8ddaPZ.o
+ .debug_loclists
+                0x0000008a      0x164 /tmp/cclJ9Dsi.o
+ .debug_loclists
+                0x000001ee      0x32d /tmp/ccmhN0F1.o
+ .debug_loclists
+                0x0000051b       0x46 /tmp/ccxuIexc.o
+ .debug_loclists
+                0x00000561      0x2f7 /tmp/ccsACpUW.o
+
+.debug_aranges  0x00000000      0x148
+ .debug_aranges
+                0x00000000       0x20 /tmp/cc8ddaPZ.o
+ .debug_aranges
+                0x00000020       0x28 /tmp/cclJ9Dsi.o
+ .debug_aranges
+                0x00000048       0x28 /tmp/ccmhN0F1.o
+ .debug_aranges
+                0x00000070       0x28 /tmp/ccxuIexc.o
+ .debug_aranges
+                0x00000098       0x50 /tmp/ccsACpUW.o
+ .debug_aranges
+                0x000000e8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_aranges
+                0x00000108       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_aranges
+                0x00000128       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_rnglists
+                0x00000000      0x1af
+ .debug_rnglists
+                0x00000000       0x2f /tmp/cc8ddaPZ.o
+ .debug_rnglists
+                0x0000002f       0x38 /tmp/cclJ9Dsi.o
+ .debug_rnglists
+                0x00000067       0x6a /tmp/ccmhN0F1.o
+ .debug_rnglists
+                0x000000d1       0x19 /tmp/ccxuIexc.o
+ .debug_rnglists
+                0x000000ea       0xc5 /tmp/ccsACpUW.o
+
+.debug_line     0x00000000      0xe61
+ .debug_line    0x00000000      0x27d /tmp/cc8ddaPZ.o
+ .debug_line    0x0000027d      0x1bb /tmp/cclJ9Dsi.o
+ .debug_line    0x00000438      0x273 /tmp/ccmhN0F1.o
+ .debug_line    0x000006ab       0xe5 /tmp/ccxuIexc.o
+ .debug_line    0x00000790      0x477 /tmp/ccsACpUW.o
+ .debug_line    0x00000c07       0xbd /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_line    0x00000cc4      0x103 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_line    0x00000dc7       0x9a /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_str      0x00000000      0x6ae
+ .debug_str     0x00000000      0x6ae /tmp/cc8ddaPZ.o
+                                0x33a (size before relaxing)
+ .debug_str     0x000006ae      0x25f /tmp/cclJ9Dsi.o
+ .debug_str     0x000006ae      0x27a /tmp/ccmhN0F1.o
+ .debug_str     0x000006ae      0x1f2 /tmp/ccxuIexc.o
+ .debug_str     0x000006ae      0x223 /tmp/ccsACpUW.o
+ .debug_str     0x000006ae       0xba /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_str     0x000006ae      0x144 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_str     0x000006ae      0x159 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 /tmp/cc8ddaPZ.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 /tmp/cclJ9Dsi.o
+ .comment       0x00000026       0x27 /tmp/ccmhN0F1.o
+ .comment       0x00000026       0x27 /tmp/ccxuIexc.o
+ .comment       0x00000026       0x27 /tmp/ccsACpUW.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d /tmp/cc8ddaPZ.o
+ .ARM.attributes
+                0x0000002d       0x2d /tmp/cclJ9Dsi.o
+ .ARM.attributes
+                0x0000005a       0x2d /tmp/ccmhN0F1.o
+ .ARM.attributes
+                0x00000087       0x2d /tmp/ccxuIexc.o
+ .ARM.attributes
+                0x000000b4       0x2d /tmp/ccsACpUW.o
+ .ARM.attributes
+                0x000000e1       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .ARM.attributes
+                0x000000fe       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .ARM.attributes
+                0x0000011b       0x1d /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_frame    0x00000000      0x330
+ .debug_frame   0x00000000       0x38 /tmp/cc8ddaPZ.o
+ .debug_frame   0x00000038       0x58 /tmp/cclJ9Dsi.o
+ .debug_frame   0x00000090       0x50 /tmp/ccmhN0F1.o
+ .debug_frame   0x000000e0       0x38 /tmp/ccxuIexc.o
+ .debug_frame   0x00000118       0xe0 /tmp/ccsACpUW.o
+ .debug_frame   0x000001f8       0x24 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_frame   0x0000021c       0x4c /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_frame   0x00000268       0xc8 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_line_str
+                0x00000000       0x98
+ .debug_line_str
+                0x00000000       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_line_str
+                0x00000098       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_line_str
+                0x00000098       0x98 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a(_arm_cmpsf2.o)

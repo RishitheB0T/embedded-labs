@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="0.030" timestamp="2026-12-12T02:04:37.925612+00:00" hostname="vm"><testcase classname="lab4_coverage.test_gap_closers" name="test_reengage_starts_with_a_clean_controller" file="lab4_coverage/test_gap_closers.py" line="21" time="0.004"><properties><property name="requirements" value="REQ-CC-018" /><property name="level" value="unit" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+
+</system-out></testcase><testcase classname="lab4_coverage.test_gap_closers" name="test_no_integral_windup" file="lab4_coverage/test_gap_closers.py" line="39" time="0.001"><properties><property name="requirements" value="REQ-CC-019" /><property name="level" value="unit" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+
+</system-out></testcase><testcase classname="lab4_coverage.test_gap_closers" name="test_pid_survives_zero_dt" file="lab4_coverage/test_gap_closers.py" line="50" time="0.000"><properties><property name="level" value="unit" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+
+</system-out></testcase></testsuite></testsuites>

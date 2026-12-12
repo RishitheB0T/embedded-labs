@@ -1,0 +1,104 @@
+
+out/pil/speed_pi.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.SpeedPi_init:
+
+00000000 <SpeedPi_init>:
+   0:	movs	r3, #0
+   2:	str	r1, [r0, #0]
+   4:	str	r3, [r0, #4]
+   6:	bx	lr
+
+Disassembly of section .text.SpeedPi_step:
+
+00000000 <SpeedPi_step>:
+   0:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   4:	mov	r6, r0
+   6:	sub	sp, #12
+   8:	ldr	r0, [r2, #0]
+   a:	mov	r5, r1
+   c:	ldr	r1, [r2, #4]
+   e:	str	r3, [sp, #4]
+  10:	bl	0 <__aeabi_fsub>
+  14:	ldr	r1, [r6, #0]
+  16:	mov	r7, r0
+  18:	bl	0 <__aeabi_fmul>
+  1c:	ldr	r1, [r5, #4]
+  1e:	mov	r8, r0
+  20:	ldr.w	fp, [r5]
+  24:	mov	r0, r7
+  26:	bl	0 <__aeabi_fadd>
+  2a:	ldr	r1, [r6, #4]
+  2c:	bl	0 <__aeabi_fmul>
+  30:	mov	r1, fp
+  32:	bl	0 <__aeabi_fadd>
+  36:	mov	r4, r0
+  38:	mov	r0, r8
+  3a:	mov	r1, r4
+  3c:	bl	0 <__aeabi_fadd>
+  40:	mov	r9, r0
+  42:	ldr.w	sl, [r6, #12]
+  46:	mov	r1, r9
+  48:	mov	r0, sl
+  4a:	ldr	r6, [r6, #8]
+  4c:	bl	0 <__aeabi_fcmplt>
+  50:	cbz	r0, a2 <SpeedPi_step+0xa2>
+  52:	mov	r0, r7
+  54:	movs	r1, #0
+  56:	bl	0 <__aeabi_fcmpgt>
+  5a:	cbz	r0, a2 <SpeedPi_step+0xa2>
+  5c:	mov	r4, fp
+  5e:	mov	r1, r6
+  60:	mov	r0, r4
+  62:	bl	0 <__aeabi_fcmplt>
+  66:	cmp	r0, #0
+  68:	bne.n	c6 <SpeedPi_step+0xc6>
+  6a:	mov	r1, r4
+  6c:	mov	r0, sl
+  6e:	bl	0 <__aeabi_fcmplt>
+  72:	cmp	r0, #0
+  74:	bne.n	d6 <SpeedPi_step+0xd6>
+  76:	mov	r1, r4
+  78:	str	r4, [r5, #0]
+  7a:	mov	r0, r8
+  7c:	str	r7, [r5, #4]
+  7e:	bl	0 <__aeabi_fadd>
+  82:	mov	r1, r6
+  84:	mov	r4, r0
+  86:	bl	0 <__aeabi_fcmplt>
+  8a:	cbnz	r0, 98 <SpeedPi_step+0x98>
+  8c:	mov	r1, r4
+  8e:	mov	r0, sl
+  90:	bl	0 <__aeabi_fcmplt>
+  94:	cbz	r0, ca <SpeedPi_step+0xca>
+  96:	mov	r6, sl
+  98:	ldr	r3, [sp, #4]
+  9a:	str	r6, [r3, #0]
+  9c:	add	sp, #12
+  9e:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+  a2:	mov	r0, r9
+  a4:	mov	r1, r6
+  a6:	bl	0 <__aeabi_fcmplt>
+  aa:	cmp	r0, #0
+  ac:	beq.n	5e <SpeedPi_step+0x5e>
+  ae:	mov	r0, r7
+  b0:	movs	r1, #0
+  b2:	bl	0 <__aeabi_fcmplt>
+  b6:	cmp	r0, #0
+  b8:	bne.n	5c <SpeedPi_step+0x5c>
+  ba:	mov	r1, r6
+  bc:	mov	r0, r4
+  be:	bl	0 <__aeabi_fcmplt>
+  c2:	cmp	r0, #0
+  c4:	beq.n	6a <SpeedPi_step+0x6a>
+  c6:	mov	r4, r6
+  c8:	b.n	76 <SpeedPi_step+0x76>
+  ca:	mov	r6, r4
+  cc:	ldr	r3, [sp, #4]
+  ce:	str	r6, [r3, #0]
+  d0:	add	sp, #12
+  d2:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+  d6:	mov	r4, sl
+  d8:	b.n	76 <SpeedPi_step+0x76>
+  da:	nop

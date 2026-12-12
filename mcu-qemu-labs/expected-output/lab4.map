@@ -1,0 +1,233 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/lab4/lab4-interrupts/main.o
+ .group         0x00000000        0xc build/lab4/lab4-interrupts/main.o
+ .group         0x00000000        0xc build/lab4/lab4-interrupts/main.o
+ .text          0x00000000        0x0 build/lab4/lab4-interrupts/main.o
+ .data          0x00000000        0x0 build/lab4/lab4-interrupts/main.o
+ .bss           0x00000000        0x0 build/lab4/lab4-interrupts/main.o
+ .group         0x00000000        0xc build/lab4/common/startup.o
+ .group         0x00000000        0xc build/lab4/common/startup.o
+ .text          0x00000000        0x0 build/lab4/common/startup.o
+ .data          0x00000000        0x0 build/lab4/common/startup.o
+ .bss           0x00000000        0x0 build/lab4/common/startup.o
+ .debug_macro   0x00000000      0xac0 build/lab4/common/startup.o
+ .debug_macro   0x00000000      0x34e build/lab4/common/startup.o
+ .group         0x00000000        0xc build/lab4/common/uart.o
+ .group         0x00000000        0xc build/lab4/common/uart.o
+ .group         0x00000000        0xc build/lab4/common/uart.o
+ .text          0x00000000        0x0 build/lab4/common/uart.o
+ .data          0x00000000        0x0 build/lab4/common/uart.o
+ .bss           0x00000000        0x0 build/lab4/common/uart.o
+ .rodata        0x00000000       0x11 build/lab4/common/uart.o
+ .text.uart_put_hex
+                0x00000000       0x44 build/lab4/common/uart.o
+ .text.uart_put_fixed
+                0x00000000       0xcc build/lab4/common/uart.o
+ .text.uart_getc_nowait
+                0x00000000       0x2c build/lab4/common/uart.o
+ .debug_macro   0x00000000      0xac0 build/lab4/common/uart.o
+ .debug_macro   0x00000000      0x34e build/lab4/common/uart.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/lab4/lab4-interrupts/main.o
+LOAD build/lab4/common/startup.o
+LOAD build/lab4/common/uart.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x90
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x90 build/lab4/common/startup.o
+                0x00000000                vector_table
+
+.text           0x00000090      0x484
+ *(.text*)
+ .text.SysTick_Handler
+                0x00000090       0x1c build/lab4/lab4-interrupts/main.o
+                0x00000090                SysTick_Handler
+ .text.UART0_Handler
+                0x000000ac       0x48 build/lab4/lab4-interrupts/main.o
+                0x000000ac                UART0_Handler
+ .text.systick_init_1ms
+                0x000000f4       0x2c build/lab4/lab4-interrupts/main.o
+ .text.uart_rx_interrupt_init
+                0x00000120       0x28 build/lab4/lab4-interrupts/main.o
+ .text.led_init
+                0x00000148       0x40 build/lab4/lab4-interrupts/main.o
+ .text.task_10ms
+                0x00000188       0x1c build/lab4/lab4-interrupts/main.o
+ .text.task_blink
+                0x000001a4       0x80 build/lab4/lab4-interrupts/main.o
+ .text.handle_key
+                0x00000224       0x78 build/lab4/lab4-interrupts/main.o
+ .text.main     0x0000029c       0x94 build/lab4/lab4-interrupts/main.o
+                0x0000029c                main
+ .text.Reset_Handler
+                0x00000330       0x5c build/lab4/common/startup.o
+                0x00000330                Reset_Handler
+ .text.Default_Handler
+                0x0000038c        0x8 build/lab4/common/startup.o
+                0x0000038c                DebugMon_Handler
+                0x0000038c                HardFault_Handler
+                0x0000038c                PendSV_Handler
+                0x0000038c                NMI_Handler
+                0x0000038c                UsageFault_Handler
+                0x0000038c                Default_Handler
+                0x0000038c                MemManage_Handler
+                0x0000038c                SVC_Handler
+                0x0000038c                Timer0A_Handler
+                0x0000038c                SSI0_Handler
+                0x0000038c                BusFault_Handler
+ .text.uart_init
+                0x00000394       0x80 build/lab4/common/uart.o
+                0x00000394                uart_init
+ .text.uart_putc
+                0x00000414       0x30 build/lab4/common/uart.o
+                0x00000414                uart_putc
+ .text.uart_puts
+                0x00000444       0x38 build/lab4/common/uart.o
+                0x00000444                uart_puts
+ .text.uart_put_dec
+                0x0000047c       0x98 build/lab4/common/uart.o
+                0x0000047c                uart_put_dec
+
+.glue_7         0x00000514        0x0
+ .glue_7        0x00000514        0x0 linker stubs
+
+.glue_7t        0x00000514        0x0
+ .glue_7t       0x00000514        0x0 linker stubs
+
+.vfp11_veneer   0x00000514        0x0
+ .vfp11_veneer  0x00000514        0x0 linker stubs
+
+.v4_bx          0x00000514        0x0
+ .v4_bx         0x00000514        0x0 linker stubs
+
+.iplt           0x00000514        0x0
+ .iplt          0x00000514        0x0 build/lab4/lab4-interrupts/main.o
+
+.rodata         0x00000514       0xa4
+ *(.rodata*)
+ .rodata        0x00000514       0xa3 build/lab4/lab4-interrupts/main.o
+                0x000005b8                        . = ALIGN (0x4)
+ *fill*         0x000005b7        0x1 
+
+.rel.dyn        0x000005b8        0x0
+ .rel.iplt      0x000005b8        0x0 build/lab4/lab4-interrupts/main.o
+
+.data           0x20000000        0x4 load address 0x000005b8
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data.blink_period_ms
+                0x20000000        0x4 build/lab4/lab4-interrupts/main.o
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _edata = .
+                0x000005b8                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000004        0x0 load address 0x000005bc
+ .igot.plt      0x20000004        0x0 build/lab4/lab4-interrupts/main.o
+
+.bss            0x20000004       0x10 load address 0x000005bc
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _sbss = .
+ *(.bss*)
+ .bss.g_ms      0x20000004        0x4 build/lab4/lab4-interrupts/main.o
+                0x20000004                g_ms
+ .bss.g_key_count
+                0x20000008        0x4 build/lab4/lab4-interrupts/main.o
+                0x20000008                g_key_count
+ .bss.g_last_key
+                0x2000000c        0x1 build/lab4/lab4-interrupts/main.o
+                0x2000000c                g_last_key
+ *fill*         0x2000000d        0x3 
+ .bss.task10_runs
+                0x20000010        0x4 build/lab4/lab4-interrupts/main.o
+ *(COMMON)
+                0x20000014                        . = ALIGN (0x4)
+                0x20000014                        _ebss = .
+
+.stack_reserve  0x20000014      0x804 load address 0x000005bc
+                0x20000018                        . = ALIGN (0x8)
+ *fill*         0x20000014        0x4 
+                0x20000818                        . = (. + 0x800)
+ *fill*         0x20000018      0x800 
+OUTPUT(build/lab4.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x5a1
+ .debug_info    0x00000000      0x22f build/lab4/lab4-interrupts/main.o
+ .debug_info    0x0000022f      0x13f build/lab4/common/startup.o
+ .debug_info    0x0000036e      0x233 build/lab4/common/uart.o
+
+.debug_abbrev   0x00000000      0x352
+ .debug_abbrev  0x00000000      0x143 build/lab4/lab4-interrupts/main.o
+ .debug_abbrev  0x00000143       0xe9 build/lab4/common/startup.o
+ .debug_abbrev  0x0000022c      0x126 build/lab4/common/uart.o
+
+.debug_aranges  0x00000000       0xd8
+ .debug_aranges
+                0x00000000       0x60 build/lab4/lab4-interrupts/main.o
+ .debug_aranges
+                0x00000060       0x28 build/lab4/common/startup.o
+ .debug_aranges
+                0x00000088       0x50 build/lab4/common/uart.o
+
+.debug_rnglists
+                0x00000000       0x98
+ .debug_rnglists
+                0x00000000       0x45 build/lab4/lab4-interrupts/main.o
+ .debug_rnglists
+                0x00000045       0x19 build/lab4/common/startup.o
+ .debug_rnglists
+                0x0000005e       0x3a build/lab4/common/uart.o
+
+.debug_macro    0x00000000     0x1106
+ .debug_macro   0x00000000       0x39 build/lab4/lab4-interrupts/main.o
+ .debug_macro   0x00000039      0xac0 build/lab4/lab4-interrupts/main.o
+ .debug_macro   0x00000af9      0x34e build/lab4/lab4-interrupts/main.o
+ .debug_macro   0x00000e47      0x136 build/lab4/lab4-interrupts/main.o
+ .debug_macro   0x00000f7d       0x20 build/lab4/common/startup.o
+ .debug_macro   0x00000f9d       0x2d build/lab4/common/uart.o
+ .debug_macro   0x00000fca      0x13c build/lab4/common/uart.o
+
+.debug_line     0x00000000      0x50f
+ .debug_line    0x00000000      0x219 build/lab4/lab4-interrupts/main.o
+ .debug_line    0x00000219       0xb5 build/lab4/common/startup.o
+ .debug_line    0x000002ce      0x241 build/lab4/common/uart.o
+
+.debug_str      0x00000000     0x3f08
+ .debug_str     0x00000000     0x3f08 build/lab4/lab4-interrupts/main.o
+                               0x3f71 (size before relaxing)
+ .debug_str     0x00003f08     0x395d build/lab4/common/startup.o
+ .debug_str     0x00003f08     0x3ee0 build/lab4/common/uart.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/lab4/lab4-interrupts/main.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/lab4/common/startup.o
+ .comment       0x00000026       0x27 build/lab4/common/uart.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/lab4/lab4-interrupts/main.o
+ .ARM.attributes
+                0x0000002d       0x2d build/lab4/common/startup.o
+ .ARM.attributes
+                0x0000005a       0x2d build/lab4/common/uart.o
+
+.debug_frame    0x00000000      0x288
+ .debug_frame   0x00000000      0x138 build/lab4/lab4-interrupts/main.o
+ .debug_frame   0x00000138       0x48 build/lab4/common/startup.o
+ .debug_frame   0x00000180      0x108 build/lab4/common/uart.o

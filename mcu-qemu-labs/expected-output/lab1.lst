@@ -1,0 +1,231 @@
+
+build/lab1.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000090 <add>:
+uint32_t loop_count;              /* no start value    -> .bss    (Cleared)   */
+uint32_t greeting_len;            /* no start value    -> .bss    (Cleared)   */
+const char greeting[] = "hello";  /* never changes     -> .rodata (Constants) */
+
+static uint32_t add(uint32_t a, uint32_t b)   /* code -> .text (Code) */
+{
+  90:	b480      	push	{r7}
+  92:	b083      	sub	sp, #12
+  94:	af00      	add	r7, sp, #0
+  96:	6078      	str	r0, [r7, #4]
+  98:	6039      	str	r1, [r7, #0]
+    return a + b;
+  9a:	687a      	ldr	r2, [r7, #4]
+  9c:	683b      	ldr	r3, [r7, #0]
+  9e:	4413      	add	r3, r2
+}
+  a0:	4618      	mov	r0, r3
+  a2:	370c      	adds	r7, #12
+  a4:	46bd      	mov	sp, r7
+  a6:	bc80      	pop	{r7}
+  a8:	4770      	bx	lr
+
+000000aa <length>:
+
+static uint32_t length(const char *s)
+{
+  aa:	b480      	push	{r7}
+  ac:	b085      	sub	sp, #20
+  ae:	af00      	add	r7, sp, #0
+  b0:	6078      	str	r0, [r7, #4]
+    uint32_t n = 0;
+  b2:	2300      	movs	r3, #0
+  b4:	60fb      	str	r3, [r7, #12]
+    while (s[n] != '\0') {
+  b6:	e002      	b.n	be <length+0x14>
+        n++;
+  b8:	68fb      	ldr	r3, [r7, #12]
+  ba:	3301      	adds	r3, #1
+  bc:	60fb      	str	r3, [r7, #12]
+    while (s[n] != '\0') {
+  be:	687a      	ldr	r2, [r7, #4]
+  c0:	68fb      	ldr	r3, [r7, #12]
+  c2:	4413      	add	r3, r2
+  c4:	781b      	ldrb	r3, [r3, #0]
+  c6:	2b00      	cmp	r3, #0
+  c8:	d1f6      	bne.n	b8 <length+0xe>
+    }
+    return n;
+  ca:	68fb      	ldr	r3, [r7, #12]
+}
+  cc:	4618      	mov	r0, r3
+  ce:	3714      	adds	r7, #20
+  d0:	46bd      	mov	sp, r7
+  d2:	bc80      	pop	{r7}
+  d4:	4770      	bx	lr
+	...
+
+000000d8 <main>:
+
+int main(void)
+{
+  d8:	b580      	push	{r7, lr}
+  da:	b082      	sub	sp, #8
+  dc:	af00      	add	r7, sp, #0
+    fib[0] = 0;
+  de:	4b1d      	ldr	r3, [pc, #116]	@ (154 <main+0x7c>)
+  e0:	2200      	movs	r2, #0
+  e2:	601a      	str	r2, [r3, #0]
+    fib[1] = 1;
+  e4:	4b1b      	ldr	r3, [pc, #108]	@ (154 <main+0x7c>)
+  e6:	2201      	movs	r2, #1
+  e8:	605a      	str	r2, [r3, #4]
+    for (int i = 2; i < 10; i++) {
+  ea:	2302      	movs	r3, #2
+  ec:	607b      	str	r3, [r7, #4]
+  ee:	e015      	b.n	11c <main+0x44>
+        fib[i] = add(fib[i - 1], fib[i - 2]);
+  f0:	687b      	ldr	r3, [r7, #4]
+  f2:	3b01      	subs	r3, #1
+  f4:	4a17      	ldr	r2, [pc, #92]	@ (154 <main+0x7c>)
+  f6:	f852 2023 	ldr.w	r2, [r2, r3, lsl #2]
+  fa:	687b      	ldr	r3, [r7, #4]
+  fc:	3b02      	subs	r3, #2
+  fe:	4915      	ldr	r1, [pc, #84]	@ (154 <main+0x7c>)
+ 100:	f851 3023 	ldr.w	r3, [r1, r3, lsl #2]
+ 104:	4619      	mov	r1, r3
+ 106:	4610      	mov	r0, r2
+ 108:	f7ff ffc2 	bl	90 <add>
+ 10c:	4602      	mov	r2, r0
+ 10e:	4911      	ldr	r1, [pc, #68]	@ (154 <main+0x7c>)
+ 110:	687b      	ldr	r3, [r7, #4]
+ 112:	f841 2023 	str.w	r2, [r1, r3, lsl #2]
+    for (int i = 2; i < 10; i++) {
+ 116:	687b      	ldr	r3, [r7, #4]
+ 118:	3301      	adds	r3, #1
+ 11a:	607b      	str	r3, [r7, #4]
+ 11c:	687b      	ldr	r3, [r7, #4]
+ 11e:	2b09      	cmp	r3, #9
+ 120:	dde6      	ble.n	f0 <main+0x18>
+    }
+
+    /* Use the .rodata and .data values, so the linker keeps them
+     * (it throws away anything nobody uses). .data is in RAM: we may change it. */
+    greeting_len = length(greeting);
+ 122:	480d      	ldr	r0, [pc, #52]	@ (158 <main+0x80>)
+ 124:	f7ff ffc1 	bl	aa <length>
+ 128:	4603      	mov	r3, r0
+ 12a:	4a0c      	ldr	r2, [pc, #48]	@ (15c <main+0x84>)
+ 12c:	6013      	str	r3, [r2, #0]
+    if (boot_magic == 0xC0FFEEu && greeting_len == 5u) {
+ 12e:	4b0c      	ldr	r3, [pc, #48]	@ (160 <main+0x88>)
+ 130:	681b      	ldr	r3, [r3, #0]
+ 132:	4a0c      	ldr	r2, [pc, #48]	@ (164 <main+0x8c>)
+ 134:	4293      	cmp	r3, r2
+ 136:	d107      	bne.n	148 <main+0x70>
+ 138:	4b08      	ldr	r3, [pc, #32]	@ (15c <main+0x84>)
+ 13a:	681b      	ldr	r3, [r3, #0]
+ 13c:	2b05      	cmp	r3, #5
+ 13e:	d103      	bne.n	148 <main+0x70>
+        boot_magic = 0xC0DEu;
+ 140:	4b07      	ldr	r3, [pc, #28]	@ (160 <main+0x88>)
+ 142:	f24c 02de 	movw	r2, #49374	@ 0xc0de
+ 146:	601a      	str	r2, [r3, #0]
+    }
+
+    /* A microcontroller program never ends: there is no OS to return to. */
+    while (1) {
+        loop_count++;
+ 148:	4b07      	ldr	r3, [pc, #28]	@ (168 <main+0x90>)
+ 14a:	681b      	ldr	r3, [r3, #0]
+ 14c:	3301      	adds	r3, #1
+ 14e:	4a06      	ldr	r2, [pc, #24]	@ (168 <main+0x90>)
+ 150:	6013      	str	r3, [r2, #0]
+ 152:	e7f9      	b.n	148 <main+0x70>
+ 154:	20000004 	.word	0x20000004
+ 158:	000001d0 	.word	0x000001d0
+ 15c:	20000030 	.word	0x20000030
+ 160:	20000000 	.word	0x20000000
+ 164:	00c0ffee 	.word	0x00c0ffee
+ 168:	2000002c 	.word	0x2000002c
+
+0000016c <Reset_Handler>:
+    Default_Handler,            /* IRQ 18: watchdog */
+    Timer0A_Handler,            /* IRQ 19: general-purpose timer 0A */
+};
+
+void Reset_Handler(void)
+{
+ 16c:	b580      	push	{r7, lr}
+ 16e:	b082      	sub	sp, #8
+ 170:	af00      	add	r7, sp, #0
+    /* Step 1 "Copy": start values of initialised globals live in flash
+     * (_sidata). Copy them, word by word, to their home in RAM. */
+    uint32_t *src = &_sidata;
+ 172:	4b10      	ldr	r3, [pc, #64]	@ (1b4 <Reset_Handler+0x48>)
+ 174:	607b      	str	r3, [r7, #4]
+    uint32_t *dst = &_sdata;
+ 176:	4b10      	ldr	r3, [pc, #64]	@ (1b8 <Reset_Handler+0x4c>)
+ 178:	603b      	str	r3, [r7, #0]
+    while (dst < &_edata) {
+ 17a:	e007      	b.n	18c <Reset_Handler+0x20>
+        *dst++ = *src++;
+ 17c:	687a      	ldr	r2, [r7, #4]
+ 17e:	1d13      	adds	r3, r2, #4
+ 180:	607b      	str	r3, [r7, #4]
+ 182:	683b      	ldr	r3, [r7, #0]
+ 184:	1d19      	adds	r1, r3, #4
+ 186:	6039      	str	r1, [r7, #0]
+ 188:	6812      	ldr	r2, [r2, #0]
+ 18a:	601a      	str	r2, [r3, #0]
+    while (dst < &_edata) {
+ 18c:	683b      	ldr	r3, [r7, #0]
+ 18e:	4a0b      	ldr	r2, [pc, #44]	@ (1bc <Reset_Handler+0x50>)
+ 190:	4293      	cmp	r3, r2
+ 192:	d3f3      	bcc.n	17c <Reset_Handler+0x10>
+    }
+
+    /* Step 2 "Clear": C promises that globals without a start value begin
+     * at 0. RAM holds random junk at power-on, so zero .bss ourselves. */
+    dst = &_sbss;
+ 194:	4b0a      	ldr	r3, [pc, #40]	@ (1c0 <Reset_Handler+0x54>)
+ 196:	603b      	str	r3, [r7, #0]
+    while (dst < &_ebss) {
+ 198:	e004      	b.n	1a4 <Reset_Handler+0x38>
+        *dst++ = 0;
+ 19a:	683b      	ldr	r3, [r7, #0]
+ 19c:	1d1a      	adds	r2, r3, #4
+ 19e:	603a      	str	r2, [r7, #0]
+ 1a0:	2200      	movs	r2, #0
+ 1a2:	601a      	str	r2, [r3, #0]
+    while (dst < &_ebss) {
+ 1a4:	683b      	ldr	r3, [r7, #0]
+ 1a6:	4a07      	ldr	r2, [pc, #28]	@ (1c4 <Reset_Handler+0x58>)
+ 1a8:	4293      	cmp	r3, r2
+ 1aa:	d3f6      	bcc.n	19a <Reset_Handler+0x2e>
+    }
+
+    /* Step 3: hand over to the program. */
+    main();
+ 1ac:	f7ff ff94 	bl	d8 <main>
+
+    /* main() should never return on a microcontroller: there is nobody to
+     * return to. If it does, park the CPU here. */
+    while (1) {
+ 1b0:	bf00      	nop
+ 1b2:	e7fd      	b.n	1b0 <Reset_Handler+0x44>
+ 1b4:	000001d8 	.word	0x000001d8
+ 1b8:	20000000 	.word	0x20000000
+ 1bc:	20000004 	.word	0x20000004
+ 1c0:	20000004 	.word	0x20000004
+ 1c4:	20000034 	.word	0x20000034
+
+000001c8 <Default_Handler>:
+/* Any interrupt we did not write a handler for ends up here. In gdb, if you
+ * find the CPU stuck in this loop, type:  p/x $xpsr & 0x1ff
+ * That number is the exception that fired (3 = HardFault, 15 = SysTick,
+ * 16 + n = IRQ n). */
+void Default_Handler(void)
+{
+ 1c8:	b480      	push	{r7}
+ 1ca:	af00      	add	r7, sp, #0
+    while (1) {
+ 1cc:	bf00      	nop
+ 1ce:	e7fd      	b.n	1cc <Default_Handler+0x4>

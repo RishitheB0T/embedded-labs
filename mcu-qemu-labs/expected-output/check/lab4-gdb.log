@@ -1,0 +1,46 @@
+Reset_Handler () at common/startup.c:85
+85	{
+
+=== 1. Stop at the first SysTick interrupt ===
+Breakpoint 1 at 0x94: file lab4-interrupts/main.c, line 35.
+
+Breakpoint 1, SysTick_Handler () at lab4-interrupts/main.c:35
+35	    g_ms++;
+Nobody called SysTick_Handler: the CPU jumped here by itself.
+The backtrace shows what it interrupted, below "<signal handler called>":
+#0  SysTick_Handler () at lab4-interrupts/main.c:35
+#1  <signal handler called>
+#2  main () at lab4-interrupts/main.c:120
+
+=== 2. The fingerprints of an interrupt ===
+$1 = 0xfffffff9
+LR = 0xfffffff9 is a magic "EXC_RETURN" value, not a real address. When the
+handler returns to it, the CPU restores the interrupted code's registers.
+$2 = 15
+The low bits of xPSR = which exception is running: 15 = SysTick.
+$3 = 0
+
+=== 3. Skip 99 more ticks: g_ms counts milliseconds ===
+
+Breakpoint 1, SysTick_Handler () at lab4-interrupts/main.c:35
+35	    g_ms++;
+$4 = 100
+
+=== 4. Stop in the LED task and look at the scheduler's numbers ===
+Breakpoint 2 at 0x1ac: file lab4-interrupts/main.c, line 83.
+
+Breakpoint 2, task_blink (now=500) at lab4-interrupts/main.c:83
+83	    GPIO_DATA(GPIOF_BASE) ^= LED_MASK;
+$5 = 500
+$6 = 50
+$7 = 500
+#0  task_blink (now=500) at lab4-interrupts/main.c:83
+#1  0x000002fa in main () at lab4-interrupts/main.c:131
+
+=== 5. Read hardware registers by name (works because of -g3) ===
+$8 = 0x30d3
+$9 = 0x10007
+$10 = 0x0
+
+=== Tour finished: stopping QEMU ===
+[Inferior 1 (process 1) killed]

@@ -1,0 +1,71 @@
+
+Part A - from s to z: the PI as a difference equation
+-----------------------------------------------------
+  design from Lab 3: C(s) = Kp + Ki/s = (8.2356 s + 2.0833) / s, sampled every Ts = 0.01 s
+  z means 'one sample later'. A method replaces s with an expression in z:
+  forward Euler       u[k] = u[k-1] +  8.23556 e[k]  -8.21472 e[k-1]      (den [ 1. -1.])
+  backward Euler      u[k] = u[k-1] +  8.25639 e[k]  -8.23556 e[k-1]      (den [ 1. -1.])
+  Tustin (trapezoid)  u[k] = u[k-1] +  8.24597 e[k]  -8.22514 e[k-1]      (den [ 1. -1.])
+[lab6] PASS  Tustin b0 = Kp + Ki Ts/2: 8.246 (expected 8.246 +/- 1e-09)
+[lab6] PASS  Tustin b1 = Ki Ts/2 - Kp: -8.225 (expected -8.225 +/- 1e-09)
+[lab6] PASS  backward Euler b0 = Kp + Ki Ts: 8.256 (expected 8.256 +/- 1e-09)
+  At 10 ms the three differ only in the 4th digit: this controller is slow next to 100 Hz.
+  The generated code uses the 'positional' form: P part + a separate integral, so the
+  anti-windup can stop the integral alone. Same numbers, easier to protect.
+
+Part B - how slow can the ECU task be?
+--------------------------------------
+  discrete closed loop (plant held between samples + Tustin PI) goes unstable at Ts = 2.62 s
+  (a discrete loop is stable when every pole lies inside the circle of radius 1)
+  Ts =  0.01 s: largest pole radius 0.996 (stable), overshoot    18.1 %
+  Ts =  0.50 s: largest pole radius 0.838 (stable), overshoot    29.8 %
+  Ts =  1.00 s: largest pole radius 0.711 (stable), overshoot    43.5 %
+  Ts =  2.00 s: largest pole radius 0.647 (stable), overshoot   108.4 %
+  Ts =  3.00 s: largest pole radius 1.752 (UNSTABLE), overshoot  7694.8 %
+  continuous design: overshoot 17.9 %. At 10 ms the ECU matches it to 0.13 percentage points.
+  Rule of thumb: sample at least 10x faster than the loop's bandwidth (~1 rad/s, 0.16 Hz here).
+  10 ms is far more than cruise control needs; a motor current loop needs 10 to 100 us.
+[lab6] PASS  10 ms discrete loop matches the continuous overshoot: 18.05 pp (expected 17.92 +/- 0.5 pp)
+[lab6] PASS  instability needs a sample time far above 10 ms: 2.617 s (limit > 0.5 s)
+[lab6] PASS  a 3 s task makes the loop unstable
+  saved plot out/lab6_sample_time.png
+
+Part C - generate the C code
+----------------------------
+  wrote lab6_discrete_c/gen/speed_pi.h
+  wrote lab6_discrete_c/gen/speed_pi.c
+  wrote lab6_discrete_c/gen/speed_pi_q16.h
+  wrote lab6_discrete_c/gen/speed_pi_q16.c
+
+Part D - SIL: the generated C, compiled for the PC, called from Python
+----------------------------------------------------------------------
+  gcc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC -Ilab6_discrete_c/gen lab6_discrete_c/gen/speed_pi.c lab6_discrete_c/gen/speed_pi_q16.c -o out/libspeed_pi.so
+  open loop: 2000 input pairs (15 s of driving + 500 random jumps). Largest MIL-SIL difference 2.22e-05 % (float32 rounding)
+[lab6] PASS  SIL matches MIL on every test vector: 2.221e-05 % (limit < 0.001 %)
+  closed loop with the car (60 s, hill, set-speed change): largest speed difference 1.96e-06 km/h
+[lab6] PASS  closed loop: SIL drives the car like MIL: 1.959e-06 km/h (limit < 0.01 km/h)
+
+Part E - fixed point (Q16.16): bit-exact twin, and how close to float it drives
+-------------------------------------------------------------------------------
+  Python integer model vs C on 2000 vectors: 0 differences
+[lab6] PASS  fixed-point C is bit-exact with its Python model: 0 mismatches
+  fixed point vs float64 model on the same vectors: largest difference 0.0114 %
+  closed loop: fixed point drives the car within 0.0005 km/h of the float model
+[lab6] PASS  fixed-point output within 0.05 % of float: 0.01143 % (limit < 0.05 %)
+[lab6] PASS  fixed-point closed loop within 0.05 km/h of float: 0.0005018 km/h (limit < 0.05 km/h)
+  saved plot out/lab6_mil_sil.png
+
+Part F - PIL: the same code on a Cortex-M3 (QEMU lm3s6965evb)
+-------------------------------------------------------------
+  built out/pil/pil.elf; controller code in flash: float 244 bytes (+ the soft-float library), fixed point 336 bytes
+  QEMU printed 2000 results (expected 2000)
+[lab6] PASS  PIL ran every vector
+  float: 2000 of 2000 outputs identical to the PC's, bit for bit
+  fixed: 2000 of 2000 outputs identical to the PC's, bit for bit
+[lab6] PASS  PIL float results are bit-exact with SIL
+[lab6] PASS  PIL fixed-point results are bit-exact with SIL
+  about 601 instructions per float step (software floating point on a chip with no FPU)
+  about 75 instructions per fixed-point step: 8.1x fewer
+  (QEMU counts instructions, not real cycles; a real PIL bench measures time on the chip.)
+[lab6] PASS  fixed point needs far fewer instructions than soft float: 8.059x (limit > 2x)
+[lab6] 15 of 15 checks passed

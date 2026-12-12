@@ -1,0 +1,12 @@
+Timer with period zero, disabling
+
+Lab 4: SysTick every 1 ms, 10 ms task, LED task. Keys: f / s / n
+[t=500 ms] LED ON   (10 ms task has run 50 times)
+[t=1000 ms] LED off  (10 ms task has run 100 times)
+key 'f' -> blink period 100 ms
+[t=1500 ms] LED ON   (10 ms task has run 150 times)
+[t=1600 ms] LED off  (10 ms task has run 160 times)
+key 's' -> blink period 1000 ms
+[t=1700 ms] LED ON   (10 ms task has run 170 times)
+[t=2700 ms] LED off  (10 ms task has run 270 times)
+qemu-system-arm: terminating on signal 15 from pid 1367 (timeout)

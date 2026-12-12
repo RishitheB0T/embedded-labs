@@ -1,0 +1,43 @@
+Reset_Handler () at common/startup.c:85
+85	{
+
+=== 1. Stop when the first sensor reading starts ===
+Breakpoint 1 at 0x680: file lab5-spi-sensor/max1111.c, line 27.
+
+Breakpoint 1, max1111_read (channel=0 '\000', counts=0x2000ffc4 "") at lab5-spi-sensor/max1111.c:27
+27	    uint8_t control = CTRL_START | channel_bits[channel & 3u] |
+$1 = 0 '\000'
+
+=== 2. Let the 3 SPI bytes go out and come back, then look at them ===
+Temporary breakpoint 2 at 0x6b0: file lab5-spi-sensor/max1111.c, line 34.
+
+Temporary breakpoint 2, max1111_read (channel=0 '\000', counts=0x2000ffc4 "") at lab5-spi-sensor/max1111.c:34
+34	    spi_deselect();
+$2 = 0x8f
+$3 = 0x17
+$4 = 0x0
+The result is (hi << 2) | (lo >> 6):
+$5 = 0x5c
+
+=== 3. The SPI controller's registers, read straight from their addresses ===
+CR0 and CR1 (0x40008000, 0x40008004):
+0x40008000:	0x00000107	0x00000002
+SR, the status register (0x4000800C):
+0x4000800c:	0x00000003
+SR = 0x3: transmit queue empty (bit 0) and not full (bit 1), nothing to read.
+We skip DR (0x40008008) on purpose: reading it, even from the debugger,
+takes a byte out of the receive queue. Hardware registers can have side effects.
+
+=== 4. The message, just before virtual-ecu's encode function packs it ===
+Breakpoint 3 at 0x1a2: file ../virtual-ecu/common/can_messages.h, line 72.
+
+Breakpoint 3, encode_vehicle_speed (m=0x2000ffa0, f=0x2000ff90) at ../virtual-ecu/common/can_messages.h:72
+72	    f->id = MSG_VEHICLE_SPEED; f->dlc = 8;
+$6 = {speed_kph = 90.219999999999999, accel_mps2 = 0.81999999999999995, grade_pct = 1, counter = 0 '\000'}
+task_100ms (now=100) at lab5-spi-sensor/main.c:77
+77	    uart_puts("[t=");
+$7 = {id = 0x100, dlc = 0x8, data = {0x3e, 0x23, 0x52, 0x0, 0xa, 0x0, 0x0, 0xe0}}
+Same bytes as the "CAN 100#..." line the firmware prints.
+
+=== Tour finished: stopping QEMU ===
+[Inferior 1 (process 1) killed]

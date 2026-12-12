@@ -1,0 +1,12 @@
+Timer with period zero, disabling
+
+Lab 5: sensor ECU. Reading the MAX1111 ADC over SPI every 100 ms
+[t=100 ms] ADC 0xB0 0x40 0x60 -> speed 172.57 km/h, accel -4.98 m/s2, grade -4.9 %
+CAN 100#69430EFECFFF004F
+[t=200 ms] ADC 0xB0 0x40 0x60 -> speed 172.57 km/h, accel -4.98 m/s2, grade -4.9 %
+CAN 100#69430EFECFFF014E
+[t=300 ms] ADC 0xB0 0x40 0x60 -> speed 172.57 km/h, accel -4.98 m/s2, grade -4.9 %
+CAN 100#69430EFECFFF024D
+[t=400 ms] ADC 0xB0 0x40 0x60 -> speed 172.57 km/h, accel -4.98 m/s2, grade -4.9 %
+CAN 100#69430EFECFFF034C
+qemu-system-arm: terminating on signal 15 from pid 1401 (timeout)

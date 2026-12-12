@@ -1,0 +1,35 @@
+# build/cluster_ecu vcan0 while the virtual-ecu plant, ecu and restbus ran, after: drive cruise 80
+
+[cluster] mini AUTOSAR cluster ECU on vcan0 (socketcan). Ctrl+C to stop.
+[cluster] speed ---      overspeed off  speed signal LOST  cruise unknown
+[cluster] speed   0 km/h  overspeed off  speed signal ok    cruise off
+[cluster] speed   4 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  11 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  17 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  23 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  29 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  35 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  42 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  48 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  54 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  60 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  65 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  71 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  77 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  81 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  81 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[cluster] speed  80 km/h  overspeed off  speed signal ok    cruise ACTIVE
+[os] task report
+[os]   Task_10ms    every   10 ms  ran   2885 times  longest run 3074 us
+[os]   Task_1000ms  every 1000 ms  ran     29 times  longest run 5400 us

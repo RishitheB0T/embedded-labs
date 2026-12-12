@@ -1,0 +1,33 @@
+
+=================================================================
+==2470==ERROR: LeakSanitizer: detected memory leaks
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x7f88c7efe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55a9d2be4a25 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x55a9d2be43ec in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #3 0x55a9d2be43ec in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > > std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >(std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&) /usr/include/c++/13/bits/allocated_ptr.h:98
+    #4 0x55a9d2be41e6 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Ecu, std::allocator<void>, char const (&) [8]>(Ecu*&, std::_Sp_alloc_shared_tag<std::allocator<void> >, char const (&) [8]) /usr/include/c++/13/bits/shared_ptr_base.h:969
+    #5 0x55a9d2be3fcf in std::__shared_ptr<Ecu, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>, char const (&) [8]>(std::_Sp_alloc_shared_tag<std::allocator<void> >, char const (&) [8]) /usr/include/c++/13/bits/shared_ptr_base.h:1712
+    #6 0x55a9d2be3c94 in std::shared_ptr<Ecu>::shared_ptr<std::allocator<void>, char const (&) [8]>(std::_Sp_alloc_shared_tag<std::allocator<void> >, char const (&) [8]) /usr/include/c++/13/bits/shared_ptr.h:464
+    #7 0x55a9d2be3358 in std::shared_ptr<std::enable_if<!std::is_array<Ecu>::value, Ecu>::type> std::make_shared<Ecu, char const (&) [8]>(char const (&) [8]) /usr/include/c++/13/bits/shared_ptr.h:1010
+    #8 0x55a9d2be26d7 in main /tmp/work/cpp-aaos-lab/lab5_debug/bug_cycle.cpp:27
+    #9 0x7f88c762a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7f88c762a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x55a9d2be2504 in _start (/tmp/work/cpp-aaos-lab/build/debug/lab5_debug/bug_cycle_asan+0x2504) (BuildId: bc8282b333aa8e0211effcd9c42d275115b008c2)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x7f88c7efe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55a9d2be4a25 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x55a9d2be43ec in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #3 0x55a9d2be43ec in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > > std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >(std::allocator<std::_Sp_counted_ptr_inplace<Ecu, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&) /usr/include/c++/13/bits/allocated_ptr.h:98
+    #4 0x55a9d2be41e6 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Ecu, std::allocator<void>, char const (&) [8]>(Ecu*&, std::_Sp_alloc_shared_tag<std::allocator<void> >, char const (&) [8]) /usr/include/c++/13/bits/shared_ptr_base.h:969
+    #5 0x55a9d2be3fcf in std::__shared_ptr<Ecu, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>, char const (&) [8]>(std::_Sp_alloc_shared_tag<std::allocator<void> >, char const (&) [8]) /usr/include/c++/13/bits/shared_ptr_base.h:1712
+    #6 0x55a9d2be3c94 in std::shared_ptr<Ecu>::shared_ptr<std::allocator<void>, char const (&) [8]>(std::_Sp_alloc_shared_tag<std::allocator<void> >, char const (&) [8]) /usr/include/c++/13/bits/shared_ptr.h:464
+    #7 0x55a9d2be3358 in std::shared_ptr<std::enable_if<!std::is_array<Ecu>::value, Ecu>::type> std::make_shared<Ecu, char const (&) [8]>(char const (&) [8]) /usr/include/c++/13/bits/shared_ptr.h:1010
+    #8 0x55a9d2be269f in main /tmp/work/cpp-aaos-lab/lab5_debug/bug_cycle.cpp:26
+    #9 0x7f88c762a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7f88c762a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x55a9d2be2504 in _start (/tmp/work/cpp-aaos-lab/build/debug/lab5_debug/bug_cycle_asan+0x2504) (BuildId: bc8282b333aa8e0211effcd9c42d275115b008c2)
+
+SUMMARY: AddressSanitizer: 128 byte(s) leaked in 2 allocation(s).

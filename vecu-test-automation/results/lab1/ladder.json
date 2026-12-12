@@ -1,0 +1,30 @@
+{
+  "rungs": [
+    {
+      "rung": "MIL (Python model)",
+      "wall_s": 0.011409511000010752,
+      "peak_kph": 81.09,
+      "settled_min": 79.98,
+      "settled_max": 80.0,
+      "pass": true
+    },
+    {
+      "rung": "SIL (C code, in-process)",
+      "wall_s": 0.03240424199999836,
+      "peak_kph": 81.09,
+      "settled_min": 79.98,
+      "settled_max": 80.0,
+      "pass": true
+    },
+    {
+      "rung": "vECU (programs on the udp bus, x5)",
+      "wall_s": 8.002295231000005,
+      "peak_kph": 81.09,
+      "settled_min": 79.98,
+      "settled_max": 80.0,
+      "pass": true
+    }
+  ],
+  "vecu_vs_mil_max_kph": 0.072,
+  "frames_compared": 3999
+}

@@ -1,0 +1,15 @@
+[canmon] listening on vcan0 (udp-multicast). Ctrl+C to stop.
+(    0.841) vcan0  100  [8] 3E 23 52 00 0A 00 00 E0  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=0
+(    0.939) vcan0  100  [8] 3E 23 52 00 0A 00 01 E1  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=1
+(    1.039) vcan0  100  [8] 3E 23 52 00 0A 00 02 E2  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=2
+(    1.139) vcan0  100  [8] 3E 23 52 00 0A 00 03 E3  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=3
+(    1.239) vcan0  100  [8] 3E 23 52 00 0A 00 04 E4  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=4
+(    1.339) vcan0  100  [8] 3E 23 52 00 0A 00 05 E5  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=5
+(    1.440) vcan0  100  [8] 3E 23 52 00 0A 00 06 E6  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=6
+(    1.540) vcan0  100  [8] 3E 23 52 00 0A 00 07 E7  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=7
+(    1.640) vcan0  100  [8] 3E 23 52 00 0A 00 08 E8  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=8
+(    1.740) vcan0  100  [8] 3E 23 52 00 0A 00 09 E9  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=9
+(    1.840) vcan0  100  [8] 3E 23 52 00 0A 00 0A EA  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=10
+(    1.940) vcan0  100  [8] 3E 23 52 00 0A 00 0B EB  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=11
+(    2.042) vcan0  100  [8] 3E 23 52 00 0A 00 0C EC  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=12
+(    2.142) vcan0  100  [8] 3E 23 52 00 0A 00 0D ED  | VEHICLE_SPEED  speed=90.22 km/h accel=0.82 m/s2 grade=1.0% ctr=13

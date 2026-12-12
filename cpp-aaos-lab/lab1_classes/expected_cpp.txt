@@ -1,0 +1,8 @@
+1. after b.accelerate(50): a=0 b=50
+2. after r.accelerate(30): a=30
+3. after by_value(a):     a=30
+4. after by_reference(a): a=40
+5. after by_pointer(&a):  a=50
+6. read_only(a) = 50
+7. fleet[0]=55 a=50
+8. sizeof(Vehicle) = 48 bytes, all in one block

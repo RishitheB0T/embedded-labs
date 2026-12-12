@@ -1,0 +1,24 @@
+PASS  MQTT: telemetry arrives from all 4 cars  (car-01, car-02, car-03, car-04)
+PASS  MQTT: one message = 10 samples, 100 ms apart, under AWS's 5 KB billing block  (largest 1133 bytes)
+PASS  Database: rows stored for all 4 cars  (car-01: 2840, car-02: 2840, car-03: 2840, car-04: 2790)
+PASS  Database: newest row is under 3 s old (ingest keeps up)  (1.05 s)
+PASS  Database: the per-minute continuous aggregate answers  (24 car-minutes)
+PASS  Twin: 4 cars online
+PASS  Twin: learnt the van's mass from its birth message
+PASS  Command: cloud sets car-02's cruise to 125 km/h and the car reports it back (shadow in sync)  (0.0 s)
+PASS  Fault 'noisy' on car-01: the twin raises an alarm  (after 1 s, kind 'speed sensor', likely ['none', 0.3933333333333333])
+PASS  Fault 'noisy': blamed on the speed sensor
+PASS  Fault removed from car-01: the alarm clears  (after 2 s)
+PASS  Fault 'brake_drag' on car-01: the twin raises an alarm  (after 2 s, kind 'drivetrain or brakes', likely ['brake_drag', 0.9333333333333333])
+PASS  Fault 'brake_drag': blamed on the drivetrain or brakes
+PASS  Fault removed from car-01: the alarm clears  (after 2 s)
+... stopping the broker for 20 s (a car driving through a tunnel)
+PASS  Broker outage: no hole in car-01's stored data (the gateway buffered and sent it later)  (338 rows, largest step 0.10 s)
+... switching car-04 off
+PASS  Twin sees car-04 go offline  (0 s)
+PASS  Twin sees car-04 back online  (0 s)
+PASS  Replay: a recorded drive of car-03 ran through the twin again  (drive 1797041797, 5.19 min, faults ['drift'])
+PASS  Replay: the recorded fault raises an alarm again  (autoencoder, iforest, stats)
+PASS  Twin: trained models loaded  (2026-12-12 02:16 UTC)
+PASS  Twin: isolation forest and autoencoder score live data  ({'stats': 0.181, 'iforest': 0.659, 'autoencoder': 0.072})
+ALL CHECKS PASSED

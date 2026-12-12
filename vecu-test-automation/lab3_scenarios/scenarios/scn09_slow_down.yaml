@@ -1,0 +1,11 @@
+id: SCN-09
+title: Lower the set speed from 110 to 60 km/h
+requirements: [REQ-CC-014]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 110}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 30
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 60}}
+  - expect: {signal: ACTUATOR_CMD.BrakeCmd, above: 0, within: 10}
+  - wait: 30
+  - check: {signal: VEHICLE_SPEED.VehicleSpeed, near: 60, tol: 1.0}

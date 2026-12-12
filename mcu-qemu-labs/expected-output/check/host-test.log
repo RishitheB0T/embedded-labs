@@ -1,0 +1,25 @@
+Lab 5 sensor driver, tested on the PC against a fake MAX1111
+1. each channel returns that channel's input
+  ok    max1111_read(0, &v) == 0 && v == 0x5C
+  ok    max1111_read(1, &v) == 0 && v == 0x8A
+  ok    max1111_read(2, &v) == 0 && v == 0x86
+  ok    max1111_read(3, &v) == 0 && v == 0xFF
+2. the driver speaks the protocol: 3 bytes, the right control byte
+  ok    fake_transfers == 3
+  ok    fake_last_control == 0x8F
+3. every possible value (0..255) survives the trip
+  ok    all_ok
+4. an impossible reply is reported, not silently used
+  ok    max1111_read(0, &v) == -1
+5. unit conversion at the ends of each range
+  ok    adc_counts_to_mv(0) == 0
+  ok    adc_counts_to_mv(255) == 3300
+  ok    speed_centi_kph(0) == 0
+  ok    speed_centi_kph(3300) == 25000
+  ok    accel_centi_mps2(1650) == 0
+  ok    accel_centi_mps2(0) == -1000
+  ok    grade_deci_pct(3300) == 200
+6. the full chain gives the same number the QEMU run prints
+  ok    speed_centi_kph(adc_counts_to_mv(0x5C)) == 9022
+
+ALL CHECKS PASSED

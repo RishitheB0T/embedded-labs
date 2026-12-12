@@ -1,0 +1,74 @@
+
+=== 1. Stop the first time the PID runs ===
+Breakpoint 1 at 0x295c7: file /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/pid.cpp, line 17.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Sil.AcceleratesToSetSpeedWithoutOvershoot
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sil
+[ RUN      ] Sil.AcceleratesToSetSpeedWithoutOvershoot
+
+Breakpoint 1, vecu::Pid::update (this=0x7fffffffadf0, setpoint=30.060000000000002, measurement=30.000000000000004, dt_s=0.01) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/pid.cpp:17
+17	double Pid::update(double setpoint, double measurement, double dt_s) noexcept {
+
+=== 2. Who called us? (the backtrace, newest call first) ===
+#0  vecu::Pid::update (this=0x7fffffffadf0, setpoint=30.060000000000002, measurement=30.000000000000004, dt_s=0.01) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/pid.cpp:17
+#1  0x000055555557ddc8 in vecu::CruiseController::step (this=0x7fffffffada8, in=..., dt_s=0.01) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/cruise_controller.cpp:95
+#2  0x0000555555579b4b in vecu::(anonymous namespace)::Sil::run (this=0x7fffffffad50, seconds=40) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/test/test_sil.cpp:33
+
+=== 3. The arguments, then the whole object (*this) ===
+this = 0x7fffffffadf0
+setpoint = 30.060000000000002
+measurement = 30.000000000000004
+dt_s = 0.01
+$1 = {
+  gains_ = {
+    kp = 8,
+    ki = 1.6000000000000001,
+    kd = 0.59999999999999998
+  },
+  out_ = {
+    min = -100,
+    max = 100
+  },
+  d_filter_tau_s_ = 0.10000000000000001,
+  integral_ = 0,
+  prev_measurement_ = 0,
+  d_filtered_ = 0,
+  has_prev_ = false
+}
+
+=== 4. Run to the end of update() and see what it returned ===
+0x000055555557ddc8 in vecu::CruiseController::step (this=0x7fffffffada8, in=..., dt_s=0.01) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/cruise_controller.cpp:95
+95	        double effort = pid_.update(target_kph_, in.speed_kph, dt_s) + ff;
+Value returned is $2 = 0.48095999999998973
+
+=== 5. finish left us in the caller, CruiseController::step. Look around ===
+$3 = vecu::CruiseState::Active
+$4 = 30.060000000000002
+$5 = (const vecu::CruiseInputs &) @0x7fffffffae60: {
+  speed_kph = 30.000000000000004,
+  speed_valid = true,
+  speed_fault_flags = 0 '\000',
+  cruise_switch_on = true,
+  brake_pedal = false,
+  driver_set_speed_kph = 80,
+  ignition_on = true,
+  gear = vecu::Gear::D,
+  body_valid = true
+}
+
+=== 6. Conditional breakpoint: stop the first time the car passes 79.5 km/h ===
+Breakpoint 2 at 0x55555557d5c7: file /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/pid.cpp, line 17.
+
+Breakpoint 2, vecu::Pid::update (this=0x7fffffffadf0, setpoint=79.860000000001776, measurement=79.544185343307845, dt_s=0.01) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/pid.cpp:17
+17	double Pid::update(double setpoint, double measurement, double dt_s) noexcept {
+$6 = 79.544185343307845
+$7 = 8.5861016608569063
+#1  0x000055555557ddc8 in vecu::CruiseController::step (this=0x7fffffffada8, in=..., dt_s=0.01) at /tmp/work/cpp-aaos-lab/lab4_vecu_port/src/cruise_controller.cpp:95
+95	        double effort = pid_.update(target_kph_, in.speed_kph, dt_s) + ff;
+$8 = 79.860000000001776
+$9 = 6
+[Inferior 1 (process 2534) killed]

@@ -1,0 +1,19 @@
+id: SCN-06
+title: Speed message stops, then comes back
+requirements: [REQ-CC-009, REQ-CC-012]
+steps:
+  - send: {DRIVER_CMD: {CruiseSwitch: 1, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: ACTIVE, within: 0.2}
+  - wait: 5
+  - note: freeze the plant - its frames stop, like a cut sensor wire
+  - node: {freeze: plant}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: FAULT, within: 0.3}
+  - check: {signal: CRUISE_STATUS.CruiseFaultFlags, bits_set: 0x01}
+  - expect: {signal: ACTUATOR_CMD.ThrottleCmd, equals: 0, within: 0.05}
+  - check: {signal: ACTUATOR_CMD.BrakeCmd, equals: 0}
+  - node: {resume: plant}
+  - wait: 1
+  - note: signal healthy again but the switch is still on - stay in FAULT
+  - check: {signal: CRUISE_STATUS.CruiseState, equals: FAULT}
+  - send: {DRIVER_CMD: {CruiseSwitch: 0, DriverSetSpeed: 70}}
+  - expect: {signal: CRUISE_STATUS.CruiseState, equals: "OFF", within: 0.3}

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="13" time="40.666" timestamp="2026-12-12T02:02:57.373474+00:00" hostname="vm"><testcase classname="lab3_scenarios.test_bus_contract" name="test_actuator_frames_are_protected" file="lab3_scenarios/test_bus_contract.py" line="31" time="1.030"><properties><property name="requirements" value="REQ-CC-016" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_actuator_frames_are_protected.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_bus_contract" name="test_cycle_times_match_the_dbc_comments" file="lab3_scenarios/test_bus_contract.py" line="41" time="1.030"><properties><property name="requirements" value="REQ-CC-015" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_cycle_times_match_the_dbc_comments.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+  VEHICLE_SPEED  mean   10.00 ms over 501 periods (expected 10 ms)
+  ACTUATOR_CMD   mean   10.00 ms over 500 periods (expected 10 ms)
+  CRUISE_STATUS  mean  100.01 ms over 50 periods (expected 100 ms)
+  BODY_STATUS    mean  100.01 ms over 50 periods (expected 100 ms)
+  VEHICLE_ODO    mean  100.01 ms over 50 periods (expected 100 ms)
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_bus_contract" name="test_every_frame_is_in_the_dbc" file="lab3_scenarios/test_bus_contract.py" line="52" time="1.026"><properties><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_every_frame_is_in_the_dbc.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn01_highway_cruise]" file="lab3_scenarios/test_scenarios.py" line="30" time="7.047"><properties><property name="requirements" value="REQ-CC-001 REQ-CC-004" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn01_highway_cruise.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-01: Highway cruise at 80 km/h  [REQ-CC-001, REQ-CC-004]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'BrakePedal': 0, 'DriverSetSpeed': 80}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.11s check  CRUISE_STATUS.CruiseSetSpeed = 80.00  ok (== 80 +/- 0.01)
+   4. t=   0.11s wait   25 s
+   5. t=  25.12s check  VEHICLE_SPEED.VehicleSpeed = 79.98  ok (== 80 +/- 1.0)
+   6. t=  25.12s hold   VEHICLE_SPEED.VehicleSpeed stayed in [79.98, 80.00] for 10.0 s  ok
+  PASS SCN-01
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn02_brake_cancel_latch]" file="lab3_scenarios/test_scenarios.py" line="30" time="2.525"><properties><property name="requirements" value="REQ-CC-005 REQ-CC-006" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn02_brake_cancel_latch.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-02: Brake cancels cruise and blocks re-engaging  [REQ-CC-005, REQ-CC-006]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 60}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   10 s
+   4. t=  10.12s send   DRIVER_CMD {'CruiseSwitch': 1, 'BrakePedal': 1, 'DriverSetSpeed': 60}
+   5. t=  10.12s expect ACTUATOR_CMD.ThrottleCmd == 0  ok after 0.01 s
+   6. t=  10.13s expect CRUISE_STATUS.CruiseState == OFF  ok after 0.09 s
+   7. t=  10.22s note   pedal released, cruise switch still on - cruise must stay off
+   8. t=  10.22s send   DRIVER_CMD {'CruiseSwitch': 1, 'BrakePedal': 0, 'DriverSetSpeed': 60}
+   9. t=  10.22s wait   2 s
+  10. t=  12.22s check  CRUISE_STATUS.CruiseState = OFF  ok (== OFF)
+  11. t=  12.22s send   DRIVER_CMD {'CruiseSwitch': 0, 'DriverSetSpeed': 60}
+  12. t=  12.22s wait   0.2 s
+  13. t=  12.42s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 60}
+  14. t=  12.42s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+  PASS SCN-02
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn03_set_speed_limits]" file="lab3_scenarios/test_scenarios.py" line="30" time="0.087"><properties><property name="requirements" value="REQ-CC-003" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn03_set_speed_limits.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-03: Set speed is limited to 30..150 km/h  [REQ-CC-003]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 200}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseSetSpeed == 150 +/- 0.01  ok after 0.10 s
+   3. t=   0.12s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 10}
+   4. t=   0.12s expect CRUISE_STATUS.CruiseSetSpeed == 30 +/- 0.01  ok after 0.10 s
+   5. t=   0.22s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 149.99}
+   6. t=   0.22s expect CRUISE_STATUS.CruiseSetSpeed == 149.99 +/- 0.001  ok after 0.11 s
+  PASS SCN-03
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn04_wrong_gear]" file="lab3_scenarios/test_scenarios.py" line="30" time="1.467"><properties><property name="requirements" value="REQ-CC-002 REQ-CC-007" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn04_wrong_gear.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-04: No cruise in gear N, and leaving D switches it off  [REQ-CC-002, REQ-CC-007]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 80}
+   2. t=   0.02s wait   2 s
+   3. t=   2.02s check  CRUISE_STATUS.CruiseState = OFF  ok (== OFF)
+   4. t=   2.02s check  ACTUATOR_CMD.ThrottleCmd = 0.00  ok (== 0)
+   5. t=   2.02s node   start restbus --gear D
+   6. t=   2.03s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.09 s
+   7. t=   2.12s wait   5 s
+   8. t=   7.12s node   start restbus --gear N
+   9. t=   7.13s expect CRUISE_STATUS.CruiseState == OFF  ok after 0.09 s
+  10. t=   7.22s expect ACTUATOR_CMD.ThrottleCmd == 0  ok after 0.00 s
+  PASS SCN-04
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn05_restbus_loss]" file="lab3_scenarios/test_scenarios.py" line="30" time="1.565"><properties><property name="requirements" value="REQ-CC-008" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn05_restbus_loss.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-05: Body ECU goes silent while cruising  [REQ-CC-008]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 70}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   5 s
+   4. t=   5.12s node   stop restbus
+   5. t=   5.12s expect CRUISE_STATUS.CruiseState == OFF  ok after 0.59 s
+   6. t=   5.71s wait   2 s
+   7. t=   7.71s check  CRUISE_STATUS.CruiseState = OFF  ok (== OFF)
+  PASS SCN-05
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn06_speed_timeout]" file="lab3_scenarios/test_scenarios.py" line="30" time="1.307"><properties><property name="requirements" value="REQ-CC-009 REQ-CC-012" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn06_speed_timeout.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-06: Speed message stops, then comes back  [REQ-CC-009, REQ-CC-012]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 70}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   5 s
+   4. t=   5.12s note   freeze the plant - its frames stop, like a cut sensor wire
+   5. t=   5.12s node   freeze plant
+   6. t=   5.12s expect CRUISE_STATUS.CruiseState == FAULT  ok after 0.20 s
+   7. t=   5.32s check  CRUISE_STATUS.CruiseFaultFlags = 1  ok (has bits 0x01)
+   8. t=   5.32s expect ACTUATOR_CMD.ThrottleCmd == 0  ok after 0.00 s
+   9. t=   5.32s check  ACTUATOR_CMD.BrakeCmd = 0.00  ok (== 0)
+  10. t=   5.32s node   resume plant
+  11. t=   5.32s wait   1 s
+  12. t=   6.32s note   signal healthy again but the switch is still on - stay in FAULT
+  13. t=   6.32s check  CRUISE_STATUS.CruiseState = FAULT  ok (== FAULT)
+  14. t=   6.32s send   DRIVER_CMD {'CruiseSwitch': 0, 'DriverSetSpeed': 70}
+  15. t=   6.32s expect CRUISE_STATUS.CruiseState == OFF  ok after 0.10 s
+  PASS SCN-06
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn07_sensor_spikes]" file="lab3_scenarios/test_scenarios.py" line="30" time="1.225"><properties><property name="requirements" value="REQ-CC-011" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn07_sensor_spikes.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-07: Speed sensor spikes are caught as implausible  [REQ-CC-011]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 70}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   5 s
+   4. t=   5.12s road   grade=0 % sensor_fault=SPIKES
+   5. t=   5.12s expect CRUISE_STATUS.CruiseState == FAULT  ok after 0.89 s
+   6. t=   6.02s check  CRUISE_STATUS.CruiseFaultFlags = 4  ok (has bits 0x04)
+   7. t=   6.02s expect ACTUATOR_CMD.ThrottleCmd == 0  ok after 0.00 s
+  PASS SCN-07
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn08_hill]" file="lab3_scenarios/test_scenarios.py" line="30" time="9.049"><properties><property name="requirements" value="REQ-CC-013" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn08_hill.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-08: A 6 % hill at 90 km/h  [REQ-CC-013]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 90}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   25 s
+   4. t=  25.12s road   grade=6.0 % sensor_fault=NONE
+   5. t=  25.12s hold   VEHICLE_SPEED.VehicleSpeed stayed in [88.16, 89.98] for 20.0 s  ok
+   6. t=  45.13s check  VEHICLE_SPEED.VehicleSpeed = 89.98  ok (== 90 +/- 1.0)
+  PASS SCN-08
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn09_slow_down]" file="lab3_scenarios/test_scenarios.py" line="30" time="12.052"><properties><property name="requirements" value="REQ-CC-014" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn09_slow_down.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-09: Lower the set speed from 110 to 60 km/h  [REQ-CC-014]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 110}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   30 s
+   4. t=  30.12s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 60}
+   5. t=  30.12s expect ACTUATOR_CMD.BrakeCmd &gt; 0  ok after 0.01 s
+   6. t=  30.13s wait   30 s
+   7. t=  60.13s check  VEHICLE_SPEED.VehicleSpeed = 60.00  ok (== 60 +/- 1.0)
+  PASS SCN-09
+
+</system-out></testcase><testcase classname="lab3_scenarios.test_scenarios" name="test_scenario[scn10_e2e_corruption]" file="lab3_scenarios/test_scenarios.py" line="30" time="1.127"><properties><property name="requirements" value="REQ-CC-010 REQ-CC-012" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_scenario_scn10_e2e_corruption.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+SCN-10: Corrupted and frozen speed frames  [REQ-CC-010, REQ-CC-012]
+   1. t=   0.02s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 70}
+   2. t=   0.02s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+   3. t=   0.12s wait   5 s
+   4. t=   5.12s node   freeze plant
+   5. t=   5.12s inject 47 VEHICLE_SPEED frames with bad_checksum over 0.08 s
+   6. t=   5.20s expect CRUISE_STATUS.CruiseState == FAULT  ok after 0.02 s
+   7. t=   5.22s check  CRUISE_STATUS.CruiseFaultFlags = 2  ok (has bits 0x02)
+   8. t=   5.22s node   resume plant
+   9. t=   5.22s send   DRIVER_CMD {'CruiseSwitch': 0, 'DriverSetSpeed': 70}
+  10. t=   5.22s expect CRUISE_STATUS.CruiseState == OFF  ok after 0.10 s
+  11. t=   5.32s note   now the other E2E check - an alive counter that stops counting
+  12. t=   5.32s send   DRIVER_CMD {'CruiseSwitch': 1, 'DriverSetSpeed': 70}
+  13. t=   5.32s expect CRUISE_STATUS.CruiseState == ACTIVE  ok after 0.10 s
+  14. t=   5.41s node   freeze plant
+  15. t=   5.41s inject 46 VEHICLE_SPEED frames with frozen_counter over 0.08 s
+  16. t=   5.50s expect CRUISE_STATUS.CruiseState == FAULT  ok after 0.02 s
+  17. t=   5.52s check  CRUISE_STATUS.CruiseFaultFlags = 2  ok (has bits 0x02)
+  18. t=   5.52s node   resume plant
+  PASS SCN-10
+
+</system-out></testcase></testsuite></testsuites>

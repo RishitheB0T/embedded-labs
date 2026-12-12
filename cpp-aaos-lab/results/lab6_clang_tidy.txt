@@ -1,0 +1,32 @@
+speed_filter_bad.cpp
+  line  rule                       check
+    11  Rule of five / zero        cppcoreguidelines-special-member-functions: class 'Filter' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+    17  Rule of five / zero        cppcoreguidelines-special-member-functions: class 'SpeedFilter' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+    19  C++ Core Guidelines C.46   google-explicit-constructor: single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+    21  AUTOSAR A18-5-1            cppcoreguidelines-no-malloc: do not manage memory manually; consider a container or a smart pointer
+    21  AUTOSAR A18-5-2, A20-8-2   cppcoreguidelines-owning-memory: assigning newly created 'gsl::owner<>' to non-owner 'double *'
+    21  AUTOSAR A5-2-2             cppcoreguidelines-pro-type-cstyle-cast: do not use C-style cast to convert between unrelated types
+    22  AUTOSAR A18-5-2, A20-8-2   cppcoreguidelines-owning-memory: assigning newly created 'gsl::owner<>' to non-owner 'double *'
+    28  AUTOSAR A10-3-1            cppcoreguidelines-explicit-virtual-functions: annotate this function with 'override' or (rarely) 'final'
+    29  AUTOSAR A18-5-1            cppcoreguidelines-no-malloc: do not manage memory manually; use RAII
+    29  AUTOSAR A18-5-2, A20-8-2   cppcoreguidelines-owning-memory: calling legacy resource function without passing a 'gsl::owner<>'
+    32  AUTOSAR A10-3-1            cppcoreguidelines-explicit-virtual-functions: annotate this function with 'override' or (rarely) 'final'
+    35  MISRA-style bodies         readability-braces-around-statements: statement should be inside braces
+    37  MISRA-style bodies         readability-braces-around-statements: statement should be inside braces
+    38  AUTOSAR M5-0-6, A4-7-1     cppcoreguidelines-narrowing-conversions: narrowing conversion from 'long' to 'double'
+    46  AUTOSAR A3-9-1             google-runtime-int: consider replacing 'long' with 'int64'
+    50  AUTOSAR M6-4-6             bugprone-switch-missing-default-case: switching on non-enum value without default case may not cover all cases
+    52  Named constants            cppcoreguidelines-avoid-magic-numbers: 4 is a magic number; consider replacing it with a named constant
+    54  Named constants            cppcoreguidelines-avoid-magic-numbers: 8 is a magic number; consider replacing it with a named constant
+    63  AUTOSAR A6-6-1             cppcoreguidelines-avoid-goto: avoid using 'goto' for flow control
+    63  MISRA-style bodies         readability-braces-around-statements: statement should be inside braces
+    68  Named constants            cppcoreguidelines-avoid-magic-numbers: 2 is a magic number; consider replacing it with a named constant
+    68  AUTOSAR M5-0-6, A4-7-1     cppcoreguidelines-narrowing-conversions: narrowing conversion from 'double' to 'int'
+
+  22 findings, 12 different rules broken
+  not caught by clang-tidy: AUTOSAR A7-2-3: enum GearPos { PARK, ... } should be an enum class; clang-tidy 18 has no check for it
+
+speed_filter_good.cpp
+  0 findings
+
+RESULT: PASS

@@ -1,0 +1,1 @@
+/tmp/work/cpp-aaos-lab/lab5_debug/bug_overflow.cpp:24:12: runtime error: signed integer overflow: 2000000000 + 250000000 cannot be represented in type 'int'

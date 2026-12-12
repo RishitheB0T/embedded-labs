@@ -1,0 +1,15 @@
+== lab5_debug/bug_cycle.cpp
+== lab5_debug/bug_dangling.cpp
+lab5_debug/bug_dangling.cpp:34: error: Reference to rx that may be invalid. [invalidContainerReference]
+== lab5_debug/bug_leak.cpp
+lab5_debug/bug_leak.cpp:36: style: Variable 'record' can be declared as pointer to const [constVariablePointer]
+lab5_debug/bug_leak.cpp:27: error: Memory is allocated but not initialized: r [uninitdata]
+== lab5_debug/bug_overflow.cpp
+== lab5_debug/bug_race.cpp
+== lab5_debug/bug_uninit.cpp
+== lab6_rules/speed_filter_bad.cpp
+lab6_rules/speed_filter_bad.cpp:22: warning: Class 'SpeedFilter' does not have a copy constructor which is recommended since it has dynamic memory/resource allocation(s). [noCopyConstructor]
+lab6_rules/speed_filter_bad.cpp:22: warning: Class 'SpeedFilter' does not have a operator= which is recommended since it has dynamic memory/resource allocation(s). [noOperatorEq]
+lab6_rules/speed_filter_bad.cpp:19: style: Class 'SpeedFilter' has a constructor with 1 argument that is not explicit. [noExplicitConstructor]
+lab6_rules/speed_filter_bad.cpp:32: style: The function 'apply' overrides a function in a base class but is not marked with a 'override' specifier. [missingOverride]
+lab6_rules/speed_filter_bad.cpp:21: style: C-style pointer casting [cstyleCast]

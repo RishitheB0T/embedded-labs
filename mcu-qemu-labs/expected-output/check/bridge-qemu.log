@@ -1,0 +1,33 @@
+[bridge] forwarding CAN lines to the virtual-ecu bus (udp-multicast)
+Timer with period zero, disabling
+
+Lab 5: sensor ECU. Reading the MAX1111 ADC over SPI every 100 ms
+[t=100 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0000E0
+[t=200 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0001E1
+[t=300 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0002E2
+[t=400 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0003E3
+[t=500 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0004E4
+[t=600 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0005E5
+[t=700 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0006E6
+[t=800 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0007E7
+[t=900 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0008E8
+[t=1000 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A0009E9
+[t=1100 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A000AEA
+[t=1200 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A000BEB
+[t=1300 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A000CEC
+[t=1400 ms] ADC 0x5C 0x8A 0x86 -> speed 90.22 km/h, accel 0.82 m/s2, grade 1.0 %
+CAN 100#3E2352000A000DED
+qemu-system-arm: terminating on signal 15 from pid 1516 (timeout)

@@ -1,0 +1,13 @@
+
+=================================================================
+==2468==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 640 byte(s) in 10 object(s) allocated from:
+    #0 0x7f0127cfe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x5584b5e97281 in make_record(unsigned int) /tmp/work/cpp-aaos-lab/lab5_debug/bug_leak.cpp:25
+    #2 0x5584b5e973de in main /tmp/work/cpp-aaos-lab/lab5_debug/bug_leak.cpp:36
+    #3 0x7f012742a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7f012742a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5584b5e971a4 in _start (/tmp/work/cpp-aaos-lab/build/debug/lab5_debug/bug_leak_asan+0x11a4) (BuildId: 923ae5c88c95fd53f110b3d3721d9bccbca739eb)
+
+SUMMARY: AddressSanitizer: 640 byte(s) leaked in 10 allocation(s).

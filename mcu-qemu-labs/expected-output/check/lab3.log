@@ -1,0 +1,17 @@
+Timer with period zero, disabling
+
+Lab 3: blinking the LED on PF0 six times
+pl061_set_output /machine/unattached/device[13] setting output 0 to 1
+blink 1: port F data = 0x01  LED ON
+pl061_set_output /machine/unattached/device[13] setting output 0 to 0
+blink 2: port F data = 0x00  LED off
+pl061_set_output /machine/unattached/device[13] setting output 0 to 1
+blink 3: port F data = 0x01  LED ON
+pl061_set_output /machine/unattached/device[13] setting output 0 to 0
+blink 4: port F data = 0x00  LED off
+pl061_set_output /machine/unattached/device[13] setting output 0 to 1
+blink 5: port F data = 0x01  LED ON
+pl061_set_output /machine/unattached/device[13] setting output 0 to 0
+blink 6: port F data = 0x00  LED off
+done
+qemu-system-arm: terminating on signal 15 from pid 1355 (timeout)

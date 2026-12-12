@@ -1,0 +1,26 @@
+[vhal] mini VHAL on 127.0.0.1:47111, reading vcan0 (udp-multicast), 8 properties
+ok   server starts and lists 8 properties
+ok   LIST gives 8 CONFIG lines and END
+ok   speed config line
+ok   vendor config line
+ok   GET INFO_MAKE
+ok   GET speed with no car = UNAVAILABLE
+ok   GET unknown property = INVALID_ARG
+ok   SET read-only speed = ACCESS_DENIED
+ok   SET cruise 300 km/h = INVALID_ARG
+ok   SET cruise request 80
+ok   a DRIVER_CMD frame (0x300, cruise on, 80.00 km/h) appears on the bus
+ok   SUB to a STATIC property is refused
+ok   SUB gear (ON_CHANGE)
+ok   gear's current value arrives at once
+ok   SUB speed at 5 Hz
+ok   about 1 + 5 speed events in 1.1 s (got 6)
+ok   UNSUB speed
+ok   no speed events after UNSUB
+ok   unknown command = error line
+[vhal] app connected (1 connected)
+[vhal] app disconnected
+[vhal] stopped, 0 subscriptions left
+ok   server saw the app come and go
+ok   closing the app removed its subscriptions (weak_ptr)
+RESULT: PASS

@@ -1,0 +1,54 @@
+lab5_debug/bug_dangling.cpp:34:78: error: Reference to rx that may be invalid. [invalidContainerReference]
+    std::printf("first frame id 0x%X, byte0 0x%02X\n", static_cast<unsigned>(first.id),
+                                                                             ^
+lab5_debug/bug_dangling.cpp:27:24: note: Assigned to reference.
+    const Frame& first = rx[0];  // a reference INTO the vector's memory
+                       ^
+lab5_debug/bug_dangling.cpp:30:34: note: Assuming condition is true.
+    for (std::uint32_t i = 1U; i <= 16U; ++i) {
+                                 ^
+lab5_debug/bug_dangling.cpp:30:34: note: Assuming condition is true.
+    for (std::uint32_t i = 1U; i <= 16U; ++i) {
+                                 ^
+lab5_debug/bug_dangling.cpp:31:12: note: After calling 'push_back', iterators or references to the container's data may be invalid .
+        rx.push_back(Frame{0x100U + i, {}});  // the vector grows and moves its items
+           ^
+lab5_debug/bug_dangling.cpp:34:78: note: Reference to rx that may be invalid.
+    std::printf("first frame id 0x%X, byte0 0x%02X\n", static_cast<unsigned>(first.id),
+                                                                             ^
+lab5_debug/bug_leak.cpp:36:14: style: Variable 'record' can be declared as pointer to const [constVariablePointer]
+        auto record = make_record(0x0121U + i);  // "active" fault
+             ^
+lab5_debug/bug_leak.cpp:27:19: error: Memory is allocated but not initialized: r [uninitdata]
+    std::snprintf(r->text, sizeof r->text, "speed signal timeout");
+                  ^
+lab6_rules/speed_filter_bad.cpp:22:9: warning: Class 'SpeedFilter' does not have a copy constructor which is recommended since it has dynamic memory/resource allocation(s). [noCopyConstructor]
+        hist = new double[n];                       // naked new
+        ^
+lab6_rules/speed_filter_bad.cpp:22:9: warning: Class 'SpeedFilter' does not have a operator= which is recommended since it has dynamic memory/resource allocation(s). [noOperatorEq]
+        hist = new double[n];                       // naked new
+        ^
+lab6_rules/speed_filter_bad.cpp:19:5: style: Class 'SpeedFilter' has a constructor with 1 argument that is not explicit. [noExplicitConstructor]
+    SpeedFilter(int n) {  // one-argument constructor, not explicit
+    ^
+lab6_rules/speed_filter_bad.cpp:32:12: style: The function 'apply' overrides a function in a base class but is not marked with a 'override' specifier. [missingOverride]
+    double apply(double v) {  // overrides Filter::apply without saying so
+           ^
+lab6_rules/speed_filter_bad.cpp:14:20: note: Virtual function in base class
+    virtual double apply(double v) { return v; }
+                   ^
+lab6_rules/speed_filter_bad.cpp:32:12: note: Function in derived class
+    double apply(double v) {  // overrides Filter::apply without saying so
+           ^
+lab6_rules/speed_filter_bad.cpp:21:15: style: C-style pointer casting [cstyleCast]
+        buf = (double*)malloc(sizeof(double) * n);  // C-style cast, malloc
+              ^
+lab5_debug/bug_uninit.cpp:13:1: error: The one definition rule is violated, different classes/structs have the same name 'SpeedFilter' [ctuOneDefinitionRuleViolation]
+class SpeedFilter {
+^
+lab6_rules/speed_filter_bad.cpp:17:1: note: The one definition rule is violated, different classes/structs have the same name 'SpeedFilter'
+class SpeedFilter : public Filter {
+^
+lab5_debug/bug_uninit.cpp:13:1: note: The one definition rule is violated, different classes/structs have the same name 'SpeedFilter'
+class SpeedFilter {
+^

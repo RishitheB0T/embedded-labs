@@ -1,0 +1,209 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/lab2/lab2-uart/main.o
+ .group         0x00000000        0xc build/lab2/lab2-uart/main.o
+ .text          0x00000000        0x0 build/lab2/lab2-uart/main.o
+ .data          0x00000000        0x0 build/lab2/lab2-uart/main.o
+ .bss           0x00000000        0x0 build/lab2/lab2-uart/main.o
+ .group         0x00000000        0xc build/lab2/common/startup.o
+ .group         0x00000000        0xc build/lab2/common/startup.o
+ .text          0x00000000        0x0 build/lab2/common/startup.o
+ .data          0x00000000        0x0 build/lab2/common/startup.o
+ .bss           0x00000000        0x0 build/lab2/common/startup.o
+ .debug_macro   0x00000000      0xac0 build/lab2/common/startup.o
+ .debug_macro   0x00000000      0x34e build/lab2/common/startup.o
+ .group         0x00000000        0xc build/lab2/common/uart.o
+ .group         0x00000000        0xc build/lab2/common/uart.o
+ .group         0x00000000        0xc build/lab2/common/uart.o
+ .text          0x00000000        0x0 build/lab2/common/uart.o
+ .data          0x00000000        0x0 build/lab2/common/uart.o
+ .bss           0x00000000        0x0 build/lab2/common/uart.o
+ .debug_macro   0x00000000      0xac0 build/lab2/common/uart.o
+ .debug_macro   0x00000000      0x34e build/lab2/common/uart.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/lab2/lab2-uart/main.o
+LOAD build/lab2/common/startup.o
+LOAD build/lab2/common/uart.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x90
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x90 build/lab2/common/startup.o
+                0x00000000                vector_table
+
+.text           0x00000090      0x3cc
+ *(.text*)
+ .text.main     0x00000090       0xac build/lab2/lab2-uart/main.o
+                0x00000090                main
+ .text.Reset_Handler
+                0x0000013c       0x5c build/lab2/common/startup.o
+                0x0000013c                Reset_Handler
+ .text.Default_Handler
+                0x00000198        0x8 build/lab2/common/startup.o
+                0x00000198                DebugMon_Handler
+                0x00000198                HardFault_Handler
+                0x00000198                SysTick_Handler
+                0x00000198                PendSV_Handler
+                0x00000198                NMI_Handler
+                0x00000198                UsageFault_Handler
+                0x00000198                Default_Handler
+                0x00000198                MemManage_Handler
+                0x00000198                SVC_Handler
+                0x00000198                Timer0A_Handler
+                0x00000198                UART0_Handler
+                0x00000198                SSI0_Handler
+                0x00000198                BusFault_Handler
+ .text.uart_init
+                0x000001a0       0x80 build/lab2/common/uart.o
+                0x000001a0                uart_init
+ .text.uart_putc
+                0x00000220       0x30 build/lab2/common/uart.o
+                0x00000220                uart_putc
+ .text.uart_puts
+                0x00000250       0x38 build/lab2/common/uart.o
+                0x00000250                uart_puts
+ .text.uart_put_dec
+                0x00000288       0x98 build/lab2/common/uart.o
+                0x00000288                uart_put_dec
+ .text.uart_put_hex
+                0x00000320       0x44 build/lab2/common/uart.o
+                0x00000320                uart_put_hex
+ .text.uart_put_fixed
+                0x00000364       0xcc build/lab2/common/uart.o
+                0x00000364                uart_put_fixed
+ .text.uart_getc_nowait
+                0x00000430       0x2c build/lab2/common/uart.o
+                0x00000430                uart_getc_nowait
+
+.glue_7         0x0000045c        0x0
+ .glue_7        0x0000045c        0x0 linker stubs
+
+.glue_7t        0x0000045c        0x0
+ .glue_7t       0x0000045c        0x0 linker stubs
+
+.vfp11_veneer   0x0000045c        0x0
+ .vfp11_veneer  0x0000045c        0x0 linker stubs
+
+.v4_bx          0x0000045c        0x0
+ .v4_bx         0x0000045c        0x0 linker stubs
+
+.iplt           0x0000045c        0x0
+ .iplt          0x0000045c        0x0 build/lab2/lab2-uart/main.o
+
+.rodata         0x0000045c       0xe4
+ *(.rodata*)
+ .rodata        0x0000045c       0xcd build/lab2/lab2-uart/main.o
+ *fill*         0x00000529        0x3 
+ .rodata        0x0000052c       0x11 build/lab2/common/uart.o
+                0x00000540                        . = ALIGN (0x4)
+ *fill*         0x0000053d        0x3 
+
+.rel.dyn        0x00000540        0x0
+ .rel.iplt      0x00000540        0x0 build/lab2/lab2-uart/main.o
+
+.data           0x20000000        0x4 load address 0x00000540
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data.boot_magic
+                0x20000000        0x4 build/lab2/lab2-uart/main.o
+                0x20000000                boot_magic
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _edata = .
+                0x00000540                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000004        0x0 load address 0x00000544
+ .igot.plt      0x20000004        0x0 build/lab2/lab2-uart/main.o
+
+.bss            0x20000004        0x0 load address 0x00000544
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _ebss = .
+
+.stack_reserve  0x20000004      0x804 load address 0x00000544
+                0x20000008                        . = ALIGN (0x8)
+ *fill*         0x20000004        0x4 
+                0x20000808                        . = (. + 0x800)
+ *fill*         0x20000008      0x800 
+OUTPUT(build/lab2.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x4b9
+ .debug_info    0x00000000      0x147 build/lab2/lab2-uart/main.o
+ .debug_info    0x00000147      0x13f build/lab2/common/startup.o
+ .debug_info    0x00000286      0x233 build/lab2/common/uart.o
+
+.debug_abbrev   0x00000000      0x2e9
+ .debug_abbrev  0x00000000       0xda build/lab2/lab2-uart/main.o
+ .debug_abbrev  0x000000da       0xe9 build/lab2/common/startup.o
+ .debug_abbrev  0x000001c3      0x126 build/lab2/common/uart.o
+
+.debug_aranges  0x00000000       0x98
+ .debug_aranges
+                0x00000000       0x20 build/lab2/lab2-uart/main.o
+ .debug_aranges
+                0x00000020       0x28 build/lab2/common/startup.o
+ .debug_aranges
+                0x00000048       0x50 build/lab2/common/uart.o
+
+.debug_rnglists
+                0x00000000       0x67
+ .debug_rnglists
+                0x00000000       0x14 build/lab2/lab2-uart/main.o
+ .debug_rnglists
+                0x00000014       0x19 build/lab2/common/startup.o
+ .debug_rnglists
+                0x0000002d       0x3a build/lab2/common/uart.o
+
+.debug_macro    0x00000000      0xfbb
+ .debug_macro   0x00000000       0x24 build/lab2/lab2-uart/main.o
+ .debug_macro   0x00000024      0xac0 build/lab2/lab2-uart/main.o
+ .debug_macro   0x00000ae4      0x34e build/lab2/lab2-uart/main.o
+ .debug_macro   0x00000e32       0x20 build/lab2/common/startup.o
+ .debug_macro   0x00000e52       0x2d build/lab2/common/uart.o
+ .debug_macro   0x00000e7f      0x13c build/lab2/common/uart.o
+
+.debug_line     0x00000000      0x3aa
+ .debug_line    0x00000000       0xb4 build/lab2/lab2-uart/main.o
+ .debug_line    0x000000b4       0xb5 build/lab2/common/startup.o
+ .debug_line    0x00000169      0x241 build/lab2/common/uart.o
+
+.debug_str      0x00000000     0x3e34
+ .debug_str     0x00000000     0x3e34 build/lab2/lab2-uart/main.o
+                               0x3943 (size before relaxing)
+ .debug_str     0x00003e34     0x395d build/lab2/common/startup.o
+ .debug_str     0x00003e34     0x3ee0 build/lab2/common/uart.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/lab2/lab2-uart/main.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/lab2/common/startup.o
+ .comment       0x00000026       0x27 build/lab2/common/uart.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/lab2/lab2-uart/main.o
+ .ARM.attributes
+                0x0000002d       0x2d build/lab2/common/startup.o
+ .ARM.attributes
+                0x0000005a       0x2d build/lab2/common/uart.o
+
+.debug_frame    0x00000000      0x180
+ .debug_frame   0x00000000       0x30 build/lab2/lab2-uart/main.o
+ .debug_frame   0x00000030       0x48 build/lab2/common/startup.o
+ .debug_frame   0x00000078      0x108 build/lab2/common/uart.o

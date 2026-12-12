@@ -1,0 +1,29 @@
+# isotpdump -s 7E0 -d 7E8 -u -td vcan0, while lab4_diag/tester_udsoncan.py talked to build/uds_ecu
+# (time in seconds since the previous line; CC = padding bytes)
+
+(0.000000)  vcan0  7E0  [8]  [SF] ln: 3    data: 22 F1 90 CC CC CC CC  - [SRQ] ReadDataByIdentifier
+(0.000000)  vcan0  7E8  [8]  [FF] ln: 20   data: 62 F1 90 4D 41 54     - [PSR] ReadDataByIdentifier
+(0.013136)  vcan0  7E0  [8]  [FC] FC: 0 = CTS # BS: 8 # STmin: 0x00 = 0 ms
+(0.000424)  vcan0  7E8  [8]  [CF] sn: 1    data: 31 56 45 43 55 32 30 
+(0.000827)  vcan0  7E8  [8]  [CF] sn: 2    data: 32 36 4C 41 42 30 31 
+(0.028077)  vcan0  7E0  [8]  [SF] ln: 3    data: 22 01 00 CC CC CC CC  - [SRQ] ReadDataByIdentifier
+(0.000517)  vcan0  7E8  [8]  [SF] ln: 5    data: 62 01 00 22 3D CC CC  - [PSR] ReadDataByIdentifier
+(0.017246)  vcan0  7E0  [8]  [SF] ln: 4    data: 2E 02 00 64 CC CC CC  - [SRQ] WriteDataByIdentifier
+(0.000543)  vcan0  7E8  [8]  [SF] ln: 3    data: 7F 2E 7F CC CC CC CC  - [NRC] serviceNotSupportedInActiveSession
+(0.030662)  vcan0  7E0  [8]  [SF] ln: 2    data: 10 03 CC CC CC CC CC  - [SRQ] DiagnosticSessionControl
+(0.000734)  vcan0  7E8  [8]  [SF] ln: 6    data: 50 03 00 32 01 F4 CC  - [PSR] DiagnosticSessionControl
+(0.017047)  vcan0  7E0  [8]  [SF] ln: 2    data: 27 01 CC CC CC CC CC  - [SRQ] SecurityAccess
+(0.000873)  vcan0  7E8  [8]  [SF] ln: 4    data: 67 01 91 03 CC CC CC  - [PSR] SecurityAccess
+(0.016144)  vcan0  7E0  [8]  [SF] ln: 4    data: 27 02 DD 73 CC CC CC  - [SRQ] SecurityAccess
+(0.000790)  vcan0  7E8  [8]  [SF] ln: 2    data: 67 02 CC CC CC CC CC  - [PSR] SecurityAccess
+(0.010959)  vcan0  7E0  [8]  [SF] ln: 4    data: 2E 02 00 64 CC CC CC  - [SRQ] WriteDataByIdentifier
+(0.001327)  vcan0  7E8  [8]  [SF] ln: 3    data: 6E 02 00 CC CC CC CC  - [PSR] WriteDataByIdentifier
+(0.009742)  vcan0  7E0  [8]  [SF] ln: 3    data: 22 02 00 CC CC CC CC  - [SRQ] ReadDataByIdentifier
+(0.001999)  vcan0  7E8  [8]  [SF] ln: 4    data: 62 02 00 64 CC CC CC  - [PSR] ReadDataByIdentifier
+(0.011658)  vcan0  7E0  [8]  [SF] ln: 4    data: 31 01 FF 00 CC CC CC  - [SRQ] RoutineControl
+(0.000377)  vcan0  7E8  [8]  [SF] ln: 3    data: 7F 31 78 CC CC CC CC  - [NRC] requestCorrectlyReceived-ResponsePending
+(1.501317)  vcan0  7E8  [8]  [SF] ln: 5    data: 71 01 FF 00 00 CC CC  - [PSR] RoutineControl
+(0.015906)  vcan0  7E0  [8]  [SF] ln: 3    data: 19 02 0F CC CC CC CC  - [SRQ] ReadDTCInformation
+(0.001072)  vcan0  7E8  [8]  [SF] ln: 3    data: 59 02 0F CC CC CC CC  - [PSR] ReadDTCInformation
+(0.012019)  vcan0  7E0  [8]  [SF] ln: 2    data: 10 01 CC CC CC CC CC  - [SRQ] DiagnosticSessionControl
+(0.000491)  vcan0  7E8  [8]  [SF] ln: 6    data: 50 01 00 32 01 F4 CC  - [PSR] DiagnosticSessionControl

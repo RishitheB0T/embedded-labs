@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="8.723" timestamp="2026-12-12T02:02:48.011657+00:00" hostname="vm"><testcase classname="lab1_xil.test_ladder" name="test_model_and_code_agree" file="lab1_xil/test_ladder.py" line="82" time="0.128"><properties><property name="requirements" value="REQ-CC-004 REQ-CC-005 REQ-CC-013" /><property name="level" value="mil-sil" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+  speed     max deviation 0 at t=0.0 s (tolerance 1e-06)
+  target    max deviation 0 at t=0.0 s (tolerance 1e-06)
+  throttle  max deviation 7.11e-15 at t=108.85 s (tolerance 1e-06)
+  brake     max deviation 0 at t=0.0 s (tolerance 1e-06)
+  state     max deviation 0 at t=0.0 s (tolerance 0)
+
+</system-out></testcase><testcase classname="lab1_xil.test_ladder" name="test_b2b_catches_an_unsynced_change" file="lab1_xil/test_ladder.py" line="95" time="0.402"><properties><property name="level" value="mil-sil" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+  first difference at t=0.00 s; speed differs by up to 7.12 km/h
+
+</system-out></testcase><testcase classname="lab1_xil.test_ladder" name="test_same_requirement_on_three_rungs" file="lab1_xil/test_ladder.py" line="125" time="8.163"><properties><property name="requirements" value="REQ-CC-004" /><property name="level" value="sil" /><property name="trace" value="/tmp/vta-final/traces/test_same_requirement_on_three_rungs.asc" /></properties><system-out>--------------------------------- Captured Out ---------------------------------
+  MIL (Python model)                            pass=True  peak 81.09 km/h  wall 0.011 s
+  SIL (C code, in-process)                      pass=True  peak 81.09 km/h  wall 0.032 s
+  vECU (programs on the udp bus, x5)            pass=True  peak 81.09 km/h  wall 8.002 s
+  vECU speed vs MIL speed: up to 0.072 km/h apart
+
+</system-out></testcase></testsuite></testsuites>

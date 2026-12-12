@@ -1,0 +1,4 @@
+[bridge] reading vcan0 (udp-multicast), pushing 1.0 times a second (dry run)
+[dry-run] adb shell dumpsys android.hardware.automotive.vehicle.IVehicle/default --set GEAR_SELECTION -i 8   # gear D
+[dry-run] adb shell dumpsys android.hardware.automotive.vehicle.IVehicle/default --set PERF_VEHICLE_SPEED -f 17.34   # 62.44 km/h
+[dry-run] adb shell dumpsys android.hardware.automotive.vehicle.IVehicle/default --set PERF_VEHICLE_SPEED -f 22.20   # 79.93 km/h

@@ -1,0 +1,8 @@
+Timer with period zero, disabling
+
+Hello from bare metal! No OS, no JVM: just our code and the chip.
+boot_magic = 0x00C0FFEE
+-42 in decimal = -42, 12345 with 2 decimals = 123.45
+Type letters: I echo them in UPPERCASE. (Quit QEMU: Ctrl-A, then X)
+HELLO WORLD
+qemu-system-arm: terminating on signal 15 from pid 1346 (timeout)

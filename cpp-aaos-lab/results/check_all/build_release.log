@@ -1,0 +1,46 @@
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Release"
+
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/work/cpp-aaos-lab/build/release
+[  2%] Built target test_templates
+[  6%] Built target vecu_c_app
+[  9%] Built target lifetime
+[ 11%] Built target vehicle_demo
+[ 14%] Built target vecu_c_bus
+[ 17%] Built target bug_dangling
+[ 19%] Built target bug_dangling_asan
+[ 21%] Built target bug_dangling_fixed
+[ 24%] Built target bug_dangling_fixed_asan
+[ 26%] Built target bug_leak_fixed
+[ 28%] Built target bug_leak
+[ 31%] Built target bug_leak_asan
+[ 33%] Built target bug_leak_fixed_asan
+[ 35%] Built target bug_cycle
+[ 37%] Built target bug_cycle_fixed
+[ 40%] Built target bug_cycle_asan
+[ 42%] Built target bug_cycle_fixed_asan
+[ 44%] Built target bug_race
+[ 47%] Built target bug_race_fixed
+[ 49%] Built target bug_race_fixed_tsan
+[ 51%] Built target bug_race_tsan
+[ 54%] Built target bug_overflow
+[ 56%] Built target bug_overflow_fixed
+[ 58%] Built target bug_overflow_ubsan
+[ 60%] Built target bug_overflow_fixed_ubsan
+[ 63%] Built target bug_uninit
+[ 65%] Built target bug_uninit_fixed
+[ 66%] Built target lab6_bad
+[ 68%] Built target lab6_good
+[ 78%] Built target vecu_cpp
+[ 80%] Built target test_rules
+[ 82%] Built target ecu_cpp
+[ 85%] Built target test_b2b
+[ 90%] Built target test_vecu_port
+[ 95%] Built target minivhal
+[ 96%] Building CXX object lab7_minivhal/CMakeFiles/vhal_server.dir/src/vhal_server.cpp.o
+[ 98%] Built target test_vhal
+[100%] Linking CXX executable vhal_server
+[100%] Built target vhal_server

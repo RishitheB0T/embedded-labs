@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The label on the FMU: tools read this to learn the model's variables. -->
+<fmiModelDescription
+  fmiVersion="2.0"
+  modelName="SpeedPI"
+  guid="{5f3a9c2e-7d41-4b8a-9e06-1c2d3e4f5a61}"
+  description="PI speed controller generated in Lab 6 (Tustin, 10 ms task) as a virtual ECU"
+  generationTool="control-dynamics-labs lab7"
+  variableNamingConvention="flat"
+  numberOfEventIndicators="0">
+
+  <CoSimulation modelIdentifier="SpeedPI" canHandleVariableCommunicationStepSize="true"/>
+
+  <UnitDefinitions>
+    <Unit name="%"/>
+    <Unit name="km/h"><BaseUnit m="1" s="-1" factor="0.2777777777777778"/></Unit>
+  </UnitDefinitions>
+
+  <DefaultExperiment startTime="0" stopTime="60" stepSize="0.01"/>
+
+  <ModelVariables>
+    <!-- 1 --> <ScalarVariable name="set_speed_kph" valueReference="0" causality="input" variability="continuous" description="Target speed"><Real start="0" unit="km/h"/></ScalarVariable>
+    <!-- 2 --> <ScalarVariable name="speed_kph" valueReference="1" causality="input" variability="continuous" description="Measured vehicle speed"><Real start="0" unit="km/h"/></ScalarVariable>
+    <!-- 3 --> <ScalarVariable name="effort_pct" valueReference="2" causality="output" variability="discrete" initial="calculated" description="PI output: above 0 throttle, below 0 braking"><Real unit="%"/></ScalarVariable>
+    <!-- 4 --> <ScalarVariable name="throttle_pct" valueReference="3" causality="output" variability="discrete" initial="calculated" description="Throttle command"><Real unit="%"/></ScalarVariable>
+    <!-- 5 --> <ScalarVariable name="brake_pct" valueReference="4" causality="output" variability="discrete" initial="calculated" description="Brake command"><Real unit="%"/></ScalarVariable>
+    <!-- 6 --> <ScalarVariable name="kp" valueReference="5" causality="parameter" variability="tunable" initial="exact" description="Proportional gain, % per km/h"><Real start="8.2355556"/></ScalarVariable>
+    <!-- 7 --> <ScalarVariable name="ki" valueReference="6" causality="parameter" variability="tunable" initial="exact" description="Integral gain, % per km/h per s"><Real start="2.0833333"/></ScalarVariable>
+    <!-- 8 --> <ScalarVariable name="initial_effort_pct" valueReference="7" causality="parameter" variability="fixed" initial="exact" description="Output at start (bumpless engage)"><Real start="0" unit="%"/></ScalarVariable>
+  </ModelVariables>
+
+  <ModelStructure>
+    <Outputs>
+      <Unknown index="3" dependencies=""/>
+      <Unknown index="4" dependencies=""/>
+      <Unknown index="5" dependencies=""/>
+    </Outputs>
+    <InitialUnknowns>
+      <Unknown index="3" dependencies=""/>
+      <Unknown index="4" dependencies=""/>
+      <Unknown index="5" dependencies=""/>
+    </InitialUnknowns>
+  </ModelStructure>
+</fmiModelDescription>

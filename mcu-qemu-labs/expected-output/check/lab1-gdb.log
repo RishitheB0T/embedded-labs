@@ -1,0 +1,76 @@
+Reset_Handler () at common/startup.c:85
+85	{
+
+=== 1. Power-on. QEMU froze the CPU before its first instruction. ===
+The CPU has already read SP and PC from the vector table:
+sp             0x20010000          0x20010000
+pc             0x16c               0x16c <Reset_Handler>
+
+=== 2. The vector table = the first two words of flash, at address 0 ===
+0x0 <vector_table>:	0x20010000	0x0000016d
+Word 0 is the initial stack pointer (top of RAM). Word 1 is the address of
+Reset_Handler PLUS ONE. The odd address is the "Thumb bit": it tells the
+CPU to run Thumb instructions, the only kind a Cortex-M understands.
+$1 = {void (void)} 0x16c <Reset_Handler>
+
+=== 3. Before the startup code runs, the globals are not set up yet ===
+$2 = 0x0
+$3 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+=== 4. Run to main(): Reset_Handler has copied .data and cleared .bss ===
+Breakpoint 1 at 0xde: file lab1-boot/main.c, line 34.
+
+Breakpoint 1, main () at lab1-boot/main.c:34
+34	    fib[0] = 0;
+$4 = 0xc0ffee
+0xc0ffee arrived: Reset_Handler copied it from flash into RAM.
+$5 = (uint32_t *) 0x20000000 <boot_magic>
+$6 = (const char (*)[6]) 0x1d0 <greeting>
+
+=== 5. Stop inside add() and look at the call stack ===
+Breakpoint 2 at 0x9a: file lab1-boot/main.c, line 20.
+
+Breakpoint 2, add (a=1, b=0) at lab1-boot/main.c:20
+20	    return a + b;
+#0  add (a=1, b=0) at lab1-boot/main.c:20
+#1  0x0000010c in main () at lab1-boot/main.c:37
+a = 1
+b = 0
+0x0000010c in main () at lab1-boot/main.c:37
+37	        fib[i] = add(fib[i - 1], fib[i - 2]);
+Value returned is $7 = 1
+
+=== 6. A watchpoint: stop when a variable CHANGES ===
+Hardware watchpoint 3: loop_count
+
+Hardware watchpoint 3: loop_count
+
+Old value = 0
+New value = 1
+0x00000152 in main () at lab1-boot/main.c:49
+49	        loop_count++;
+$8 = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34}
+$9 = 5
+$10 = 0xc0de
+main() changed boot_magic to 0xc0de: .data lives in RAM, so it can change.
+
+=== 7. One pass of the endless loop, one machine instruction at a time ===
+49	        loop_count++;
+1: x/i $pc
+=> 0x148 <main+112>:	ldr	r3, [pc, #28]	@ (0x168 <main+144>)
+0x0000014a	49	        loop_count++;
+1: x/i $pc
+=> 0x14a <main+114>:	ldr	r3, [r3, #0]
+0x0000014c	49	        loop_count++;
+1: x/i $pc
+=> 0x14c <main+116>:	adds	r3, #1
+0x0000014e	49	        loop_count++;
+1: x/i $pc
+=> 0x14e <main+118>:	ldr	r2, [pc, #24]	@ (0x168 <main+144>)
+0x00000150	49	        loop_count++;
+1: x/i $pc
+=> 0x150 <main+120>:	str	r3, [r2, #0]
+$11 = 1
+
+=== Tour finished: stopping QEMU ===
+[Inferior 1 (process 1) killed]

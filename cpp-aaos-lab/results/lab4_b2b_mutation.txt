@@ -1,0 +1,47 @@
+# Lab 4: does the back-to-back test really bite?
+# One line of lab4_vecu_port/src/cruise_controller.cpp was changed on purpose, in a copy of the lab:
+#   was:  (target_kph_ - prev_target) / 3.6 / dt_s
+#   now:  (target_kph_ - prev_target) / (3.6 * dt_s)     (the same maths on paper)
+# Then test_b2b was built and run. Real output:
+
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from BackToBack
+[ RUN      ] BackToBack.PidMatchesC
+[       OK ] BackToBack.PidMatchesC (265 ms)
+[ RUN      ] BackToBack.CruiseControllerMatchesC
+  first difference: throttle seq 0 step 0: C=50.480959999998923 C++=50.480959999998916
+lab4_vecu_port/test/test_b2b.cpp:131: Failure
+Expected equality of these values:
+  misses
+    Which is: 221608
+  0
+
+[  FAILED  ] BackToBack.CruiseControllerMatchesC (1110 ms)
+[ RUN      ] BackToBack.VehicleModelMatchesC
+[       OK ] BackToBack.VehicleModelMatchesC (293 ms)
+[ RUN      ] BackToBack.EncodersMatchC
+[       OK ] BackToBack.EncodersMatchC (29 ms)
+[ RUN      ] BackToBack.DecodersMatchC
+[       OK ] BackToBack.DecodersMatchC (28 ms)
+[ RUN      ] BackToBack.ClosedLoopMatchesC
+  first difference: closed-loop speed seq 0 step 544: C=62.41085258360939 C++=62.410852583609376
+lab4_vecu_port/test/test_b2b.cpp:338: Failure
+Expected equality of these values:
+  misses
+    Which is: 1539
+  0
+
+[ b2b ] 9758700 values compared between C and C++, DIFFERENCES FOUND
+[  FAILED  ] BackToBack.ClosedLoopMatchesC (1 ms)
+[----------] 6 tests from BackToBack (1730 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (1730 ms total)
+[  PASSED  ] 4 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] BackToBack.CruiseControllerMatchesC
+[  FAILED  ] BackToBack.ClosedLoopMatchesC
+
+ 2 FAILED TESTS

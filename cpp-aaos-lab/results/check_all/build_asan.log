@@ -1,0 +1,24 @@
+Preset CMake variables:
+
+  CMAKE_BUILD_TYPE="Debug"
+  SANITIZE="ON"
+
+-- lab5 makes its own sanitizer builds; skipped in this preset
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/work/cpp-aaos-lab/build/asan
+[  9%] Built target vecu_c_app
+[ 13%] Built target vehicle_demo
+[ 18%] Built target test_templates
+[ 23%] Built target lifetime
+[ 25%] Built target lab6_bad
+[ 32%] Built target vecu_c_bus
+[ 37%] Built target lab6_good
+[ 55%] Built target vecu_cpp
+[ 60%] Built target test_rules
+[ 65%] Built target test_b2b
+[ 69%] Built target ecu_cpp
+[ 79%] Built target minivhal
+[ 90%] Built target test_vecu_port
+[ 95%] Built target vhal_server
+[100%] Built target test_vhal

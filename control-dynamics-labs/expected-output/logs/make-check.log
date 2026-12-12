@@ -1,0 +1,38 @@
+== tools ==
+found    Python 3.13.18 (python3)
+found    numpy 2.5.5
+found    scipy 1.18.1
+found    matplotlib 3.11.2
+found    fmpy 0.3.32
+found    gcc
+found    arm-none-eabi-gcc
+found    qemu-system-arm
+found    octave
+
+== lab1: lab1_transfer_functions/lab1_tf.py ==
+[lab1] 17 of 17 checks passed   (10 s, log: out/check/lab1.log)
+
+== lab2: lab2_longitudinal/lab2_longitudinal.py ==
+[lab2] 14 of 14 checks passed   (2 s, log: out/check/lab2.log)
+
+== lab3: lab3_pid/lab3_pid.py ==
+[lab3] 19 of 19 checks passed   (2 s, log: out/check/lab3.log)
+
+== lab4: lab4_bicycle/lab4_bicycle.py ==
+[lab4] 13 of 13 checks passed   (1 s, log: out/check/lab4.log)
+
+== lab5: lab5_ev/lab5_ev.py ==
+[lab5] 13 of 13 checks passed   (2 s, log: out/check/lab5.log)
+
+== lab6: lab6_discrete_c/lab6_discretize.py ==
+[lab6] 15 of 15 checks passed   (8 s, log: out/check/lab6.log)
+
+== lab7: lab7_fmu/lab7_cosim.py ==
+[lab7] 12 of 12 checks passed   (2 s, log: out/check/lab7.log)
+
+== octave: octave/lab_commands.m ==
+[octave] 27 of 27 checks passed   (log: out/check/octave.log)
+
+== summary ==
+130 of 130 checks passed
+all good

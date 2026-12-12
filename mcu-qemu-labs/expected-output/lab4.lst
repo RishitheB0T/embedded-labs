@@ -1,0 +1,734 @@
+
+build/lab4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000090 <SysTick_Handler>:
+volatile char     g_last_key;    /* the most recent key                         */
+
+/* ---------------- interrupt handlers: keep them SHORT ---------------- */
+
+void SysTick_Handler(void)
+{
+  90:	b480      	push	{r7}
+  92:	af00      	add	r7, sp, #0
+    g_ms++;
+  94:	4b04      	ldr	r3, [pc, #16]	@ (a8 <SysTick_Handler+0x18>)
+  96:	681b      	ldr	r3, [r3, #0]
+  98:	3301      	adds	r3, #1
+  9a:	4a03      	ldr	r2, [pc, #12]	@ (a8 <SysTick_Handler+0x18>)
+  9c:	6013      	str	r3, [r2, #0]
+}
+  9e:	bf00      	nop
+  a0:	46bd      	mov	sp, r7
+  a2:	bc80      	pop	{r7}
+  a4:	4770      	bx	lr
+  a6:	bf00      	nop
+  a8:	20000004 	.word	0x20000004
+
+000000ac <UART0_Handler>:
+
+void UART0_Handler(void)
+{
+  ac:	b480      	push	{r7}
+  ae:	af00      	add	r7, sp, #0
+    while (!(UART0_FR & UART_FR_RXFE)) {     /* read every byte that arrived */
+  b0:	e009      	b.n	c6 <UART0_Handler+0x1a>
+        g_last_key = (char)(UART0_DR & 0xFFu);
+  b2:	4b0b      	ldr	r3, [pc, #44]	@ (e0 <UART0_Handler+0x34>)
+  b4:	681b      	ldr	r3, [r3, #0]
+  b6:	b2da      	uxtb	r2, r3
+  b8:	4b0a      	ldr	r3, [pc, #40]	@ (e4 <UART0_Handler+0x38>)
+  ba:	701a      	strb	r2, [r3, #0]
+        g_key_count++;
+  bc:	4b0a      	ldr	r3, [pc, #40]	@ (e8 <UART0_Handler+0x3c>)
+  be:	681b      	ldr	r3, [r3, #0]
+  c0:	3301      	adds	r3, #1
+  c2:	4a09      	ldr	r2, [pc, #36]	@ (e8 <UART0_Handler+0x3c>)
+  c4:	6013      	str	r3, [r2, #0]
+    while (!(UART0_FR & UART_FR_RXFE)) {     /* read every byte that arrived */
+  c6:	4b09      	ldr	r3, [pc, #36]	@ (ec <UART0_Handler+0x40>)
+  c8:	681b      	ldr	r3, [r3, #0]
+  ca:	f003 0310 	and.w	r3, r3, #16
+  ce:	2b00      	cmp	r3, #0
+  d0:	d0ef      	beq.n	b2 <UART0_Handler+0x6>
+    }
+    UART0_ICR = UART_INT_RX | UART_INT_RT;   /* tell the UART "handled" */
+  d2:	4b07      	ldr	r3, [pc, #28]	@ (f0 <UART0_Handler+0x44>)
+  d4:	2250      	movs	r2, #80	@ 0x50
+  d6:	601a      	str	r2, [r3, #0]
+}
+  d8:	bf00      	nop
+  da:	46bd      	mov	sp, r7
+  dc:	bc80      	pop	{r7}
+  de:	4770      	bx	lr
+  e0:	4000c000 	.word	0x4000c000
+  e4:	2000000c 	.word	0x2000000c
+  e8:	20000008 	.word	0x20000008
+  ec:	4000c018 	.word	0x4000c018
+  f0:	4000c044 	.word	0x4000c044
+
+000000f4 <systick_init_1ms>:
+
+/* ---------------- set-up ---------------- */
+
+static void systick_init_1ms(void)
+{
+  f4:	b480      	push	{r7}
+  f6:	af00      	add	r7, sp, #0
+    SYSTICK_LOAD = SYSTEM_CLOCK_HZ / 1000u - 1u;   /* 12 500 CPU cycles = 1 ms */
+  f8:	4b06      	ldr	r3, [pc, #24]	@ (114 <systick_init_1ms+0x20>)
+  fa:	f243 02d3 	movw	r2, #12499	@ 0x30d3
+  fe:	601a      	str	r2, [r3, #0]
+    SYSTICK_VAL  = 0u;                             /* start counting from 0    */
+ 100:	4b05      	ldr	r3, [pc, #20]	@ (118 <systick_init_1ms+0x24>)
+ 102:	2200      	movs	r2, #0
+ 104:	601a      	str	r2, [r3, #0]
+    SYSTICK_CTRL = SYSTICK_CLKSOURCE | SYSTICK_TICKINT | SYSTICK_ENABLE;
+ 106:	4b05      	ldr	r3, [pc, #20]	@ (11c <systick_init_1ms+0x28>)
+ 108:	2207      	movs	r2, #7
+ 10a:	601a      	str	r2, [r3, #0]
+}
+ 10c:	bf00      	nop
+ 10e:	46bd      	mov	sp, r7
+ 110:	bc80      	pop	{r7}
+ 112:	4770      	bx	lr
+ 114:	e000e014 	.word	0xe000e014
+ 118:	e000e018 	.word	0xe000e018
+ 11c:	e000e010 	.word	0xe000e010
+
+00000120 <uart_rx_interrupt_init>:
+
+static void uart_rx_interrupt_init(void)
+{
+ 120:	b480      	push	{r7}
+ 122:	af00      	add	r7, sp, #0
+    UART0_IM  |= UART_INT_RX | UART_INT_RT;  /* 1. the UART may raise its hand     */
+ 124:	4b06      	ldr	r3, [pc, #24]	@ (140 <uart_rx_interrupt_init+0x20>)
+ 126:	681b      	ldr	r3, [r3, #0]
+ 128:	4a05      	ldr	r2, [pc, #20]	@ (140 <uart_rx_interrupt_init+0x20>)
+ 12a:	f043 0350 	orr.w	r3, r3, #80	@ 0x50
+ 12e:	6013      	str	r3, [r2, #0]
+    NVIC_ISER0 = 1u << IRQ_UART0;            /* 2. the NVIC lets IRQ 5 reach the CPU */
+ 130:	4b04      	ldr	r3, [pc, #16]	@ (144 <uart_rx_interrupt_init+0x24>)
+ 132:	2220      	movs	r2, #32
+ 134:	601a      	str	r2, [r3, #0]
+}
+ 136:	bf00      	nop
+ 138:	46bd      	mov	sp, r7
+ 13a:	bc80      	pop	{r7}
+ 13c:	4770      	bx	lr
+ 13e:	bf00      	nop
+ 140:	4000c038 	.word	0x4000c038
+ 144:	e000e100 	.word	0xe000e100
+
+00000148 <led_init>:
+
+static void led_init(void)
+{
+ 148:	b480      	push	{r7}
+ 14a:	af00      	add	r7, sp, #0
+    SYSCTL_RCGC2 |= RCGC2_GPIOF;
+ 14c:	4b0b      	ldr	r3, [pc, #44]	@ (17c <led_init+0x34>)
+ 14e:	681b      	ldr	r3, [r3, #0]
+ 150:	4a0a      	ldr	r2, [pc, #40]	@ (17c <led_init+0x34>)
+ 152:	f043 0320 	orr.w	r3, r3, #32
+ 156:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;
+ 158:	4b08      	ldr	r3, [pc, #32]	@ (17c <led_init+0x34>)
+ 15a:	681b      	ldr	r3, [r3, #0]
+    GPIO_DIR(GPIOF_BASE) |= LED_MASK;
+ 15c:	4b08      	ldr	r3, [pc, #32]	@ (180 <led_init+0x38>)
+ 15e:	681b      	ldr	r3, [r3, #0]
+ 160:	4a07      	ldr	r2, [pc, #28]	@ (180 <led_init+0x38>)
+ 162:	f043 0301 	orr.w	r3, r3, #1
+ 166:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOF_BASE) |= LED_MASK;
+ 168:	4b06      	ldr	r3, [pc, #24]	@ (184 <led_init+0x3c>)
+ 16a:	681b      	ldr	r3, [r3, #0]
+ 16c:	4a05      	ldr	r2, [pc, #20]	@ (184 <led_init+0x3c>)
+ 16e:	f043 0301 	orr.w	r3, r3, #1
+ 172:	6013      	str	r3, [r2, #0]
+}
+ 174:	bf00      	nop
+ 176:	46bd      	mov	sp, r7
+ 178:	bc80      	pop	{r7}
+ 17a:	4770      	bx	lr
+ 17c:	400fe108 	.word	0x400fe108
+ 180:	40025400 	.word	0x40025400
+ 184:	4002551c 	.word	0x4002551c
+
+00000188 <task_10ms>:
+
+static uint32_t blink_period_ms = 500u;
+static uint32_t task10_runs;
+
+static void task_10ms(void)
+{
+ 188:	b480      	push	{r7}
+ 18a:	af00      	add	r7, sp, #0
+    /* In a real ECU this is where sensors are read and the controller runs. */
+    task10_runs++;
+ 18c:	4b04      	ldr	r3, [pc, #16]	@ (1a0 <task_10ms+0x18>)
+ 18e:	681b      	ldr	r3, [r3, #0]
+ 190:	3301      	adds	r3, #1
+ 192:	4a03      	ldr	r2, [pc, #12]	@ (1a0 <task_10ms+0x18>)
+ 194:	6013      	str	r3, [r2, #0]
+}
+ 196:	bf00      	nop
+ 198:	46bd      	mov	sp, r7
+ 19a:	bc80      	pop	{r7}
+ 19c:	4770      	bx	lr
+ 19e:	bf00      	nop
+ 1a0:	20000010 	.word	0x20000010
+
+000001a4 <task_blink>:
+
+static void task_blink(uint32_t now)
+{
+ 1a4:	b580      	push	{r7, lr}
+ 1a6:	b082      	sub	sp, #8
+ 1a8:	af00      	add	r7, sp, #0
+ 1aa:	6078      	str	r0, [r7, #4]
+    GPIO_DATA(GPIOF_BASE) ^= LED_MASK;
+ 1ac:	4b15      	ldr	r3, [pc, #84]	@ (204 <task_blink+0x60>)
+ 1ae:	681b      	ldr	r3, [r3, #0]
+ 1b0:	4a14      	ldr	r2, [pc, #80]	@ (204 <task_blink+0x60>)
+ 1b2:	f083 0301 	eor.w	r3, r3, #1
+ 1b6:	6013      	str	r3, [r2, #0]
+    uart_puts("[t=");
+ 1b8:	4813      	ldr	r0, [pc, #76]	@ (208 <task_blink+0x64>)
+ 1ba:	f000 f943 	bl	444 <uart_puts>
+    uart_put_dec((int32_t)now);
+ 1be:	687b      	ldr	r3, [r7, #4]
+ 1c0:	4618      	mov	r0, r3
+ 1c2:	f000 f95b 	bl	47c <uart_put_dec>
+    uart_puts(" ms] LED ");
+ 1c6:	4811      	ldr	r0, [pc, #68]	@ (20c <task_blink+0x68>)
+ 1c8:	f000 f93c 	bl	444 <uart_puts>
+    uart_puts((GPIO_DATA(GPIOF_BASE) & LED_MASK) ? "ON " : "off");
+ 1cc:	4b0d      	ldr	r3, [pc, #52]	@ (204 <task_blink+0x60>)
+ 1ce:	681b      	ldr	r3, [r3, #0]
+ 1d0:	f003 0301 	and.w	r3, r3, #1
+ 1d4:	2b00      	cmp	r3, #0
+ 1d6:	d001      	beq.n	1dc <task_blink+0x38>
+ 1d8:	4b0d      	ldr	r3, [pc, #52]	@ (210 <task_blink+0x6c>)
+ 1da:	e000      	b.n	1de <task_blink+0x3a>
+ 1dc:	4b0d      	ldr	r3, [pc, #52]	@ (214 <task_blink+0x70>)
+ 1de:	4618      	mov	r0, r3
+ 1e0:	f000 f930 	bl	444 <uart_puts>
+    uart_puts("  (10 ms task has run ");
+ 1e4:	480c      	ldr	r0, [pc, #48]	@ (218 <task_blink+0x74>)
+ 1e6:	f000 f92d 	bl	444 <uart_puts>
+    uart_put_dec((int32_t)task10_runs);
+ 1ea:	4b0c      	ldr	r3, [pc, #48]	@ (21c <task_blink+0x78>)
+ 1ec:	681b      	ldr	r3, [r3, #0]
+ 1ee:	4618      	mov	r0, r3
+ 1f0:	f000 f944 	bl	47c <uart_put_dec>
+    uart_puts(" times)\n");
+ 1f4:	480a      	ldr	r0, [pc, #40]	@ (220 <task_blink+0x7c>)
+ 1f6:	f000 f925 	bl	444 <uart_puts>
+}
+ 1fa:	bf00      	nop
+ 1fc:	3708      	adds	r7, #8
+ 1fe:	46bd      	mov	sp, r7
+ 200:	bd80      	pop	{r7, pc}
+ 202:	bf00      	nop
+ 204:	400253fc 	.word	0x400253fc
+ 208:	00000514 	.word	0x00000514
+ 20c:	00000518 	.word	0x00000518
+ 210:	00000524 	.word	0x00000524
+ 214:	00000528 	.word	0x00000528
+ 218:	0000052c 	.word	0x0000052c
+ 21c:	20000010 	.word	0x20000010
+ 220:	00000544 	.word	0x00000544
+
+00000224 <handle_key>:
+
+static void handle_key(char k)
+{
+ 224:	b580      	push	{r7, lr}
+ 226:	b082      	sub	sp, #8
+ 228:	af00      	add	r7, sp, #0
+ 22a:	4603      	mov	r3, r0
+ 22c:	71fb      	strb	r3, [r7, #7]
+    switch (k) {
+ 22e:	79fb      	ldrb	r3, [r7, #7]
+ 230:	2b73      	cmp	r3, #115	@ 0x73
+ 232:	d00a      	beq.n	24a <handle_key+0x26>
+ 234:	2b73      	cmp	r3, #115	@ 0x73
+ 236:	dc12      	bgt.n	25e <handle_key+0x3a>
+ 238:	2b66      	cmp	r3, #102	@ 0x66
+ 23a:	d002      	beq.n	242 <handle_key+0x1e>
+ 23c:	2b6e      	cmp	r3, #110	@ 0x6e
+ 23e:	d009      	beq.n	254 <handle_key+0x30>
+    case 'f': blink_period_ms = 100u;  break;
+    case 's': blink_period_ms = 1000u; break;
+    case 'n': blink_period_ms = 500u;  break;
+    default:  break;
+ 240:	e00d      	b.n	25e <handle_key+0x3a>
+    case 'f': blink_period_ms = 100u;  break;
+ 242:	4b12      	ldr	r3, [pc, #72]	@ (28c <handle_key+0x68>)
+ 244:	2264      	movs	r2, #100	@ 0x64
+ 246:	601a      	str	r2, [r3, #0]
+ 248:	e00a      	b.n	260 <handle_key+0x3c>
+    case 's': blink_period_ms = 1000u; break;
+ 24a:	4b10      	ldr	r3, [pc, #64]	@ (28c <handle_key+0x68>)
+ 24c:	f44f 727a 	mov.w	r2, #1000	@ 0x3e8
+ 250:	601a      	str	r2, [r3, #0]
+ 252:	e005      	b.n	260 <handle_key+0x3c>
+    case 'n': blink_period_ms = 500u;  break;
+ 254:	4b0d      	ldr	r3, [pc, #52]	@ (28c <handle_key+0x68>)
+ 256:	f44f 72fa 	mov.w	r2, #500	@ 0x1f4
+ 25a:	601a      	str	r2, [r3, #0]
+ 25c:	e000      	b.n	260 <handle_key+0x3c>
+    default:  break;
+ 25e:	bf00      	nop
+    }
+    uart_puts("key '");
+ 260:	480b      	ldr	r0, [pc, #44]	@ (290 <handle_key+0x6c>)
+ 262:	f000 f8ef 	bl	444 <uart_puts>
+    uart_putc(k);
+ 266:	79fb      	ldrb	r3, [r7, #7]
+ 268:	4618      	mov	r0, r3
+ 26a:	f000 f8d3 	bl	414 <uart_putc>
+    uart_puts("' -> blink period ");
+ 26e:	4809      	ldr	r0, [pc, #36]	@ (294 <handle_key+0x70>)
+ 270:	f000 f8e8 	bl	444 <uart_puts>
+    uart_put_dec((int32_t)blink_period_ms);
+ 274:	4b05      	ldr	r3, [pc, #20]	@ (28c <handle_key+0x68>)
+ 276:	681b      	ldr	r3, [r3, #0]
+ 278:	4618      	mov	r0, r3
+ 27a:	f000 f8ff 	bl	47c <uart_put_dec>
+    uart_puts(" ms\n");
+ 27e:	4806      	ldr	r0, [pc, #24]	@ (298 <handle_key+0x74>)
+ 280:	f000 f8e0 	bl	444 <uart_puts>
+}
+ 284:	bf00      	nop
+ 286:	3708      	adds	r7, #8
+ 288:	46bd      	mov	sp, r7
+ 28a:	bd80      	pop	{r7, pc}
+ 28c:	20000000 	.word	0x20000000
+ 290:	00000550 	.word	0x00000550
+ 294:	00000558 	.word	0x00000558
+ 298:	0000056c 	.word	0x0000056c
+
+0000029c <main>:
+
+int main(void)
+{
+ 29c:	b580      	push	{r7, lr}
+ 29e:	b084      	sub	sp, #16
+ 2a0:	af00      	add	r7, sp, #0
+    uart_init();
+ 2a2:	f000 f877 	bl	394 <uart_init>
+    led_init();
+ 2a6:	f7ff ff4f 	bl	148 <led_init>
+    systick_init_1ms();
+ 2aa:	f7ff ff23 	bl	f4 <systick_init_1ms>
+    uart_rx_interrupt_init();
+ 2ae:	f7ff ff37 	bl	120 <uart_rx_interrupt_init>
+    uart_puts("\nLab 4: SysTick every 1 ms, 10 ms task, LED task. Keys: f / s / n\n");
+ 2b2:	481a      	ldr	r0, [pc, #104]	@ (31c <main+0x80>)
+ 2b4:	f000 f8c6 	bl	444 <uart_puts>
+
+    uint32_t next_10ms  = 10u;
+ 2b8:	230a      	movs	r3, #10
+ 2ba:	60fb      	str	r3, [r7, #12]
+    uint32_t next_blink = blink_period_ms;
+ 2bc:	4b18      	ldr	r3, [pc, #96]	@ (320 <main+0x84>)
+ 2be:	681b      	ldr	r3, [r3, #0]
+ 2c0:	60bb      	str	r3, [r7, #8]
+    uint32_t keys_seen  = 0u;
+ 2c2:	2300      	movs	r3, #0
+ 2c4:	607b      	str	r3, [r7, #4]
+
+    while (1) {
+        uint32_t now = g_ms;                  /* one snapshot of the shared clock */
+ 2c6:	4b17      	ldr	r3, [pc, #92]	@ (324 <main+0x88>)
+ 2c8:	681b      	ldr	r3, [r3, #0]
+ 2ca:	603b      	str	r3, [r7, #0]
+
+        /* "(int32_t)(now - next) >= 0" means "now has reached next", and it
+         * stays correct even when the counter wraps around after 49 days. */
+        if ((int32_t)(now - next_10ms) >= 0) {
+ 2cc:	683a      	ldr	r2, [r7, #0]
+ 2ce:	68fb      	ldr	r3, [r7, #12]
+ 2d0:	1ad3      	subs	r3, r2, r3
+ 2d2:	2b00      	cmp	r3, #0
+ 2d4:	db04      	blt.n	2e0 <main+0x44>
+            next_10ms += 10u;
+ 2d6:	68fb      	ldr	r3, [r7, #12]
+ 2d8:	330a      	adds	r3, #10
+ 2da:	60fb      	str	r3, [r7, #12]
+            task_10ms();
+ 2dc:	f7ff ff54 	bl	188 <task_10ms>
+        }
+        if ((int32_t)(now - next_blink) >= 0) {
+ 2e0:	683a      	ldr	r2, [r7, #0]
+ 2e2:	68bb      	ldr	r3, [r7, #8]
+ 2e4:	1ad3      	subs	r3, r2, r3
+ 2e6:	2b00      	cmp	r3, #0
+ 2e8:	db07      	blt.n	2fa <main+0x5e>
+            next_blink += blink_period_ms;
+ 2ea:	4b0d      	ldr	r3, [pc, #52]	@ (320 <main+0x84>)
+ 2ec:	681b      	ldr	r3, [r3, #0]
+ 2ee:	68ba      	ldr	r2, [r7, #8]
+ 2f0:	4413      	add	r3, r2
+ 2f2:	60bb      	str	r3, [r7, #8]
+            task_blink(now);
+ 2f4:	6838      	ldr	r0, [r7, #0]
+ 2f6:	f7ff ff55 	bl	1a4 <task_blink>
+        }
+        if (g_key_count != keys_seen) {
+ 2fa:	4b0b      	ldr	r3, [pc, #44]	@ (328 <main+0x8c>)
+ 2fc:	681b      	ldr	r3, [r3, #0]
+ 2fe:	687a      	ldr	r2, [r7, #4]
+ 300:	429a      	cmp	r2, r3
+ 302:	d008      	beq.n	316 <main+0x7a>
+            keys_seen = g_key_count;
+ 304:	4b08      	ldr	r3, [pc, #32]	@ (328 <main+0x8c>)
+ 306:	681b      	ldr	r3, [r3, #0]
+ 308:	607b      	str	r3, [r7, #4]
+            handle_key(g_last_key);
+ 30a:	4b08      	ldr	r3, [pc, #32]	@ (32c <main+0x90>)
+ 30c:	781b      	ldrb	r3, [r3, #0]
+ 30e:	b2db      	uxtb	r3, r3
+ 310:	4618      	mov	r0, r3
+ 312:	f7ff ff87 	bl	224 <handle_key>
+        }
+
+        __asm volatile ("wfi");   /* sleep until the next interrupt: saves power */
+ 316:	bf30      	wfi
+    while (1) {
+ 318:	e7d5      	b.n	2c6 <main+0x2a>
+ 31a:	bf00      	nop
+ 31c:	00000574 	.word	0x00000574
+ 320:	20000000 	.word	0x20000000
+ 324:	20000004 	.word	0x20000004
+ 328:	20000008 	.word	0x20000008
+ 32c:	2000000c 	.word	0x2000000c
+
+00000330 <Reset_Handler>:
+    Default_Handler,            /* IRQ 18: watchdog */
+    Timer0A_Handler,            /* IRQ 19: general-purpose timer 0A */
+};
+
+void Reset_Handler(void)
+{
+ 330:	b580      	push	{r7, lr}
+ 332:	b082      	sub	sp, #8
+ 334:	af00      	add	r7, sp, #0
+    /* Step 1 "Copy": start values of initialised globals live in flash
+     * (_sidata). Copy them, word by word, to their home in RAM. */
+    uint32_t *src = &_sidata;
+ 336:	4b10      	ldr	r3, [pc, #64]	@ (378 <Reset_Handler+0x48>)
+ 338:	607b      	str	r3, [r7, #4]
+    uint32_t *dst = &_sdata;
+ 33a:	4b10      	ldr	r3, [pc, #64]	@ (37c <Reset_Handler+0x4c>)
+ 33c:	603b      	str	r3, [r7, #0]
+    while (dst < &_edata) {
+ 33e:	e007      	b.n	350 <Reset_Handler+0x20>
+        *dst++ = *src++;
+ 340:	687a      	ldr	r2, [r7, #4]
+ 342:	1d13      	adds	r3, r2, #4
+ 344:	607b      	str	r3, [r7, #4]
+ 346:	683b      	ldr	r3, [r7, #0]
+ 348:	1d19      	adds	r1, r3, #4
+ 34a:	6039      	str	r1, [r7, #0]
+ 34c:	6812      	ldr	r2, [r2, #0]
+ 34e:	601a      	str	r2, [r3, #0]
+    while (dst < &_edata) {
+ 350:	683b      	ldr	r3, [r7, #0]
+ 352:	4a0b      	ldr	r2, [pc, #44]	@ (380 <Reset_Handler+0x50>)
+ 354:	4293      	cmp	r3, r2
+ 356:	d3f3      	bcc.n	340 <Reset_Handler+0x10>
+    }
+
+    /* Step 2 "Clear": C promises that globals without a start value begin
+     * at 0. RAM holds random junk at power-on, so zero .bss ourselves. */
+    dst = &_sbss;
+ 358:	4b0a      	ldr	r3, [pc, #40]	@ (384 <Reset_Handler+0x54>)
+ 35a:	603b      	str	r3, [r7, #0]
+    while (dst < &_ebss) {
+ 35c:	e004      	b.n	368 <Reset_Handler+0x38>
+        *dst++ = 0;
+ 35e:	683b      	ldr	r3, [r7, #0]
+ 360:	1d1a      	adds	r2, r3, #4
+ 362:	603a      	str	r2, [r7, #0]
+ 364:	2200      	movs	r2, #0
+ 366:	601a      	str	r2, [r3, #0]
+    while (dst < &_ebss) {
+ 368:	683b      	ldr	r3, [r7, #0]
+ 36a:	4a07      	ldr	r2, [pc, #28]	@ (388 <Reset_Handler+0x58>)
+ 36c:	4293      	cmp	r3, r2
+ 36e:	d3f6      	bcc.n	35e <Reset_Handler+0x2e>
+    }
+
+    /* Step 3: hand over to the program. */
+    main();
+ 370:	f7ff ff94 	bl	29c <main>
+
+    /* main() should never return on a microcontroller: there is nobody to
+     * return to. If it does, park the CPU here. */
+    while (1) {
+ 374:	bf00      	nop
+ 376:	e7fd      	b.n	374 <Reset_Handler+0x44>
+ 378:	000005b8 	.word	0x000005b8
+ 37c:	20000000 	.word	0x20000000
+ 380:	20000004 	.word	0x20000004
+ 384:	20000004 	.word	0x20000004
+ 388:	20000014 	.word	0x20000014
+
+0000038c <Default_Handler>:
+/* Any interrupt we did not write a handler for ends up here. In gdb, if you
+ * find the CPU stuck in this loop, type:  p/x $xpsr & 0x1ff
+ * That number is the exception that fired (3 = HardFault, 15 = SysTick,
+ * 16 + n = IRQ n). */
+void Default_Handler(void)
+{
+ 38c:	b480      	push	{r7}
+ 38e:	af00      	add	r7, sp, #0
+    while (1) {
+ 390:	bf00      	nop
+ 392:	e7fd      	b.n	390 <Default_Handler+0x4>
+
+00000394 <uart_init>:
+ */
+#include "uart.h"
+#include "lm3s6965.h"
+
+void uart_init(void)
+{
+ 394:	b480      	push	{r7}
+ 396:	af00      	add	r7, sp, #0
+    /* 1. Switch on the clock of the blocks we need. A block without a clock
+     *    is "unplugged": touching its registers on real hardware faults. */
+    SYSCTL_RCGC1 |= RCGC1_UART0;
+ 398:	4b16      	ldr	r3, [pc, #88]	@ (3f4 <uart_init+0x60>)
+ 39a:	681b      	ldr	r3, [r3, #0]
+ 39c:	4a15      	ldr	r2, [pc, #84]	@ (3f4 <uart_init+0x60>)
+ 39e:	f043 0301 	orr.w	r3, r3, #1
+ 3a2:	6013      	str	r3, [r2, #0]
+    SYSCTL_RCGC2 |= RCGC2_GPIOA;
+ 3a4:	4b14      	ldr	r3, [pc, #80]	@ (3f8 <uart_init+0x64>)
+ 3a6:	681b      	ldr	r3, [r3, #0]
+ 3a8:	4a13      	ldr	r2, [pc, #76]	@ (3f8 <uart_init+0x64>)
+ 3aa:	f043 0301 	orr.w	r3, r3, #1
+ 3ae:	6013      	str	r3, [r2, #0]
+    (void)SYSCTL_RCGC2;               /* a dummy read = a few cycles' wait for the clock */
+ 3b0:	4b11      	ldr	r3, [pc, #68]	@ (3f8 <uart_init+0x64>)
+ 3b2:	681b      	ldr	r3, [r3, #0]
+
+    /* 2. Hand pins PA0 (receive) and PA1 (transmit) to the UART. */
+    GPIO_AFSEL(GPIOA_BASE) |= (1u << 0) | (1u << 1);
+ 3b4:	4b11      	ldr	r3, [pc, #68]	@ (3fc <uart_init+0x68>)
+ 3b6:	681b      	ldr	r3, [r3, #0]
+ 3b8:	4a10      	ldr	r2, [pc, #64]	@ (3fc <uart_init+0x68>)
+ 3ba:	f043 0303 	orr.w	r3, r3, #3
+ 3be:	6013      	str	r3, [r2, #0]
+    GPIO_DEN(GPIOA_BASE)   |= (1u << 0) | (1u << 1);
+ 3c0:	4b0f      	ldr	r3, [pc, #60]	@ (400 <uart_init+0x6c>)
+ 3c2:	681b      	ldr	r3, [r3, #0]
+ 3c4:	4a0e      	ldr	r2, [pc, #56]	@ (400 <uart_init+0x6c>)
+ 3c6:	f043 0303 	orr.w	r3, r3, #3
+ 3ca:	6013      	str	r3, [r2, #0]
+
+    /* 3. Configure while switched off. Baud-rate divisor for 115200 baud:
+     *    12 500 000 / (16 * 115200) = 6.78  ->  6 + 50/64 */
+    UART0_CTL  = 0;
+ 3cc:	4b0d      	ldr	r3, [pc, #52]	@ (404 <uart_init+0x70>)
+ 3ce:	2200      	movs	r2, #0
+ 3d0:	601a      	str	r2, [r3, #0]
+    UART0_IBRD = 6;
+ 3d2:	4b0d      	ldr	r3, [pc, #52]	@ (408 <uart_init+0x74>)
+ 3d4:	2206      	movs	r2, #6
+ 3d6:	601a      	str	r2, [r3, #0]
+    UART0_FBRD = 50;
+ 3d8:	4b0c      	ldr	r3, [pc, #48]	@ (40c <uart_init+0x78>)
+ 3da:	2232      	movs	r2, #50	@ 0x32
+ 3dc:	601a      	str	r2, [r3, #0]
+    UART0_LCRH = UART_LCRH_WLEN_8 | UART_LCRH_FEN;  /* 8 bits, no parity, 1 stop, FIFOs on */
+ 3de:	4b0c      	ldr	r3, [pc, #48]	@ (410 <uart_init+0x7c>)
+ 3e0:	2270      	movs	r2, #112	@ 0x70
+ 3e2:	601a      	str	r2, [r3, #0]
+
+    /* 4. Switch on: the whole UART, its transmitter and its receiver. */
+    UART0_CTL = UART_CTL_UARTEN | UART_CTL_TXE | UART_CTL_RXE;
+ 3e4:	4b07      	ldr	r3, [pc, #28]	@ (404 <uart_init+0x70>)
+ 3e6:	f240 3201 	movw	r2, #769	@ 0x301
+ 3ea:	601a      	str	r2, [r3, #0]
+}
+ 3ec:	bf00      	nop
+ 3ee:	46bd      	mov	sp, r7
+ 3f0:	bc80      	pop	{r7}
+ 3f2:	4770      	bx	lr
+ 3f4:	400fe104 	.word	0x400fe104
+ 3f8:	400fe108 	.word	0x400fe108
+ 3fc:	40004420 	.word	0x40004420
+ 400:	4000451c 	.word	0x4000451c
+ 404:	4000c030 	.word	0x4000c030
+ 408:	4000c024 	.word	0x4000c024
+ 40c:	4000c028 	.word	0x4000c028
+ 410:	4000c02c 	.word	0x4000c02c
+
+00000414 <uart_putc>:
+
+void uart_putc(char c)
+{
+ 414:	b480      	push	{r7}
+ 416:	b083      	sub	sp, #12
+ 418:	af00      	add	r7, sp, #0
+ 41a:	4603      	mov	r3, r0
+ 41c:	71fb      	strb	r3, [r7, #7]
+    while (UART0_FR & UART_FR_TXFF) {
+ 41e:	bf00      	nop
+ 420:	4b06      	ldr	r3, [pc, #24]	@ (43c <uart_putc+0x28>)
+ 422:	681b      	ldr	r3, [r3, #0]
+ 424:	f003 0320 	and.w	r3, r3, #32
+ 428:	2b00      	cmp	r3, #0
+ 42a:	d1f9      	bne.n	420 <uart_putc+0xc>
+        /* transmit queue full: wait (this loop is called "polling") */
+    }
+    UART0_DR = (uint32_t)(uint8_t)c;
+ 42c:	4a04      	ldr	r2, [pc, #16]	@ (440 <uart_putc+0x2c>)
+ 42e:	79fb      	ldrb	r3, [r7, #7]
+ 430:	6013      	str	r3, [r2, #0]
+}
+ 432:	bf00      	nop
+ 434:	370c      	adds	r7, #12
+ 436:	46bd      	mov	sp, r7
+ 438:	bc80      	pop	{r7}
+ 43a:	4770      	bx	lr
+ 43c:	4000c018 	.word	0x4000c018
+ 440:	4000c000 	.word	0x4000c000
+
+00000444 <uart_puts>:
+
+void uart_puts(const char *s)
+{
+ 444:	b580      	push	{r7, lr}
+ 446:	b082      	sub	sp, #8
+ 448:	af00      	add	r7, sp, #0
+ 44a:	6078      	str	r0, [r7, #4]
+    while (*s) {
+ 44c:	e00d      	b.n	46a <uart_puts+0x26>
+        if (*s == '\n') {
+ 44e:	687b      	ldr	r3, [r7, #4]
+ 450:	781b      	ldrb	r3, [r3, #0]
+ 452:	2b0a      	cmp	r3, #10
+ 454:	d102      	bne.n	45c <uart_puts+0x18>
+            uart_putc('\r');   /* terminals want "\r\n" for a new line */
+ 456:	200d      	movs	r0, #13
+ 458:	f7ff ffdc 	bl	414 <uart_putc>
+        }
+        uart_putc(*s++);
+ 45c:	687b      	ldr	r3, [r7, #4]
+ 45e:	1c5a      	adds	r2, r3, #1
+ 460:	607a      	str	r2, [r7, #4]
+ 462:	781b      	ldrb	r3, [r3, #0]
+ 464:	4618      	mov	r0, r3
+ 466:	f7ff ffd5 	bl	414 <uart_putc>
+    while (*s) {
+ 46a:	687b      	ldr	r3, [r7, #4]
+ 46c:	781b      	ldrb	r3, [r3, #0]
+ 46e:	2b00      	cmp	r3, #0
+ 470:	d1ed      	bne.n	44e <uart_puts+0xa>
+    }
+}
+ 472:	bf00      	nop
+ 474:	bf00      	nop
+ 476:	3708      	adds	r7, #8
+ 478:	46bd      	mov	sp, r7
+ 47a:	bd80      	pop	{r7, pc}
+
+0000047c <uart_put_dec>:
+
+void uart_put_dec(int32_t v)
+{
+ 47c:	b580      	push	{r7, lr}
+ 47e:	b088      	sub	sp, #32
+ 480:	af00      	add	r7, sp, #0
+ 482:	6078      	str	r0, [r7, #4]
+    char buf[12];
+    int i = 0;
+ 484:	2300      	movs	r3, #0
+ 486:	61fb      	str	r3, [r7, #28]
+    uint32_t u = (v < 0) ? (uint32_t)0 - (uint32_t)v : (uint32_t)v;
+ 488:	687b      	ldr	r3, [r7, #4]
+ 48a:	2b00      	cmp	r3, #0
+ 48c:	da02      	bge.n	494 <uart_put_dec+0x18>
+ 48e:	687b      	ldr	r3, [r7, #4]
+ 490:	425b      	negs	r3, r3
+ 492:	e000      	b.n	496 <uart_put_dec+0x1a>
+ 494:	687b      	ldr	r3, [r7, #4]
+ 496:	61bb      	str	r3, [r7, #24]
+
+    do {                       /* digits come out backwards: 123 -> '3','2','1' */
+        buf[i++] = (char)('0' + u % 10u);
+ 498:	69b9      	ldr	r1, [r7, #24]
+ 49a:	4b1d      	ldr	r3, [pc, #116]	@ (510 <uart_put_dec+0x94>)
+ 49c:	fba3 2301 	umull	r2, r3, r3, r1
+ 4a0:	08da      	lsrs	r2, r3, #3
+ 4a2:	4613      	mov	r3, r2
+ 4a4:	009b      	lsls	r3, r3, #2
+ 4a6:	4413      	add	r3, r2
+ 4a8:	005b      	lsls	r3, r3, #1
+ 4aa:	1aca      	subs	r2, r1, r3
+ 4ac:	b2d2      	uxtb	r2, r2
+ 4ae:	69fb      	ldr	r3, [r7, #28]
+ 4b0:	1c59      	adds	r1, r3, #1
+ 4b2:	61f9      	str	r1, [r7, #28]
+ 4b4:	3230      	adds	r2, #48	@ 0x30
+ 4b6:	b2d2      	uxtb	r2, r2
+ 4b8:	3320      	adds	r3, #32
+ 4ba:	443b      	add	r3, r7
+ 4bc:	f803 2c14 	strb.w	r2, [r3, #-20]
+        u /= 10u;
+ 4c0:	69bb      	ldr	r3, [r7, #24]
+ 4c2:	4a13      	ldr	r2, [pc, #76]	@ (510 <uart_put_dec+0x94>)
+ 4c4:	fba2 2303 	umull	r2, r3, r2, r3
+ 4c8:	08db      	lsrs	r3, r3, #3
+ 4ca:	61bb      	str	r3, [r7, #24]
+    } while (u != 0u);
+ 4cc:	69bb      	ldr	r3, [r7, #24]
+ 4ce:	2b00      	cmp	r3, #0
+ 4d0:	d1e2      	bne.n	498 <uart_put_dec+0x1c>
+    if (v < 0) {
+ 4d2:	687b      	ldr	r3, [r7, #4]
+ 4d4:	2b00      	cmp	r3, #0
+ 4d6:	da13      	bge.n	500 <uart_put_dec+0x84>
+        buf[i++] = '-';
+ 4d8:	69fb      	ldr	r3, [r7, #28]
+ 4da:	1c5a      	adds	r2, r3, #1
+ 4dc:	61fa      	str	r2, [r7, #28]
+ 4de:	3320      	adds	r3, #32
+ 4e0:	443b      	add	r3, r7
+ 4e2:	222d      	movs	r2, #45	@ 0x2d
+ 4e4:	f803 2c14 	strb.w	r2, [r3, #-20]
+    }
+    while (i > 0) {
+ 4e8:	e00a      	b.n	500 <uart_put_dec+0x84>
+        uart_putc(buf[--i]);
+ 4ea:	69fb      	ldr	r3, [r7, #28]
+ 4ec:	3b01      	subs	r3, #1
+ 4ee:	61fb      	str	r3, [r7, #28]
+ 4f0:	f107 020c 	add.w	r2, r7, #12
+ 4f4:	69fb      	ldr	r3, [r7, #28]
+ 4f6:	4413      	add	r3, r2
+ 4f8:	781b      	ldrb	r3, [r3, #0]
+ 4fa:	4618      	mov	r0, r3
+ 4fc:	f7ff ff8a 	bl	414 <uart_putc>
+    while (i > 0) {
+ 500:	69fb      	ldr	r3, [r7, #28]
+ 502:	2b00      	cmp	r3, #0
+ 504:	dcf1      	bgt.n	4ea <uart_put_dec+0x6e>
+    }
+}
+ 506:	bf00      	nop
+ 508:	bf00      	nop
+ 50a:	3720      	adds	r7, #32
+ 50c:	46bd      	mov	sp, r7
+ 50e:	bd80      	pop	{r7, pc}
+ 510:	cccccccd 	.word	0xcccccccd
